@@ -6,9 +6,41 @@ import ExperienceTimeline from "../features/about/ExperienceTimeline";
 import ProgressiveImage from "../components/ui/ProgressiveImage";
 import "./About.css";
 
+const awards = [
+  {
+    year: 2024,
+    ko: ["제33회 전국대학교로켓발사대회", "동상(한국과학우주청소년단 총재상)"],
+    en: ["33rd NURA National University Rocket Launch Competition", "Bronze Award (4th Place)"],
+    project: projectsById.ajr1,
+    article: ajr1AwardUrl,
+  },
+  {
+    year: 2025,
+    ko: ["제34회 전국대학교로켓발사대회", "종합 1위"],
+    en: ["34th NURA National University Rocket Launch Competition", "1st Place"],
+  },
+  {
+    year: 2025,
+    ko: ["제34회 전국대학교로켓학술대회", "종합 3위"],
+    en: ["34th NURA National University Rocket Academic Conference", "3rd Place"],
+  },
+  {
+    year: 2026,
+    ko: ["제35회 전국대학교로켓학술대회", "후원사상(LIG풍산프로테크㈜ 대표이사상)"],
+    en: ["35th NURA National University Rocket Academic Conference", "Sponsor Award (LIG Poongsan Protech)"],
+  },
+  {
+    year: 2026,
+    date: { iso: "2026-09-12", ko: "2026년 9월 12일", en: "September 12, 2026" },
+    ko: ["2026년 KASA 우주항공 학술 경연대회", "대학부 우수상 · 한국과학창의재단 이사장 수여"],
+    en: ["2026 KASA Aerospace Academic Competition", "Excellence Award, University Division · KOSAC"],
+  },
+];
+
 export default function About() {
   const ko = useKorean();
-  const [introduction, ...paragraphs] = aboutContent[ko ? "ko" : "en"];
+  const language = ko ? "ko" : "en";
+  const [introduction, ...paragraphs] = aboutContent[language];
 
   return (
     <div className="wrap page about-page">
@@ -40,21 +72,33 @@ export default function About() {
 
       <section className="about-experience about-award" aria-labelledby="awards">
         <h2 id="awards">{ko ? "수상 이력" : "Awards"}</h2>
-        <div>
-          <p className="experience-period">{ko ? "2024. 08" : "Aug 2024"} · AJOURO</p>
-          <h3>{ko ? "제22회 전국항공우주과학경진대회" : "22nd National Aerospace Science Competition"}</h3>
-          <p>
-            {ko
-              ? "대학생 로켓발사대회 부문 동상(4등) · 아주로 팀 수상"
-              : "AJOURO won bronze (4th place) in the university rocket launch competition."}
-          </p>
-          <div className="award-links">
-            <Link to={projectsById.ajr1.path}>{ko ? "AJR-1 프로젝트" : "AJR-1 project"}</Link>
-            <a href={ajr1AwardUrl} target="_blank" rel="noreferrer">
-              {ko ? "아주대학교 수상 기사" : "Ajou University news (Korean)"} ↗
-            </a>
-          </div>
-        </div>
+        <ol>
+          {awards.map((award) => {
+            const [event, result] = award[language];
+            return (
+              <li key={event}>
+                <time className="experience-period">{award.year}</time>
+                <div>
+                  <h3>{event}</h3>
+                  <p>{result}</p>
+                  {award.date && (
+                    <time className="experience-period" dateTime={award.date.iso}>
+                      {award.date[language]}
+                    </time>
+                  )}
+                  {award.project && (
+                    <div className="award-links">
+                      <Link to={award.project.path}>{ko ? "AJR-1 프로젝트" : "AJR-1 project"}</Link>
+                      <a href={award.article} target="_blank" rel="noreferrer">
+                        {ko ? "아주대학교 수상 기사" : "Ajou University news (Korean)"} ↗
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
       <ExperienceTimeline />
     </div>

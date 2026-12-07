@@ -5,7 +5,7 @@ import Hero from "../features/home/Hero";
 import Grid from "../features/projects/ProjectCollection";
 import { useKorean } from "../lib/locale";
 
-const featured = ["vulcan_200", "alpm", "asi"].map((id) => projectsById[id]).filter(Boolean);
+const featured = ["vulcan_200", "alpm", "ajr3"].map((id) => projectsById[id]).filter(Boolean);
 
 export default function Home() {
   const ko = useKorean();

@@ -146,21 +146,30 @@ const terms = new Map(Object.entries({
 }));
 
 const media = new Map(Object.entries({
-  "[YouTube] Static Fire": "YouTube · 지상 연소 시험",
-  "[Instagram] Thrust Curve": "Instagram · 추력 곡선",
-  "[YouTube] Flight Video": "YouTube · 비행 영상",
-  "[Shorts] Flight Video": "Shorts · 비행 영상",
-  "[Instagram] Flight Video": "Instagram · 비행 영상",
-  "Ajou University · AJOURO bronze award (4th place)": "아주대학교 · 아주로 동상 수상(4등)",
-  "Static Test": "지상 시험",
+  "Static fire": "지상 연소 시험",
+  "Test flight": "시험 비행",
+  "Pallas-Mini clip": "Pallas-Mini 짧은 영상",
+  "Flight video": "비행 영상",
+  "Flight clip": "짧은 비행 영상",
+  "AJOURO bronze award (4th place)": "아주로 동상 수상(4등)",
+  "Ground test": "지상 시험",
   "Static Fire": "지상 연소 시험",
   "Engine Top view after Static Fire ( with 2 welded TC )": "지상 연소 시험 후 엔진 상부와 용접된 열전대 2개",
   "Engine & Test Stand view": "엔진과 시험대",
   "Test Stand Top view": "시험대 상부",
+  "Frame components in the workshop": "작업실에서 준비한 프레임 부품",
+  "Assembly in the workshop": "작업실에서 조립 중인 시험대",
+  "Control electronics on the workbench": "작업대 위의 전자 제어 장치",
+  "Camera equipment in the lab": "실험실에 배치한 촬영 장비",
+  "Preparing for the outdoor test": "야외 시험 준비",
+  "Vulcan-200 at the test site": "Vulcan-200 야외 시험 현장",
   "Unlike-Doublet Impinging Injector ( Left: Nominal Type, Right: Film Cooling Type )": "이종 충돌형 인젝터(왼쪽은 기본형, 오른쪽은 막 냉각형)",
   "Engine 3D CAD": "엔진 3D CAD 모델",
   "Engine 3D CAD ( Cross Section view )": "엔진 3D CAD 단면도",
-  "YouTube · Vulcan-200 Project": "YouTube · Vulcan-200 프로젝트",
+  "Project overview": "프로젝트 소개",
+  "Vulcan-200 clip": "Vulcan-200 짧은 영상",
+  "ALPM clip": "ALPM 짧은 영상",
+  "AJR-3 post": "AJR-3 게시물",
   "First static fire": "1차 지상 연소 시험",
   "ALPM during the second static fire": "2차 지상 연소 시험 중인 ALPM",
   "Test setup": "시험 장치",
@@ -175,8 +184,7 @@ const media = new Map(Object.entries({
   Impulse: "역적",
   Overview: "종합",
   "ALPM · Second static fire": "ALPM · 2차 지상 연소 시험",
-  "YouTube · First static fire": "YouTube · 1차 지상 연소 시험",
-  "YouTube · Second static fire": "YouTube · 2차 지상 연소 시험",
+  "Second static fire": "2차 지상 연소 시험",
   "AJR-3 on the launch rail": "발사 레일에 거치한 AJR-3",
   "AJR-3 at the NURA launch site": "NURA 발사장의 AJR-3",
   "AJOURO team on the field": "발사장의 아주로 팀원들",
@@ -197,7 +205,9 @@ function translateRows(rows) {
 const translateMedia = (text) => media.get(text) ?? text;
 
 export function localizeProject(project) {
-  if (!project || !Object.hasOwn(descriptions, project.id)) return project;
+  if (!project) return project;
+  const links = project.links.map((link) => ({ ...link, name: translateMedia(link.name) }));
+  if (!Object.hasOwn(descriptions, project.id)) return { ...project, links };
   const plots = project.plots.map((plot) => ({
     ...plot,
     test: translateMedia(plot.test),
@@ -220,6 +230,6 @@ export function localizeProject(project) {
       ...plots.map((plot) => `${plot.test} · ${plot.label}`),
     ],
     videos: project.videos.map((video) => ({ ...video, title: translateMedia(video.title) })),
-    links: project.links.map((link) => ({ ...link, name: translateMedia(link.name) })),
+    links,
   };
 }

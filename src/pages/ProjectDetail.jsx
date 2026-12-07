@@ -1,6 +1,8 @@
 import useProjectParams from "../lib/useProjectParams";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiPrinter } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiLink, FiPrinter } from "react-icons/fi";
+import { RiNewspaperLine } from "react-icons/ri";
+import { SiInstagram, SiYoutube, SiYoutubeshorts } from "react-icons/si";
 import { projects, projectsById, projectsBySlug, relatedProjects } from "../content/projects";
 import { localizeProject } from "../content/projectsKo";
 import { useKorean } from "../lib/locale";
@@ -9,6 +11,60 @@ import GroundTrack from "../features/projects/GroundTrack";
 import ProjectGallery from "../features/projects/ProjectGallery";
 import MarkdownContent from "../components/ui/MarkdownContent";
 import "./ProjectDetail.css";
+
+function mediaPlatform(url, ko) {
+  const { hostname, pathname } = new URL(url);
+  const host = hostname.replace(/^www\./, "");
+  if (host === "youtu.be" || host === "youtube.com") {
+    return pathname.startsWith("/shorts/")
+      ? { Icon: SiYoutubeshorts, name: "YouTube Shorts" }
+      : { Icon: SiYoutube, name: "YouTube" };
+  }
+  if (host === "instagram.com") return { Icon: SiInstagram, name: "Instagram" };
+  if (host === "ajou.ac.kr") return { Icon: RiNewspaperLine, name: ko ? "아주대학교" : "Ajou University" };
+  return { Icon: FiLink, name: host };
+}
+
+function MediaLink({ link }) {
+  const ko = useKorean();
+  const { Icon, name } = mediaPlatform(link.url, ko);
+  return (
+    <a className="resource" href={link.url} target="_blank" rel="noreferrer" title={name}>
+      <Icon className="platform-icon" aria-hidden="true" />
+      {link.name}
+      <span className="sr-only"> ({name})</span>
+      <FiArrowUpRight aria-hidden="true" />
+    </a>
+  );
+}
+
+function Contributors({ people }) {
+  const ko = useKorean();
+  if (!people?.length) return null;
+
+  return (
+    <section className="contributors" aria-labelledby="contributors-heading">
+      <h2 id="contributors-heading">{ko ? "참여자" : "Contributors"}</h2>
+      <ul>
+        {people.map(({ name, handle, role }) => (
+          <li key={handle}>
+            <div>
+              <strong lang="ko">{name}</strong>
+              <p>{ko ? role.ko : role.en}</p>
+            </div>
+            <a href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">
+              <SiInstagram aria-hidden="true" />
+              <span>
+                @{handle}
+                <span className="sr-only"> (Instagram)</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function Specifications({ project, record }) {
   const ko = useKorean();
@@ -150,15 +206,7 @@ export default function ProjectDetail() {
               <h2 id="media-heading">{ko ? "관련 자료 및 링크" : "Media & links"}</h2>
               <div>
                 {project.links.map((link) => (
-                  <a
-                    className="resource"
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.name} <FiArrowUpRight aria-hidden="true" />
-                  </a>
+                  <MediaLink key={link.url} link={link} />
                 ))}
               </div>
             </section>
@@ -192,6 +240,7 @@ export default function ProjectDetail() {
               <div className="reading">
                 <MarkdownContent content={project.description} />
               </div>
+              <Contributors people={project.contributors} />
             </div>
             {related.length > 0 && (
               <nav className="related-links" aria-labelledby="related-heading">

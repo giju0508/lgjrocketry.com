@@ -12,6 +12,7 @@ const buildProject = ({
   specs,
   specNote,
   team,
+  contributors = [],
   motorId,
   relatedIds = [],
   title,
@@ -36,6 +37,7 @@ const buildProject = ({
   specs,
   specNote,
   team,
+  contributors,
   motorId,
   relatedIds,
   title,
@@ -85,11 +87,11 @@ const allProjects = [
     ],
     links: [
       {
-        name: "[YouTube] Static Fire",
+        name: "Static fire",
         url: "https://youtu.be/y-Bl1bwOfSU?si=TM1PpCnROWI0t8S_",
       },
       {
-        name: "[YouTube] Test Flight",
+        name: "Test flight",
         url: "https://youtu.be/ZTEYskIgb0E",
       },
     ],
@@ -125,12 +127,12 @@ const allProjects = [
     ],
     links: [
       {
-        name: "[YouTube] Static Fire",
+        name: "Static fire",
         url: "https://youtu.be/1du52inQEJk",
       },
       {
-        name: "[Instagram] Thrust Curve",
-        url: "https://www.instagram.com/p/C9tLrcHyIy7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+        name: "Pallas-Mini clip",
+        url: "https://www.instagram.com/reel/C9Z9RQeB2ds/",
       },
       {
         name: "Design File",
@@ -173,15 +175,15 @@ const allProjects = [
     ],
     links: [
       {
-        name: "[YouTube] Flight Video",
+        name: "Flight video",
         url: "https://youtu.be/f6b4FRlGqX4",
       },
       {
-        name: "[Shorts] Flight Video",
+        name: "Flight clip",
         url: "https://youtube.com/shorts/ARVEHhoLQ3k?si=o92ngrxS1qNRs1OR",
       },
       {
-        name: "Ajou University · AJOURO bronze award (4th place)",
+        name: "AJOURO bronze award (4th place)",
         url: ajr1AwardUrl,
       },
     ],
@@ -244,7 +246,7 @@ const allProjects = [
     ],
     links: [
       {
-        name: "Static Test",
+        name: "Ground test",
         url: "https://youtu.be/Z7pxDd2Fwcc",
       },
     ],
@@ -283,7 +285,7 @@ const allProjects = [
     ],
     links: [
       {
-        name: "[Instagram] Flight Video",
+        name: "Flight video",
         url: "https://www.instagram.com/reel/DNKYI02hKgk/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       },
     ],
@@ -345,6 +347,40 @@ const allProjects = [
     title: "Vulcan-200",
     category: "200N GOX / GCH4 Engine",
     role: "Project manager and combustor designer",
+    contributors: [
+      {
+        name: "박재형",
+        handle: "adrockcuber",
+        role: {
+          ko: "공급계 설계, 조립 및 운용",
+          en: "Feed system design, assembly and operation",
+        },
+      },
+      {
+        name: "박원비",
+        handle: "2bee09",
+        role: {
+          ko: "전자 제어 시스템 설계 및 개발, 공급계 조립, 단일 인젝터 슐리렌 촬영",
+          en: "Electronic control system design and development, feed system assembly and single-injector schlieren imaging",
+        },
+      },
+      {
+        name: "김윤채",
+        handle: "yoonchaekim__",
+        role: {
+          ko: "열해석 도구 개발, 공급계 조립",
+          en: "Thermal analysis tool development and feed system assembly",
+        },
+      },
+      {
+        name: "유현수",
+        handle: "hyunsoup_",
+        role: {
+          ko: "공급계 자문 및 조립, 시험 지휘 및 운용",
+          en: "Feed system consultation and assembly, test direction and operations",
+        },
+      },
+    ],
     year: "2025–2026",
     images: [
       "/images/vulcan200/vulcan200_main.png",
@@ -352,6 +388,12 @@ const allProjects = [
       "/images/vulcan200/vulcan200_sub2.jpeg",
       "/images/vulcan200/vulcan200_sub3.jpeg",
       "/images/vulcan200/vulcan200_sub4.jpeg",
+      "/images/vulcan200/workshop.jpg",
+      "/images/vulcan200/frame-assembly.jpg",
+      "/images/vulcan200/electronics.jpg",
+      "/images/vulcan200/lab.jpg",
+      "/images/vulcan200/field-preparation.jpg",
+      "/images/vulcan200/field-overview.jpg",
       "/images/vulcan200/vulcan200_sub5.jpeg",
       "/images/vulcan200/vulcan200_sub6.jpeg",
       "/images/vulcan200/vulcan200_sub7.jpeg",
@@ -363,6 +405,12 @@ const allProjects = [
       "Engine Top view after Static Fire ( with 2 welded TC )",
       "Engine & Test Stand view",
       "Test Stand Top view",
+      "Frame components in the workshop",
+      "Assembly in the workshop",
+      "Control electronics on the workbench",
+      "Camera equipment in the lab",
+      "Preparing for the outdoor test",
+      "Vulcan-200 at the test site",
       "Unlike-Doublet Impinging Injector ( Left: Nominal Type, Right: Film Cooling Type )",
       "Engine 3D CAD",
       "Engine 3D CAD",
@@ -377,12 +425,12 @@ const allProjects = [
     ],
     links: [
       {
-        name: "[YouTube] Static Fire",
+        name: "Static fire",
         url: "https://youtu.be/SW71hS7ijeg",
       },
-      { name: "YouTube · Vulcan-200 Project", url: "https://youtu.be/Xx73Hbmmn40" },
+      { name: "Project overview", url: "https://youtu.be/Xx73Hbmmn40" },
       {
-        name: "Instagram · Vulcan-200",
+        name: "Vulcan-200 clip",
         url: "https://www.instagram.com/reel/Dgk1dXSzcev/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
       },
     ],
@@ -541,12 +589,12 @@ const allProjects = [
     ],
     links: [
       {
-        name: "YouTube · First static fire",
+        name: "First static fire",
         url: "https://youtu.be/dkUpxH47JBM",
       },
-      { name: "YouTube · Second static fire", url: "https://youtu.be/bh4e9BOEqoQ" },
+      { name: "Second static fire", url: "https://youtu.be/bh4e9BOEqoQ" },
       {
-        name: "Instagram · ALPM",
+        name: "ALPM clip",
         url: "https://www.instagram.com/reel/DghSuvATtLN/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
       },
     ],
@@ -601,7 +649,7 @@ const allProjects = [
     ],
     links: [
       {
-        name: "Instagram · AJR-3",
+        name: "AJR-3 post",
         url: "https://www.instagram.com/p/DbxRfbVj_hL/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
       },
     ],

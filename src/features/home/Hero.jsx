@@ -6,7 +6,9 @@ import { archive, groups, groupsKo } from "../../lib/projectCategories";
 import { useKorean } from "../../lib/locale";
 import Picture from "../projects/ProjectPicture";
 
-const showcase = ["vulcan_200", "ajr3", "ajr1"].map((id) => projectsById[id]).filter(Boolean);
+const showcase = ["vulcan_200", "pallas_mini", "pallas_l1000e"]
+  .map((id) => projectsById[id])
+  .filter(Boolean);
 
 export default function Hero() {
   const ko = useKorean();
@@ -20,9 +22,7 @@ export default function Hero() {
           Lee Giju <span>/</span> {ko ? "포트폴리오" : "Portfolio"}
         </p>
         <h1>
-          {ko ? "로켓" : "Rocket"}
-          <br />
-          {ko ? "추진" : "Propulsion"}<span>.</span>
+          {ko ? "로켓 추진" : <>Rocket<br />Propulsion</>}<span>.</span>
         </h1>
         <p className="lead">
           {ko ? "액체 추진부터 고체 모터와 비행체까지," : "Liquid propulsion, solid motors, and flight vehicles."}
@@ -40,7 +40,7 @@ export default function Hero() {
           <figcaption>
             <Link aria-live="polite" to={item.path}>
               <span className="dot" />
-              {item.title}
+              <span className="caption-title">{item.title}</span>
               <span className="caption-field">{(ko ? groupsKo : groups)[item.group]}</span>
               <FiArrowUpRight />
             </Link>
