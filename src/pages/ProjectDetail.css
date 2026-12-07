@@ -258,6 +258,7 @@
     }
   }
   .footage,
+  .project-model,
   .ground-track {
     border-top: 1px solid var(--line);
     margin-top: clamp(40px, 5vw, 76px);

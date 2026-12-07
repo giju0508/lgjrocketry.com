@@ -20,7 +20,7 @@ const introductions = {
     "Liquid engines, solid motors and ignitors at different stages of development and testing.",
   liquid: "Engine and combustor projects, including development models and ground tests.",
   solid: "Solid motor projects, from early concepts to hardware flown on sounding rockets.",
-  ignitor: "The ignitor developed and tested for the Helios 0.3 project.",
+  ignitor: "Development and test records for ignitors across a range of applications.",
   flight:
     "AJOURO sounding rockets flown at NURA. Explore team roles, flight footage and recovery records.",
 };
@@ -30,7 +30,7 @@ const introductionsKo = {
   propulsion: "개발과 시험을 진행한 액체 엔진, 고체 모터, 점화기를 소개합니다.",
   liquid: "액체 엔진과 연소기의 개발 모델과 지상 시험 기록을 확인할 수 있습니다.",
   solid: "초기 설계부터 사운딩 로켓에 탑재한 모터까지, 고체 모터 개발 과정을 담았습니다.",
-  ignitor: "Helios 0.3에 적용하기 위해 개발하고 시험한 점화기입니다.",
+  ignitor: "다양한 용도의 점화기 개발 과정과 시험 기록을 소개합니다.",
   flight: "아주로가 NURA 대회에서 발사한 사운딩 로켓과 담당 업무, 비행 영상, 회수 기록을 소개합니다.",
 };
 

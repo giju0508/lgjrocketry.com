@@ -18,7 +18,6 @@ export default function App() {
   const ko = useKorean();
   return (
     <>
-      <ScrollToTop />
       <Layout>
         <Suspense
           fallback={
@@ -27,6 +26,7 @@ export default function App() {
             </div>
           }
         >
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/software" element={<Software />} />

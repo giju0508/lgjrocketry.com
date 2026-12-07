@@ -9,6 +9,7 @@ import { useKorean } from "../lib/locale";
 import { archive, groups, groupsKo, selectedGroup } from "../lib/projectCategories";
 import GroundTrack from "../features/projects/GroundTrack";
 import ProjectGallery from "../features/projects/ProjectGallery";
+import ProjectModel from "../features/projects/ProjectModel";
 import MarkdownContent from "../components/ui/MarkdownContent";
 import NotFound from "./NotFound";
 import "./ProjectDetail.css";
@@ -169,12 +170,19 @@ export default function ProjectDetail() {
   const flight = id === "ajr3";
   const footageTitle = flight ? (ko ? "비행 영상" : "Flight footage") : (ko ? "시험 영상" : "Test footage");
   const footage = project.videos.length > 0 && <Footage project={project} heading={footageTitle} />;
+  const modelTitle = ko ? "3D 모델" : project.models.length > 1 ? "3D models" : "3D model";
+  const modelSection = project.models.length > 0 && (
+    <ProjectModel models={project.models} heading={modelTitle} title={project.title} />
+  );
+  const modelLink = modelSection && ["model-heading", modelTitle];
   const sections = [
     flight && ["track-heading", ko ? "비행 궤적" : "Flight path"],
     flight && footage && ["footage-heading", footageTitle],
     ["notes-heading", ko ? "프로젝트 소개" : "Project notes"],
     Object.keys(project.specs ?? {}).length > 0 && ["specifications", ko ? "주요 제원" : "Specifications"],
+    project.modelsBeforeFootage && modelLink,
     !flight && footage && ["footage-heading", footageTitle],
+    !project.modelsBeforeFootage && modelLink,
     project.links.length > 0 && ["media-heading", ko ? "관련 자료" : "Media & links"],
   ].filter(Boolean);
 
@@ -265,7 +273,9 @@ export default function ProjectDetail() {
         )}
       </section>
       <Specifications project={project} />
+      {project.modelsBeforeFootage && modelSection}
       {!flight && footage}
+      {!project.modelsBeforeFootage && modelSection}
       {project.links.length > 0 && (
         <section className="project-media" aria-labelledby="media-heading">
           <h2 id="media-heading">{ko ? "관련 자료 및 링크" : "Media & links"}</h2>

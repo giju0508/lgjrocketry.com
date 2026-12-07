@@ -1,6 +1,6 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import { archive, groups, groupsKo, propulsion } from "../../lib/projectCategories";
 import { localizedPath, useKorean } from "../../lib/locale";
 import Brand from "./Brand";
@@ -79,6 +79,7 @@ export default function Navbar({ group }) {
             if (e.target.closest("a")) close();
           }}
         >
+          <NavLink to="/about">{ko ? "소개" : "About"}</NavLink>
           <Link
             to="/projects"
             className={group === "all" && location.pathname === "/projects" ? "active" : ""}
@@ -116,12 +117,12 @@ export default function Navbar({ group }) {
             {labels.flight}
           </Link>
           <NavLink to="/software">{ko ? "소프트웨어" : "Software"}</NavLink>
-          <NavLink to="/about">{ko ? "소개" : "About"}</NavLink>
+          <LanguageSwitch />
           <NavLink
             className={({ isActive }) => (isActive ? "contact active" : "contact")}
             to="/contact"
           >
-            {ko ? "연락처" : "Contact"} <FiArrowUpRight />
+            {ko ? "연락처" : "Contact"} <FiArrowRight />
           </NavLink>
         </nav>
       </div>

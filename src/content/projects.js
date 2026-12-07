@@ -33,6 +33,8 @@ const buildProject = ({
   summary,
   stage,
   videos = [],
+  models = [],
+  modelsBeforeFootage = false,
   cardImage = 0,
   plots = [],
   images = [],
@@ -56,6 +58,8 @@ const buildProject = ({
   summary,
   stage,
   videos,
+  models,
+  modelsBeforeFootage,
   cardImage,
   plots,
   images: [...images, ...plots.map((plot) => plot.src)].map((path) => normalizeAssetPath(path)),
@@ -268,6 +272,13 @@ export const projects = [
   buildProject({
     id: "vulcan_200",
     slug: "vulcan-200",
+    modelsBeforeFootage: true,
+    models: [
+      { name: "Injector", src: "/models/vulcan-200/vulcan-200-injector.glb", orbit: "-32deg 60deg 110%" },
+      { name: "Combustor", src: "/models/vulcan-200/vulcan-200-combustor.glb", orbit: "48deg 66deg 112%" },
+      { name: "Bombe Rig", src: "/models/vulcan-200/vulcan-200-bombe-rig.glb", orbit: "-52deg 68deg 109%" },
+      { name: "Combustor Rig", src: "/models/vulcan-200/vulcan-200-combustor-rig.glb", orbit: "30deg 64deg 95%" },
+    ],
     videos: [
       { youtube: "Xx73Hbmmn40", title: "Project overview" },
       { youtube: "xb0DRcWqOaM", title: "All hot-fire test attempts" },
@@ -384,6 +395,10 @@ export const projects = [
   buildProject({
     id: "pallas_l1000e",
     slug: "1kn-lox-ethanol-combustor",
+    models: [{
+      src: "/models/1kn-lox-ethanol-combustor/1kn-lox-ethanol-combustor.glb",
+      poster: "/images/1kn-lox-ethanol-combustor/1kn-lox-ethanol-combustor-main.jpg",
+    }],
     group: "liquid",
     specs: {
       Type: "Combustor",
@@ -417,6 +432,10 @@ export const projects = [
   buildProject({
     id: "alpm",
     slug: "alpm",
+    models: [{
+      src: "/models/alpm/alpm-v2-mounted.glb",
+      poster: "/images/alpm/alpm-model.png",
+    }],
     team: "AJOURO",
     videos: [
       { youtube: "dkUpxH47JBM", title: "First static fire" },

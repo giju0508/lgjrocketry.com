@@ -78,12 +78,13 @@
   .language {
     display: flex;
     align-items: center;
-    margin-left: auto;
-    margin-right: clamp(14px, 2vw, 32px);
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
     flex-shrink: 0;
+  }
+  .bar > .language {
+    display: none;
   }
   .language a {
     display: grid;
@@ -483,6 +484,14 @@
     .bar {
       height: 64px;
     }
+    .bar > .language {
+      display: flex;
+      margin-left: auto;
+      margin-right: clamp(14px, 2vw, 32px);
+    }
+    nav .language {
+      display: none;
+    }
     .brand {
       font-size: 20px;
     }
@@ -579,7 +588,7 @@
     }
   }
   @media (max-width: 580px) {
-    .language {
+    .bar > .language {
       margin-right: 4px;
     }
     .language a {
