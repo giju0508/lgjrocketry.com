@@ -38,7 +38,7 @@ const english = [
     title: "About Lee Giju",
     description: "Read about Lee Giju’s engineering experience, work with Ajou University’s AJOURO rocket club and competition awards.",
     subtitle: "Experience and awards",
-    photo: "/images/ajr2/ajr2_main.jpg",
+    photo: "/images/ajr-2/ajr-2-main.jpg",
     image: "/social/about.jpg",
   },
   {
@@ -58,7 +58,7 @@ const english = [
     description: project.summary,
     subtitle: groups[project.group] + " · " + project.year,
     photo: project.images[project.cardImage],
-    image: "/social/" + project.id + ".jpg",
+    image: "/social/" + project.slug + ".jpg",
   })),
 ];
 

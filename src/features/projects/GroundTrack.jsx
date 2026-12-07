@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { FiRotateCcw } from "react-icons/fi";
-import segments from "../../content/ajr3Track.json";
+import segments from "../../content/ajr-3-track.json";
 import { useKorean } from "../../lib/locale";
 import "./GroundTrack.css";
 

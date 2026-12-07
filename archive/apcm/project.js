@@ -25,7 +25,7 @@ export default {
   category: "Composite Solid Rocket Motor Demo",
   role: "Propulsion system development",
   year: "2026",
-  images: ["./apcm_main.png", "./apcm_sub1.png", "./apcm_sub2.png", "./apcm_sub3.png"],
+  images: ["./apcm-main.png", "./apcm-gallery-01.png", "./apcm-gallery-02.png", "./apcm-gallery-03.png"],
   descriptionLines: [
     "The single-segment concept allocates about 60% of its total mass to propellant. This figure comes from the design study.",
   ],

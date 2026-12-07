@@ -55,7 +55,7 @@ export default function About() {
           </p>
         </div>
         <ProgressiveImage
-          src="/images/ajr2/ajr2_main.jpg"
+          src="/images/ajr-2/ajr-2-main.jpg"
           alt={ko ? "발사 레일에 장착된 AJR-2" : "AJR-2 on the launch rail"}
           className="about-photo"
           imageClassName="object-cover object-center"

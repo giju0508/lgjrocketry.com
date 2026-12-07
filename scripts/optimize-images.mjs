@@ -22,7 +22,7 @@ async function exportReportPlots() {
     ["pressure", 0, 928, 872],
     ["impulse", 1350, 928, 872],
   ];
-  const folder = path.join(publicDir, "optimized/plots");
+  const folder = path.join(publicDir, "optimized/plots/alpm");
   await mkdir(folder, { recursive: true });
   for (const [name, x, y, panelHeight] of panels) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="${panelHeight + 40}" viewBox="0 0 1390 ${panelHeight + 40}">
@@ -32,7 +32,7 @@ async function exportReportPlots() {
         <image width="${width}" height="${height}" href="data:image/png;base64,${report.toString("base64")}"/>
       </svg>
     </svg>`;
-    await writeFile(path.join(folder, `alpm-plot-${name}.svg`), svg);
+    await writeFile(path.join(folder, `alpm-static-fire-02-${name}.svg`), svg);
   }
 }
 
@@ -46,7 +46,7 @@ async function findImages(directory) {
 }
 
 await exportReportPlots();
-const images = [...await findImages(path.join(publicDir, "images")), path.join(publicDir, "LGJLogo.png")];
+const images = [...await findImages(path.join(publicDir, "images")), path.join(publicDir, "lgj-logo.png")];
 
 for (const file of images) {
   const input = await readFile(file);

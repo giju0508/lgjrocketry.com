@@ -7,11 +7,11 @@ export default {
   role: "Propulsion system development",
   year: "2026",
   images: [
-    "./alpm_main.png",
-    "./alpm_sub1.png",
-    "./alpm_sub2.png",
-    "./alpm_sub3.png",
-    "./alpm_sub4.png",
+    "./alpm-main.png",
+    "./alpm-gallery-01.png",
+    "./alpm-gallery-02.png",
+    "./alpm-gallery-03.png",
+    "./alpm-gallery-04.png",
   ],
   descriptionLines: [
     "- I-Class KNSB Motor ( derived from Pallas - Mini )",
