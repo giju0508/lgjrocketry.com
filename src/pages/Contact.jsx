@@ -31,8 +31,8 @@ const Contact = () => {
     invalid: ko ? "올바른 이메일 주소를 입력해 주세요." : "Please enter a valid email address.",
     success: ko ? "메시지를 보냈습니다." : "Message sent successfully.",
     failed: ko
-      ? "메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요."
-      : "Failed to send message. Please try again later.",
+      ? "메시지를 보내지 못했습니다. 다시 시도하거나 이메일로 연락해 주세요."
+      : "Your message could not be sent. Please try again or email us.",
   };
   const [fields, setFields] = useState({ name: "", email: "" });
   const form = { message: inquiry, ...fields };
@@ -82,7 +82,8 @@ const Contact = () => {
       setStatus("success");
       setFields({ name: "", email: "", message: "" });
     } catch (error) {
-      console.error("EmailJS error:", error);
+      const reason = error?.text ?? error?.message ?? String(error);
+      console.error(`EmailJS send failed (${error?.status ?? "client"}): ${reason}`);
       setStatus("failed");
     } finally {
       setIsSending(false);
@@ -166,10 +167,14 @@ const Contact = () => {
             {canSend ? messages[status] : (
               <span className="text-zinc-600">
                 {hydrated
-                  ? (ko ? "현재 양식으로 전송할 수 없습니다. 이메일로 연락해 주세요. " : "This form is unavailable. Please email ")
-                  : (ko ? "양식이 열리지 않으면 이메일로 연락해 주세요. " : "If the form is unavailable, email ")}
-                <a className="underline" href={`mailto:${contactContent.email}`}>{contactContent.email}</a>
+                  ? (ko ? "현재 양식으로 전송할 수 없습니다. 이메일로 연락해 주세요." : "This form is unavailable. Please email us.")
+                  : (ko ? "양식이 열리지 않으면 이메일로 연락해 주세요." : "If the form is unavailable, email us.")}
               </span>
+            )}
+            {(!canSend || status === "failed") && (
+              <a className="ml-1 text-zinc-600 underline" href={`mailto:${contactContent.email}`}>
+                {contactContent.email}
+              </a>
             )}
           </p>
         </form>
