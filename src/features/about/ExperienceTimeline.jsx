@@ -8,7 +8,7 @@ export default function ExperienceTimeline() {
     <section className="about-experience" aria-labelledby="experience-title">
       <h2 id="experience-title">{ko ? "학력 및 경력" : "Experience"}</h2>
       <ol>
-        {experienceTimeline(ko).map((item) => (
+        {experienceTimeline(ko).reverse().map((item) => (
           <li key={item.id}>
             <p className="experience-period">{item.period}</p>
             <h3>{item.role}</h3>

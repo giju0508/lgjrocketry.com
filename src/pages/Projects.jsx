@@ -1,6 +1,6 @@
 import useProjectParams from "../lib/useProjectParams";
 import { FiGrid, FiList, FiArrowUpRight } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../content/projects";
 import { localizeProject } from "../content/projectsKo";
 import { useKorean } from "../lib/locale";
@@ -63,12 +63,14 @@ export default function Projects() {
   const ko = useKorean();
   const labels = ko ? groupsKo : groups;
   const params = useProjectParams();
+  const navigate = useNavigate();
   const index = params.get("view") === "index";
+  const oldest = params.get("sort") === "oldest";
   const group = selectedGroup(params);
   const items = projects
     .filter((p) => matchesGroup(p, group))
-    .reverse()
-    .sort((a, b) => Number(b.year.slice(-4)) - Number(a.year.slice(-4)));
+    .sort((a, b) => Number(a.year.slice(-4)) - Number(b.year.slice(-4)));
+  if (!oldest) items.reverse();
   const Collection = index ? ProjectIndex : Grid;
 
   return (
@@ -84,14 +86,14 @@ export default function Projects() {
           <Link
             aria-label={ko ? "격자 보기" : "Grid view"}
             aria-current={!index ? "true" : undefined}
-            to={archive(group)}
+            to={archive(group, false, oldest)}
           >
             <FiGrid />
           </Link>
           <Link
             aria-label={ko ? "목록 보기" : "List view"}
             aria-current={index ? "true" : undefined}
-            to={archive(group, true)}
+            to={archive(group, true, oldest)}
           >
             <FiList />
           </Link>
@@ -104,16 +106,26 @@ export default function Projects() {
             <Link
               key={key}
               aria-current={group === key ? "page" : undefined}
-              to={archive(key, index)}
+              to={archive(key, index, oldest)}
             >
               {labels[key]}
             </Link>
           ))}
       </div>
-      <p className="project-count" aria-live="polite">
-        {ko ? `프로젝트 ${items.length}개` : `${items.length} ${items.length === 1 ? "project" : "projects"}`}
-      </p>
-      <Collection items={items} search={filterSearch(group, index)} />
+      <div className="archive-results">
+        <p aria-live="polite">
+          {ko ? `프로젝트 ${items.length}개` : `${items.length} ${items.length === 1 ? "project" : "projects"}`}
+        </p>
+        <select
+          aria-label={ko ? "프로젝트 정렬" : "Sort projects"}
+          value={oldest ? "oldest" : "newest"}
+          onChange={(event) => navigate(archive(group, index, event.target.value === "oldest"))}
+        >
+          <option value="newest">{ko ? "최신순" : "Newest first"}</option>
+          <option value="oldest">{ko ? "오래된순" : "Oldest first"}</option>
+        </select>
+      </div>
+      <Collection items={items} search={filterSearch(group, index, oldest)} />
     </section>
   );
 }

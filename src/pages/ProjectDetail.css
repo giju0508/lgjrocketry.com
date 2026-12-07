@@ -80,6 +80,13 @@
   .sheet h2 {
     font-size: clamp(29px, 2.8vw, 42px);
   }
+  .split-sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+  .split-sheet h2 {
+    grid-column: 1 / -1;
+  }
   .sheet table {
     width: 100%;
     table-layout: fixed;
@@ -93,6 +100,7 @@
   .sheet td {
     vertical-align: top;
     padding-block: 16px;
+    overflow-wrap: anywhere;
   }
   .sheet th {
     text-align: left;
@@ -231,8 +239,23 @@
     filter: blur(5px);
     user-select: none;
   }
-  .jump {
-    margin-right: 22px;
+  .section-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 22px;
+  }
+  .to-top {
+    display: flex;
+    width: fit-content;
+    margin: 36px 0 0 auto;
+  }
+  @media (max-width: 899px) {
+    .split-sheet {
+      row-gap: 0;
+    }
+    .split-sheet h2 {
+      margin-bottom: 22px;
+    }
   }
   .footage,
   .ground-track {
@@ -249,6 +272,13 @@
   .films figure:only-child {
     grid-column: 1/-1;
   }
+  .films iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 14px;
+    background: #141517;
+  }
   .films video {
     width: 100%;
     background: #141517;
@@ -261,9 +291,22 @@
     aspect-ratio: 16/9;
   }
   .films figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
     margin-top: 12px;
     font-size: 14px;
     color: var(--muted);
+  }
+  .films figcaption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .films figcaption a:hover {
+    color: #b43800;
   }
   .ground-track {
     display: grid;

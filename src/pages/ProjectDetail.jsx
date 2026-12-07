@@ -1,6 +1,6 @@
 import useProjectParams from "../lib/useProjectParams";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiLink } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUp, FiArrowUpRight, FiChevronDown, FiLink } from "react-icons/fi";
 import { RiNewspaperLine } from "react-icons/ri";
 import { SiInstagram, SiYoutube, SiYoutubeshorts } from "react-icons/si";
 import { projects, projectsById, projectsBySlug, relatedProjects } from "../content/projects";
@@ -10,6 +10,7 @@ import { archive, groups, groupsKo, selectedGroup } from "../lib/projectCategori
 import GroundTrack from "../features/projects/GroundTrack";
 import ProjectGallery from "../features/projects/ProjectGallery";
 import MarkdownContent from "../components/ui/MarkdownContent";
+import NotFound from "./NotFound";
 import "./ProjectDetail.css";
 
 function mediaPlatform(url, ko) {
@@ -66,35 +67,78 @@ function Contributors({ people }) {
   );
 }
 
-function Specifications({ project, record }) {
+function Specifications({ project }) {
   const ko = useKorean();
-  const rows = Object.entries(record?.rows ?? project.specs ?? {});
-  const heading = record ? "record-heading" : "spec-heading";
+  const rows = Object.entries(project.specs ?? {});
   if (!rows.length) return null;
+  const middle = Math.ceil(rows.length / 2);
+  const columns = rows.length >= 9 ? [rows.slice(0, middle), rows.slice(middle)] : [rows];
   return (
-    <section
-      className={record ? "sheet test-record" : "sheet"}
-      aria-labelledby={heading}
-      id={record ? "test-record" : "specifications"}
-    >
-      <h2 id={heading}>{record?.title || (ko ? "주요 제원" : "Specifications")}</h2>
-      <table aria-labelledby={heading}>
-        <tbody>
-          {rows.map(([label, value]) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
-              <td>
-                {value ?? (
-                  <span className="redacted">
-                    <span aria-hidden="true">000.00 m</span>
-                    <span className="sr-only">{ko ? "비공개" : "Withheld"}</span>
-                  </span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <section className={columns.length > 1 ? "sheet split-sheet" : "sheet"} aria-labelledby="spec-heading" id="specifications">
+      <h2 id="spec-heading">{ko ? "주요 제원" : "Specifications"}</h2>
+      {columns.map((column) => (
+        <table key={column[0][0]} aria-labelledby="spec-heading">
+          <tbody>
+            {column.map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>
+                  {value ?? (
+                    <span className="redacted">
+                      <span aria-hidden="true">000.00 m</span>
+                      <span className="sr-only">{ko ? "비공개" : "Withheld"}</span>
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </section>
+  );
+}
+
+function Footage({ project, heading }) {
+  const ko = useKorean();
+  return (
+    <section className="footage" aria-labelledby="footage-heading">
+      <h2 id="footage-heading">{heading}</h2>
+      <div className="films">
+        {project.videos.map(({ file, youtube, title }) => (
+          <figure key={youtube || file}>
+            {youtube ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtube}`}
+                title={`${project.title} · ${title}`}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <video
+                aria-label={title}
+                poster={`/videos/${file}.jpg`}
+                src={`/videos/${file}.mp4`}
+                controls
+                playsInline
+                preload="none"
+              />
+            )}
+            <figcaption>
+              {youtube ? (
+                <a href={`https://youtu.be/${youtube}`} target="_blank" rel="noreferrer">
+                  {title} <FiArrowUpRight aria-hidden="true" />
+                </a>
+              ) : title}
+              {youtube && file && (
+                <a href={`/videos/${file}.mp4`}>{ko ? "원본 영상" : "Original video"}</a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
@@ -111,146 +155,130 @@ export default function ProjectDetail() {
     if (Object.hasOwn(projectsById, legacyId)) {
       return <Navigate replace to={{ pathname: projectsById[legacyId].path, search, hash }} />;
     }
+    return <NotFound project />;
   }
-  const id = source?.id;
+  const id = source.id;
   const group = selectedGroup(params);
-  const project = ko && source ? localizeProject(source) : source;
-  const motor = projectsById[project?.motorId];
+  const project = ko ? localizeProject(source) : source;
+  const motor = projectsById[project.motorId];
   const flightLinks = motor ? [motor] : projects.filter((vehicle) => vehicle.motorId === id);
-  const related = source ? relatedProjects(source) : [];
+  const related = relatedProjects(source);
   const titleOf = (entry) => (ko ? localizeProject(entry).title : entry.title);
-  const footage = ko ? { flight: "비행 영상", test: "시험 영상" } : { flight: "Flight footage", test: "Test footage" };
   const index = params.get("view") === "index";
+  const oldest = params.get("sort") === "oldest";
+  const flight = id === "ajr3";
+  const footageTitle = flight ? (ko ? "비행 영상" : "Flight footage") : (ko ? "시험 영상" : "Test footage");
+  const footage = project.videos.length > 0 && <Footage project={project} heading={footageTitle} />;
+  const sections = [
+    flight && ["track-heading", ko ? "비행 궤적" : "Flight path"],
+    flight && footage && ["footage-heading", footageTitle],
+    ["notes-heading", ko ? "프로젝트 소개" : "Project notes"],
+    Object.keys(project.specs ?? {}).length > 0 && ["specifications", ko ? "주요 제원" : "Specifications"],
+    !flight && footage && ["footage-heading", footageTitle],
+    project.links.length > 0 && ["media-heading", ko ? "관련 자료" : "Media & links"],
+  ].filter(Boolean);
 
   return (
     <article key={id} className="wrap page project">
-      <Link className="back" to={archive(group, index)}>
+      <Link className="back" to={archive(group, index, oldest)}>
         <FiArrowLeft />
         {labels[group]}
       </Link>
-      {project ? (
-        <>
-          <div className="profile">
+      <div className="profile">
+        <div>
+          <p className="kicker">
+            <Link to={archive(project.group)}>{labels[project.group]}</Link>
+            <span>/</span> {project.year}
+          </p>
+          <h1>{project.title}</h1>
+          <p className="lead">{project.summary || project.category}</p>
+          <dl className="profile-facts">
             <div>
-              <p className="kicker">
-                <Link to={archive(project.group)}>{labels[project.group]}</Link>
-                <span>/</span> {project.year}
-              </p>
-              <h1>{project.title}</h1>
-              <p className="lead">{project.summary || project.category}</p>
-              <dl className="profile-facts">
-                <div>
-                  <dt>{ko ? "상태" : "Status"}</dt>
-                  <dd>
-                    <span className="dot" />
-                    {project.stage}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{ko ? "담당 업무" : "My role"}</dt>
-                  <dd>{project.role}</dd>
-                </div>
-                {project.team && (
-                  <div>
-                    <dt>{ko ? "소속" : "Team"}</dt>
-                    <dd>{project.team}</dd>
-                  </div>
-                )}
-                {flightLinks.length > 0 && (
-                  <div>
-                    <dt>{motor ? (ko ? "탑재 모터" : "Motor") : (ko ? "탑재 기체" : "Flown on")}</dt>
-                    <dd className="related-projects">
-                      {flightLinks.map((entry) => (
-                        <Link key={entry.id} to={entry.path}>
-                          {titleOf(entry)} <FiArrowUpRight aria-hidden="true" />
-                        </Link>
-                      ))}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              {id === "ajr3" && (
-                <a className="jump" href="#track-heading">
-                  {ko ? "비행 궤적" : "Flight path"} <FiChevronDown />
-                </a>
-              )}
-              {project.testRecord && (
-                <a className="jump" href="#test-record">
-                  {project.testRecord.title} <FiChevronDown />
-                </a>
-              )}
-              <a className="jump" href="#specifications">
-                {ko ? "주요 제원" : "Specifications"} <FiChevronDown />
-              </a>
+              <dt>{ko ? "상태" : "Status"}</dt>
+              <dd>
+                <span className="dot" />
+                {project.stage}
+              </dd>
             </div>
-            <div className="gallery">
-              <ProjectGallery
-                key={id}
-                images={project.images}
-                captions={project.captions}
-                plots={project.plots}
-                title={project.title}
-              />
+            <div>
+              <dt>{ko ? "담당 업무" : "My role"}</dt>
+              <dd>{project.role}</dd>
             </div>
-          </div>
-          {project.links.length > 0 && (
-            <section className="project-media" aria-labelledby="media-heading">
-              <h2 id="media-heading">{ko ? "관련 자료 및 링크" : "Media & links"}</h2>
+            {project.team && (
               <div>
-                {project.links.map((link) => (
-                  <MediaLink key={link.url} link={link} />
-                ))}
+                <dt>{ko ? "소속" : "Team"}</dt>
+                <dd>{project.team}</dd>
               </div>
-            </section>
-          )}
-          {id === "ajr3" && <GroundTrack />}
-          {project.testRecord && <Specifications project={project} record={project.testRecord} />}
-          {project.videos.length > 0 && (
-            <section className="footage" aria-labelledby="footage-heading">
-              <h2 id="footage-heading">{id === "ajr3" ? footage.flight : footage.test}</h2>
-              <div className="films">
-                {project.videos.map(({ file, title }) => (
-                  <figure key={file}>
-                    <video
-                      aria-label={title}
-                      poster={"/videos/" + file + ".jpg"}
-                      src={"/videos/" + file + ".mp4"}
-                      controls
-                      playsInline
-                      preload="none"
-                    />
-                    <figcaption>{title}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
-          <section className="project-more">
-            <div>
-              <h2>{ko ? "프로젝트 소개" : "Project notes"}</h2>
-              <div className="reading">
-                <MarkdownContent content={project.description} />
-              </div>
-              <Contributors people={project.contributors} />
-            </div>
-            {related.length > 0 && (
-              <nav className="related-links" aria-labelledby="related-heading">
-                <h2 id="related-heading">{ko ? "관련 프로젝트" : "Related Projects"}</h2>
-                {related.map((entry) => (
-                  <Link key={entry.id} to={entry.path}>
-                    <span>{titleOf(entry)}</span>
-                    <small>{entry.year}</small>
-                    <FiArrowUpRight aria-hidden="true" />
-                  </Link>
-                ))}
-              </nav>
             )}
-          </section>
-          <Specifications project={project} />
-        </>
-      ) : (
-        <h1>{ko ? "프로젝트를 찾을 수 없습니다" : "Project not found"}</h1>
+            {flightLinks.length > 0 && (
+              <div>
+                <dt>{motor ? (ko ? "탑재 모터" : "Motor") : (ko ? "탑재 기체" : "Flown on")}</dt>
+                <dd className="related-projects">
+                  {flightLinks.map((entry) => (
+                    <Link key={entry.id} to={entry.path}>
+                      {titleOf(entry)} <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+          <nav className="section-links" aria-label={ko ? "섹션 바로가기" : "On this page"}>
+            {sections.map(([target, label]) => (
+              <a key={target} className="jump" href={`#${target}`}>
+                {label} <FiChevronDown aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className="gallery">
+          <ProjectGallery
+            key={id}
+            images={project.images}
+            captions={project.captions}
+            plots={project.plots}
+            title={project.title}
+          />
+        </div>
+      </div>
+      {flight && <GroundTrack />}
+      {flight && footage}
+      <section className="project-more">
+        <div>
+          <h2 id="notes-heading">{ko ? "프로젝트 소개" : "Project notes"}</h2>
+          <div className="reading">
+            <MarkdownContent content={project.description} />
+          </div>
+          <Contributors people={project.contributors} />
+        </div>
+        {related.length > 0 && (
+          <nav className="related-links" aria-labelledby="related-heading">
+            <h2 id="related-heading">{ko ? "관련 프로젝트" : "Related Projects"}</h2>
+            {related.map((entry) => (
+              <Link key={entry.id} to={entry.path}>
+                <span>{titleOf(entry)}</span>
+                <small>{entry.year}</small>
+                <FiArrowUpRight aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+        )}
+      </section>
+      <Specifications project={project} />
+      {!flight && footage}
+      {project.links.length > 0 && (
+        <section className="project-media" aria-labelledby="media-heading">
+          <h2 id="media-heading">{ko ? "관련 자료 및 링크" : "Media & links"}</h2>
+          <div>
+            {project.links.map((link) => (
+              <MediaLink key={link.url} link={link} />
+            ))}
+          </div>
+        </section>
       )}
+      <a className="jump to-top" href="#main">
+        {ko ? "맨 위로" : "Back to top"} <FiArrowUp aria-hidden="true" />
+      </a>
     </article>
   );
 }

@@ -31,13 +31,14 @@ export function matchesGroup(project, group) {
   return project.group === group;
 }
 
-export function filterSearch(group, index = false) {
+export function filterSearch(group, index = false, oldest = false) {
   const params = new URLSearchParams();
   if (group !== "all") params.set("field", group);
   if (index) params.set("view", "index");
+  if (oldest) params.set("sort", "oldest");
   return params.size ? "?" + params : "";
 }
 
-export function archive(group, index) {
-  return "/projects" + filterSearch(group, index);
+export function archive(group, index, oldest) {
+  return "/projects" + filterSearch(group, index, oldest);
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { projectsById } from "../../content/projects";
+import { localizeProject } from "../../content/projectsKo";
 import { archive, groups, groupsKo } from "../../lib/projectCategories";
 import { useKorean } from "../../lib/locale";
 import Picture from "../projects/ProjectPicture";
@@ -13,7 +14,7 @@ const showcase = ["vulcan_200", "pallas_mini", "pallas_l1000e"]
 export default function Hero() {
   const ko = useKorean();
   const [index, setIndex] = useState(0);
-  const item = showcase[index];
+  const item = ko ? localizeProject(showcase[index]) : showcase[index];
   const step = (delta) => setIndex((i) => (i + delta + showcase.length) % showcase.length);
   return (
     <section className="wrap intro">
@@ -39,10 +40,13 @@ export default function Hero() {
           </Link>
           <figcaption>
             <Link aria-live="polite" to={item.path}>
-              <span className="dot" />
-              <span className="caption-title">{item.title}</span>
-              <span className="caption-field">{(ko ? groupsKo : groups)[item.group]}</span>
-              <FiArrowUpRight />
+              <span className="caption-title">
+                <span className="dot" />
+                {item.title}
+                <span className="caption-field">{(ko ? groupsKo : groups)[item.group]}</span>
+                <FiArrowUpRight aria-hidden="true" />
+              </span>
+              <span className="caption-status">{item.year} · {item.stage}</span>
             </Link>
             <div className="controls">
               <small>

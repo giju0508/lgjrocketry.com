@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate, Link } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/layout/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
+import NotFound from "./pages/NotFound";
 import "./site.css";
 import { useKorean } from "./lib/locale";
 
@@ -34,17 +35,7 @@ export default function App() {
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/demo" element={<Navigate to="/" replace />} />
-            <Route
-              path="*"
-              element={
-                <section className="wrap page">
-                  <h1>{ko ? "페이지를 찾을 수 없습니다" : "Page not found"}</h1>
-                  <Link className="primary" to="/">
-                    {ko ? "홈으로" : "Return home"}
-                  </Link>
-                </section>
-              }
-            />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>

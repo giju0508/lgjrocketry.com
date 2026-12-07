@@ -1,0 +1,27 @@
+.site .not-found {
+  padding-block: clamp(72px, 16vh, 180px);
+}
+
+.site .not-found h1 {
+  line-height: 1.15;
+}
+
+.site .not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 36px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.site .not-found-actions .primary {
+  margin-top: 0;
+}
+
+.site .not-found-actions a:not(.primary) {
+  padding-block: 12px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

@@ -23,8 +23,21 @@ for (const page of pages) {
   await writeFile(file, html);
 }
 
-// Keep the router available for unknown URLs and old client-side aliases.
-await writeFile(path.join(outDir, "404.html"), template);
+// Vercel serves this file for both locales. The router selects the language when JS runs.
+const fallback = `<noscript>
+  <div class="site">
+    <main class="wrap page not-found">
+      <p class="kicker">LGJ Rocketry / 404</p>
+      <h1>Page not found<span>.</span></h1>
+      <p class="lead" lang="ko">페이지를 찾을 수 없습니다.</p>
+      <div class="not-found-actions">
+        <a class="primary" href="/">Return home</a>
+        <a lang="ko" href="/ko">홈으로</a>
+      </div>
+    </main>
+  </div>
+</noscript>`;
+await writeFile(path.join(outDir, "404.html"), template.replace(root, root + fallback));
 const urls = pages.map(({ path }) => "  <url><loc>" + origin + path + "</loc></url>");
 await writeFile(path.join(outDir, "sitemap.xml"), [
   '<?xml version="1.0" encoding="UTF-8"?>',

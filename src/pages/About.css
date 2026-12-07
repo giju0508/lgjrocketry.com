@@ -53,27 +53,19 @@
   text-decoration-color: currentColor;
 }
 
-.about-experience {
+.about-timelines {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 2.4fr);
-  gap: 38px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 96px);
   border-top: 1px solid var(--line);
   padding-top: clamp(40px, 5vw, 76px);
 }
 
-.about-award {
-  padding-bottom: clamp(40px, 5vw, 76px);
+.about-experience ol {
+  margin-top: clamp(24px, 3vw, 42px);
 }
 
-.about-award li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px clamp(16px, 3vw, 36px);
-}
-
-.about-award li h3 {
-  margin-top: 0;
-  font-size: clamp(18px, 1.4vw, 22px);
+.about-experience li h3 {
   text-wrap: pretty;
 }
 
@@ -85,19 +77,19 @@
   font-size: 15px;
 }
 
-.about-experience:not(.about-award) li {
+.about-experience li {
   position: relative;
   padding: 0 0 42px 32px;
   margin-left: 5px;
   border-left: 1px solid var(--line);
 }
 
-.about-experience:not(.about-award) li:last-child {
+.about-experience li:last-child {
   padding-bottom: 0;
   border-color: transparent;
 }
 
-.about-experience:not(.about-award) li::before {
+.about-experience li::before {
   content: "";
   position: absolute;
   top: 7px;
@@ -136,24 +128,18 @@
 
 @media (max-width: 819px) {
   .about-profile,
-  .about-experience {
+  .about-timelines {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .about-experience:not(.about-award) li {
+  .about-experience li {
     padding-left: 22px;
   }
-}
 
-.about-award li + li {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 520px) {
-  .about-award li {
-    grid-template-columns: 1fr;
+  .about-award {
+    margin-top: 12px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
   }
 }

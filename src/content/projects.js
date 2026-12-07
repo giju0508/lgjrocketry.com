@@ -5,6 +5,18 @@ export const ajr1AwardUrl =
 
 const buildDescription = (lines) => lines.join("\n");
 
+function projectLinks(links, videos) {
+  const resources = links.filter((link) => link.url && link.url !== "#");
+  for (const { youtube, title } of videos) {
+    if (!youtube) continue;
+    const url = `https://youtu.be/${youtube}`;
+    if (!resources.some((link) => link.url === url)) {
+      resources.push({ name: title, url });
+    }
+  }
+  return resources;
+}
+
 const buildProject = ({
   id,
   slug,
@@ -22,7 +34,6 @@ const buildProject = ({
   stage,
   videos = [],
   cardImage = 0,
-  testRecord,
   plots = [],
   images = [],
   captions = [],
@@ -46,7 +57,6 @@ const buildProject = ({
   stage,
   videos,
   cardImage,
-  testRecord,
   plots,
   images: [...images, ...plots.map((plot) => plot.src)].map((path) => normalizeAssetPath(path)),
   captions: plots.length
@@ -56,10 +66,8 @@ const buildProject = ({
       ]
     : captions,
   description: buildDescription(descriptionLines),
-  links: links.filter((link) => link.url && link.url !== "#"),
+  links: projectLinks(links, videos),
 });
-
-const hiddenProjectIds = new Set(["nalda2", "pallas_l2000e", "pallas_micro_v4"]);
 
 const ajouroMotorSpecs = {
   Casing: "6061-T6",
@@ -68,56 +76,26 @@ const ajouroMotorSpecs = {
   "Pressure port (ground test model)": '1/8" NPT · Forward closure',
 };
 
-const allProjects = [
-  buildProject({
-    id: "nalda2",
-    slug: "nalda-2",
-    group: "flight",
-    title: "NALDA - 2",
-    category: "600m-Class Sounding Rocket",
-    role: "Team Leader & Propulsion Module Development",
-    year: "2023",
-    images: [
-      "/images/nalda2/nalda2_main.png",
-      "/images/nalda2/nalda2_rocket.jpg",
-      "/images/nalda2/nalda2_srm.jpg",
-      "/images/nalda2/nalda2_rocket_modeling.png",
-      "/images/nalda2/nalda2_rocket_motor_modeling.png",
-      "/images/nalda2/nadla2_grain_manufacturing.jpg",
-    ],
-    descriptionLines: [
-      "- My First Rocket Engine Test & Flight",
-      "- Sounding Rocket with I Class KNSB Motor",
-      "- A thrilling flight test (Don't try this at home)",
-    ],
-    links: [
-      {
-        name: "Static fire",
-        url: "https://youtu.be/y-Bl1bwOfSU?si=TM1PpCnROWI0t8S_",
-      },
-      {
-        name: "Test flight",
-        url: "https://youtu.be/ZTEYskIgb0E",
-      },
-    ],
-  }),
+export const projects = [
   buildProject({
     id: "pallas_mini",
     slug: "pallas-mini",
+    videos: [{ youtube: "1du52inQEJk", title: "Static fire" }],
     team: "AJOURO",
     group: "solid",
     specs: {
-      "Motor class": "I",
+      "Motor class": "I152",
       Propellant: "KNSB",
-      "Total mass": "1 kg",
+      Thrust: "152 N",
+      "Total mass": "1.00 kg",
       "Propellant mass fraction": "Approx. 40%",
-      "Specific impulse (sea level)": "107 s",
+      "Specific impulse": "107 s",
       ...ajouroMotorSpecs,
     },
     summary: "AJOURO’s first solid rocket motor, verified in five static fires and two flights.",
     stage: "Flight Proven",
     title: "Pallas-Mini",
-    category: "Flight Proven I-Class KNSB Motor",
+    category: "Flight Proven I152 KNSB Motor",
     role: "Propulsion system development",
     year: "2024",
     images: [
@@ -134,10 +112,6 @@ const allProjects = [
       "We verified the motor in five static fires and two flights, one on AJR-1 and one on AJR-2.",
     ],
     links: [
-      {
-        name: "Static fire",
-        url: "https://youtu.be/1du52inQEJk",
-      },
       {
         name: "Pallas-Mini clip",
         url: "https://www.instagram.com/reel/C9Z9RQeB2ds/",
@@ -202,11 +176,10 @@ const allProjects = [
     group: "liquid",
     specs: {
       Type: "Combustor",
-      "Thrust class": "3 kN",
-      Propellants: "LOX / Kerosene",
+      Thrust: "3 kN",
+      Propellants: "LOX/Kerosene",
       Manufacturing: "Powder bed fusion",
-      "Display model": "STS316L",
-      "Development model": "IN718",
+      Material: "STS316L",
     },
     summary: "A stainless steel display model of VFSpace’s 3 kN LOX/kerosene combustor design.",
     stage: "Display model built",
@@ -233,7 +206,7 @@ const allProjects = [
     group: "ignitor",
     specs: {
       Type: "Augmented spark ignitor",
-      Propellants: "GOX / GCH4",
+      Propellants: "GOX/GCH4",
       Application: "Helios 0.3",
       Construction: "One-piece, billet-machined",
       "Test record": "Ground test",
@@ -293,61 +266,29 @@ const allProjects = [
     ],
   }),
   buildProject({
-    id: "pallas_l2000e",
-    slug: "pallas-l2000e",
-    group: "liquid",
-    title: "Pallas - L2000E",
-    category: "2kN LOX/Ethanol Combustor",
-    role: "Designer",
-    year: "2026",
-    images: [
-      "/images/pallas_l2000e/pallas_l2000e_main.png",
-      "/images/pallas_l2000e/pallas_l2000e_sub1.png",
-      "/images/pallas_l2000e/pallas_l2000e_sub2.png",
-      "/images/pallas_l2000e/pallas_l2000e_sub3.png",
-      "/images/pallas_l2000e/pallas_l2000e_sub4.png",
-      "/images/pallas_l2000e/pallas_l2000e_sub5.png",
-    ],
-    descriptionLines: [
-      "- 2kN Ethalox Demo LRE",
-      "",
-      "- LOX-centered Pintle Injector (Clean-Sheet Design)",
-      "",
-      "| Item | Value |",
-      "|:---:|:---:|",
-      "| Thrust | 2000 N (SL) |",
-      "| Propellant | LOX/Ethanol |",
-      "| Injector | Pintle Injector |",
-      "| Cooling | Ablative (Graphite Inner) |",
-      "| Chamber Pressure | 15 bar ( 1.5MPa ) |",
-      "| Isp (SL) | 206 s |",
-      "| Isp (Vac) | 236 s |",
-    ],
-    links: [
-      {
-        name: "Design File",
-        url: "#",
-      },
-    ],
-  }),
-  buildProject({
     id: "vulcan_200",
     slug: "vulcan-200",
+    videos: [
+      { youtube: "Xx73Hbmmn40", title: "Project overview" },
+      { youtube: "xb0DRcWqOaM", title: "All hot-fire test attempts" },
+    ],
     cardImage: 1,
     group: "liquid",
     specs: {
       Type: "Engine",
       Injector: "Unlike-doublet impinging injector",
-      "Nominal thrust": "200 N",
-      "Design thrust": "189 N",
-      Propellants: "GOX / GCH4",
+      Thrust: "200 N",
+      "Design Thrust": "189 N",
+      "Chamber pressure": "10 bara",
+      "Cooling method": "Heat-Sink",
+      Propellants: "GOX/GCH4",
       Manufacturing: "Additive manufacturing",
       Material: "IN718",
     },
     summary: "I led the team that built and ground-tested Vulcan-200, a gas–gas engine with a nominal thrust of 200 N.",
     stage: "Completed",
     title: "Vulcan-200",
-    category: "GOX / GCH4 Engine",
+    category: "GOX/GCH4 Engine",
     role: "Project manager and combustor designer",
     contributors: [
       {
@@ -429,16 +370,11 @@ const allProjects = [
     descriptionLines: [
       "Vulcan-200 began as a personal project after an executive from the additive manufacturing team at [redacted] reached out and offered to help. I printed the IN718 combustor using powder bed fusion. Feedback from the specialists throughout the process deepened my understanding of design for additive manufacturing (DfAM).",
       "",
-      "As the project grew, teammates took on electronics, controls and the feed system, and advisors reviewed our work. I designed the combustor and single-injector test hardware, reviewed the feed system, assigned responsibilities and managed the schedule.",
+      "As the project grew, teammates took on electronics, controls and the feed system. I designed the combustor and single-injector test hardware, reviewed the feed system, assigned responsibilities and managed the schedule.",
       "",
       "I followed the project from design revisions and component tests through assembly and operation of the complete system. The ground test also gave me a chance to validate a thermal analysis tool I had written for the heat-sink combustor.",
     ],
     links: [
-      {
-        name: "Static fire",
-        url: "https://youtu.be/SW71hS7ijeg",
-      },
-      { name: "Project overview", url: "https://youtu.be/Xx73Hbmmn40" },
       {
         name: "Vulcan-200 clip",
         url: "https://www.instagram.com/reel/Dgk1dXSzcev/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
@@ -451,7 +387,7 @@ const allProjects = [
     group: "liquid",
     specs: {
       Type: "Combustor",
-      "Thrust class": "1 kN",
+      Thrust: "1 kN",
       Propellants: "LOX/Ethanol",
       Manufacturing: "Additive manufacturing",
       Material: "IN718",
@@ -479,69 +415,13 @@ const allProjects = [
     links: [{}],
   }),
   buildProject({
-    id: "pallas_micro_v4",
-    slug: "pallas-micro-v4",
-    group: "solid",
-    title: "Pallas Micro v4",
-    category: "H-Class KNSB Motor",
-    role: "Designer",
-    year: "2026",
-    images: [
-      "/images/pallas_micro_v4/pallas_micro_main.png",
-      "/images/pallas_micro_v4/pallas_micro_sub1.png",
-      "/images/pallas_micro_v4/pallas_micro_sub2.png",
-      "/images/pallas_micro_v4/pallas_micro_sub3.png",
-      "/images/pallas_micro_v4/pallas_micro_sub4.png",
-      "/images/pallas_micro_v4/pallas_micro_sub5.png",
-      "/images/pallas_micro_v4/pallas_micro_sub6.png",
-    ],
-    descriptionLines: [
-      "- H-Class KNSB Motor",
-      "- Neutral Thrust Curve by Multi-Segment Design",
-      "- Fail-safe design with a higher chamber FoS and controlled joint release",
-      "- Planned for static-fire testing in Q1 2026",
-      "",
-      "",
-      "| Item | Value |",
-      "|:---:|:---:|",
-      "| Motor Class | H200 |",
-      "| Propellant | KNSB |",
-      "| Diameter | 38 mm |",
-      "| Height | 275 mm |",
-      "| Burn Time | 1.1 s |",
-      "| Average Thrust | 200 N |",
-      "| Total Impulse | 228 N·s |",
-      "| Isp | 116 s |",
-      "| Propellant Weight | 200 g |",
-      "| Total Weight | 530 g |",
-      "| Mass Fraction | 38 % |",
-      "| Chamber, Closures, Retainer | Al6061-T6 |",
-      "| Nozzle | STS304 |",
-      "",
-    ],
-    links: [
-      {
-        name: "Design File",
-        url: "#",
-      },
-    ],
-  }),
-  buildProject({
     id: "alpm",
     slug: "alpm",
     team: "AJOURO",
-    testRecord: {
-      title: "Static fire 02",
-      rows: {
-        "Burn duration": "2.11 s",
-        "Peak thrust (filtered)": "324.0 N",
-        "Average thrust": "211.7 N",
-        "Total impulse": "447.1 N·s",
-        "Specific impulse": "113.4 s",
-        "Logged pressure unit": "bara",
-      },
-    },
-    videos: [{ file: "alpm/static-fire-02", title: "ALPM · Second static fire" }],
+    videos: [
+      { youtube: "dkUpxH47JBM", title: "First static fire" },
+      { youtube: "bh4e9BOEqoQ", title: "Second static fire", file: "alpm/static-fire-02" },
+    ],
     group: "solid",
     specs: {
       "Motor class": "I296",
@@ -549,11 +429,11 @@ const allProjects = [
       Diameter: "58 mm",
       Height: "200 mm",
       "Burn time": "1.98 s",
-      "Average thrust": "235 N",
+      Thrust: "235 N",
       "Total impulse": "464 N·s",
       "Specific impulse": "117 s",
-      "Propellant mass": "400 g",
-      "Total mass": "< 1050 g",
+      "Propellant mass": "0.40 kg",
+      "Total mass": "< 1.05 kg",
       "Propellant mass fraction": "> 38 %",
       ...ajouroMotorSpecs,
     },
@@ -586,9 +466,8 @@ const allProjects = [
       { test: "Static fire 01", label: "Thrust", src: "/images/alpm/alpm-thrust.svg" },
       { test: "Static fire 01", label: "Pressure", src: "/images/alpm/alpm-pressure.svg" },
       { test: "Static fire 02", label: "Thrust", src: "/optimized/plots/alpm-plot-thrust.svg" },
-      { test: "Static fire 02", label: "Pressure (bara)", src: "/optimized/plots/alpm-plot-pressure.svg" },
+      { test: "Static fire 02", label: "Pressure", src: "/optimized/plots/alpm-plot-pressure.svg" },
       { test: "Static fire 02", label: "Impulse", src: "/optimized/plots/alpm-plot-impulse.svg" },
-      { test: "Static fire 02", label: "Overview", src: "/optimized/plots/alpm-plot-overview.svg" },
     ],
     descriptionLines: [
       "ALPM grew out of the Pallas-Mini project. AJOURO optimized its thrust curve for the lightweight AJR-3 airframe ahead of NURA 2026.",
@@ -596,11 +475,6 @@ const allProjects = [
       "We plan to explore a graphite nozzle to reduce weight and support larger versions of ALPM.",
     ],
     links: [
-      {
-        name: "First static fire",
-        url: "https://youtu.be/dkUpxH47JBM",
-      },
-      { name: "Second static fire", url: "https://youtu.be/bh4e9BOEqoQ" },
       {
         name: "ALPM clip",
         url: "https://www.instagram.com/reel/DghSuvATtLN/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
@@ -614,20 +488,20 @@ const allProjects = [
     title: "AJR-3",
     group: "flight",
     team: "AJOURO",
-    category: "Sounding rocket",
+    category: "800m-Class Sounding Rocket at 2026 NURA",
     year: "2026",
     stage: "Flight Proven",
     role: "Propulsion module development, airframe and structures advisor, project direction",
     summary:
       "AJOURO launched and recovered the ALPM-powered AJR-3 at NURA 2026. The team designed a lighter vehicle for the competition's raised altitude limit.",
     specs: {
-      "Vehicle class": "Sounding rocket",
+      "Vehicle class": "800 m sounding rocket",
       "Flight event": "NURA 2026",
       "Reported altitude": null,
       "Recovery outcome": "Recovered",
       "Outer diameter": "70 mm",
       Airframe: "Polycarbonate",
-      "Propellant mass limit": "400 g",
+      "Propellant mass limit": "0.40 kg",
     },
     images: [
       "/images/ajr3/launch-pad.jpg",
@@ -650,7 +524,7 @@ const allProjects = [
       { file: "ajr3/flight", title: "Flight · Field camera" },
     ],
     descriptionLines: [
-      "NURA raised the altitude limit for 2026 while keeping the solid propellant allowance at 400 g. The team chose a 70 mm polycarbonate airframe and focused on weight savings in the avionics and propulsion module.",
+      "NURA raised the altitude limit for 2026 while keeping the solid propellant allowance at 0.40 kg. The team chose a 70 mm polycarbonate airframe and focused on weight savings in the avionics and propulsion module.",
       "",
       "I developed the propulsion module, advised the team on the airframe and structural design, and helped set the overall direction of the project.",
     ],
@@ -663,8 +537,6 @@ const allProjects = [
   }),
 ];
 
-export const projects = allProjects.filter((project) => !hiddenProjectIds.has(project.id));
-
 export const projectsById = Object.fromEntries(projects.map((project) => [project.id, project]));
 
 export const projectsBySlug = new Map(projects.map((project) => [project.slug, project]));
@@ -673,8 +545,7 @@ export function relatedProjects(project) {
   return projects.filter(
     (entry) =>
       entry.id !== project.id &&
-      (entry.group === project.group ||
-        entry.id === project.motorId ||
+      (entry.id === project.motorId ||
         entry.motorId === project.id ||
         project.relatedIds.includes(entry.id) ||
         entry.relatedIds.includes(project.id)),

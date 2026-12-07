@@ -1,3 +1,10 @@
+@media (max-width: 1190px) {
+  html:has(#site-nav.opened) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
 .site {
   --orange: #ff5b12;
   --ink: #161719;
@@ -271,12 +278,25 @@
   }
   .intro figcaption a {
     min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
     font-size: 14px;
     font-weight: 600;
   }
   .caption-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     overflow-wrap: anywhere;
     text-wrap: balance;
+  }
+  .caption-status {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
   }
   .intro figcaption :is(.dot, svg, .controls) {
     flex-shrink: 0;
@@ -493,6 +513,7 @@
       font-size: 17px;
       max-height: calc(100dvh - 64px);
       overflow: auto;
+      overscroll-behavior: contain;
     }
     :where(.bar) nav button,
     .contact {
@@ -604,10 +625,22 @@
 }
 
 .site {
-  .project-count {
-    padding-top: 12px;
+  .archive-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
     font-size: 14px;
     color: var(--muted);
+  }
+  .archive-results select {
+    min-height: 44px;
+    padding-inline: 8px;
+    color: var(--ink);
+    font-weight: 500;
+    background: white;
+    cursor: pointer;
   }
   .resource {
     display: inline-flex;
@@ -617,8 +650,8 @@
     color: var(--ink);
     font-weight: 600;
   }
-  .project-count + .tiles {
-    margin-top: 18px;
+  .archive-results + .tiles {
+    margin-top: 12px;
   }
   .project {
     overflow-wrap: anywhere;

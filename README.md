@@ -1,13 +1,5 @@
 # LGJ Rocketry
 
-## Keyboard soundtrack
-
-Type `djhrnyhorse` anywhere on the site outside an input, text area or editable field to open the audio player and start the soundtrack. The sequence is case-insensitive and ignores keyboard shortcuts, held keys and IME composition. Typing it again restarts the track. Playback continues during page navigation; the native controls pause playback, and closing the player stops it. Projects links only navigate.
-
-The audio file is `src/assets/projects-soundtrack.mp3` (OGG, WAV and M4A are also supported). Replace it with an audio file you have permission to publish, then rebuild.
-
-The player stays disabled when no soundtrack file is present. Browsers that block automatic playback can use the player's play button.
-
 ## Image optimization
 
 Run `npm install`, then `npm run dev` or `npm run build`. Both commands generate responsive WebP images with Sharp before Vite starts. Use Node.js 20.19+ or 22.12+.

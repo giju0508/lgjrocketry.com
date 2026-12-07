@@ -1,4 +1,5 @@
-import { FiArrowUpRight, FiGithub, FiLock } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiGithub, FiLock, FiMail } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import ProgressiveImage from "../components/ui/ProgressiveImage";
 import { useKorean } from "../lib/locale";
 
@@ -7,7 +8,6 @@ const software = [
     name: "LPA",
     platform: "Windows",
     beta: true,
-    releases: true,
     en: "LGJ Propulsion Analysis is a Windows application I built for preliminary liquid propulsion analysis. It brings project inputs, performance estimates and thermal analysis results into one workspace.",
     ko: "LGJ Propulsion Analysis는 액체 추진 시스템의 초기 해석을 위해 개발한 Windows 앱입니다. 프로젝트 입력값과 예상 성능, 열 해석 결과를 한 화면에서 확인할 수 있습니다.",
   },
@@ -16,7 +16,6 @@ const software = [
     platform: "Windows · C++",
     beta: true,
     private: true,
-    releases: true,
     en: "I built Solforge to compare solid motor geometry with simulation results. The geometry preview and results summary stay in view as I switch between charts.",
     ko: "Solforge는 고체 모터의 형상과 시뮬레이션 결과를 나란히 비교할 수 있도록 개발한 Windows 앱입니다. 차트를 전환해도 형상 미리보기와 결과 요약이 그대로 유지됩니다.",
   },
@@ -33,7 +32,6 @@ function SoftwareEntry({ app }) {
   const ko = useKorean();
   const url = "https://github.com/giju0508/" + app.name;
   const accessId = app.private ? app.name + "-access" : undefined;
-  const secondary = app.releases ? (ko ? "배포 버전" : "Releases") : "README";
   return (
     <article aria-labelledby={app.name}>
       <h2 id={app.name}>{app.name}</h2>
@@ -50,22 +48,27 @@ function SoftwareEntry({ app }) {
         )}
       </div>
       <div className="software-actions">
-        <a className="primary" href={url} target="_blank" rel="noreferrer" aria-describedby={accessId}>
-          <FiGithub aria-hidden="true" />
-          <span className="sr-only">{app.name} </span>
-          {ko ? "GitHub에서 보기" : "View on GitHub"}
-          <FiArrowUpRight aria-hidden="true" />
-        </a>
-        <a
-          className="software-releases"
-          href={url + (app.releases ? "/releases" : "#readme")}
-          target="_blank"
-          rel="noreferrer"
-          aria-describedby={accessId}
-        >
-          <span className="sr-only">{app.name} </span>
-          {secondary} <FiArrowUpRight aria-hidden="true" />
-        </a>
+        {app.private ? (
+          <Link className="primary" to={"/contact?access=" + app.name} aria-describedby={accessId}>
+            <FiMail aria-hidden="true" />
+            <span className="sr-only">{app.name} </span>
+            {ko ? "접근 권한 문의" : "Request access"}
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        ) : (
+          <>
+            <a className="primary" href={url} target="_blank" rel="noreferrer">
+              <FiGithub aria-hidden="true" />
+              <span className="sr-only">{app.name} </span>
+              {ko ? "GitHub에서 보기" : "View on GitHub"}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+            <a className="software-releases" href={url + "/releases"} target="_blank" rel="noreferrer">
+              <span className="sr-only">{app.name} </span>
+              {ko ? "배포 버전" : "Releases"} <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </>
+        )}
       </div>
     </article>
   );

@@ -35,7 +35,7 @@ const awards = [
     ko: ["2026년 KASA 우주항공 학술 경연대회", "대학부 우수상 · 한국과학창의재단 이사장 수여"],
     en: ["2026 KASA Aerospace Academic Competition", "Excellence Award, University Division · KOSAC"],
   },
-];
+].reverse();
 
 export default function About() {
   const ko = useKorean();
@@ -70,37 +70,36 @@ export default function About() {
         ))}
       </div>
 
-      <section className="about-experience about-award" aria-labelledby="awards">
-        <h2 id="awards">{ko ? "수상 이력" : "Awards"}</h2>
-        <ol>
-          {awards.map((award) => {
-            const [event, result] = award[language];
-            return (
-              <li key={event}>
-                <time className="experience-period">{award.year}</time>
-                <div>
-                  <h3>{event}</h3>
-                  <p>{result}</p>
-                  {award.date && (
-                    <time className="experience-period" dateTime={award.date.iso}>
-                      {award.date[language]}
-                    </time>
-                  )}
-                  {award.project && (
-                    <div className="award-links">
-                      <Link to={award.project.path}>{ko ? "AJR-1 프로젝트" : "AJR-1 project"}</Link>
-                      <a href={award.article} target="_blank" rel="noreferrer">
-                        {ko ? "아주대학교 수상 기사" : "Ajou University news (Korean)"} ↗
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-      <ExperienceTimeline />
+      <div className="about-timelines">
+        <ExperienceTimeline />
+        <section className="about-experience about-award" aria-labelledby="awards">
+          <h2 id="awards">{ko ? "수상 이력" : "Awards"}</h2>
+          <ol>
+            {awards.map((award) => {
+              const [event, result] = award[language];
+              return (
+                <li key={event}>
+                  <time className="experience-period" dateTime={award.date?.iso ?? String(award.year)}>
+                    {award.date?.[language] ?? award.year}
+                  </time>
+                  <div>
+                    <h3>{event}</h3>
+                    <p>{result}</p>
+                    {award.project && (
+                      <div className="award-links">
+                        <Link to={award.project.path}>{ko ? "AJR-1 프로젝트" : "AJR-1 project"}</Link>
+                        <a href={award.article} target="_blank" rel="noreferrer">
+                          {ko ? "아주대학교 수상 기사" : "Ajou University news (Korean)"} ↗
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }

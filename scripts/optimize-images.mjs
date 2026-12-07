@@ -15,10 +15,9 @@ async function exportReportPlots() {
   const report = await readFile(path.join(publicDir, "images/alpm/alpm-static-fire-02-report.png"));
   const { width, height } = await sharp(report).metadata();
   if (width !== 2700 || height !== 1800) {
-    throw new Error("ALPM report layout changed. Review the four chart viewports.");
+    throw new Error("ALPM report layout changed. Review the chart viewports.");
   }
   const panels = [
-    ["overview", 0, 56, 872],
     ["thrust", 1350, 56, 872],
     ["pressure", 0, 928, 872],
     ["impulse", 1350, 928, 872],

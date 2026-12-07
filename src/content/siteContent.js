@@ -26,6 +26,16 @@ export const experienceTimeline = (ko) => [
       : "My interest in aerospace led me to Gyeonggi Buk Science High School. Studying physics and engineering there drew me to rocket propulsion.",
   },
   {
+    id: 4,
+    role: ko ? "냉각 설계 엔지니어 · 파트타임" : "Part-Time Cooling Engineer",
+    company: "VF Space",
+    companyUrl: "https://vfspacerkt.com/",
+    period: ko ? "2024. 02 — 2024. 08" : "Feb 2024 — Aug 2024",
+    description: ko
+      ? "3 kN급 LOX/Kerosene 재생 냉각 연소기 설계를 맡았습니다."
+      : "I designed a regeneratively cooled 3 kN-class LOX/kerosene combustor.",
+  },
+  {
     id: 2,
     role: ko ? "아주대학교 학부생" : "Undergraduate Student",
     company: ko ? "아주대학교" : "Ajou University",
@@ -43,16 +53,6 @@ export const experienceTimeline = (ko) => [
     description: ko
       ? "아주대학교 로켓 동아리 AJOURO에서 추진 시스템 개발을 맡고 있습니다. 동체와 발사대를 비롯한 로켓 시스템 전반의 설계와 시험에 관해 팀원들에게 조언하고 있습니다."
       : "I develop propulsion systems for AJOURO, Ajou University’s rocketry club. I also advise teammates on design and testing across the project, including the airframe and launch pad.",
-  },
-  {
-    id: 4,
-    role: ko ? "냉각 설계 엔지니어 · 파트타임" : "Part-Time Cooling Engineer",
-    company: "VF Space",
-    companyUrl: "https://vfspacerkt.com/",
-    period: ko ? "2024. 02 — 2024. 08" : "Feb 2024 — Aug 2024",
-    description: ko
-      ? "3 kN급 LOX/Kerosene 재생 냉각 연소기 설계를 맡았습니다."
-      : "I designed a regeneratively cooled 3 kN-class LOX/kerosene combustor.",
   },
   {
     id: 5,
