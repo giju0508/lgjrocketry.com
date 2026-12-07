@@ -2,18 +2,19 @@ const flight = {
   team: "아주로 (AJOURO)",
   stage: "비행 검증 완료",
   role: "추진 시스템 개발 및 기체 시스템 자문",
-  specNote: "400 m는 기체의 등급입니다. 도달 고도는 실제 비행에서 기록한 근삿값입니다.",
 };
 
 const descriptions = {
   pallas_mini: {
     category: "I급 KNSB 모터",
-    summary: "AJR-1과 AJR-2 비행으로 검증한 경량 다중 세그먼트 KNSB 모터입니다.",
+    team: "아주로 (AJOURO)",
+    summary: "아주로가 처음 제작한 고체 모터로, 지상 연소 시험 5회와 비행 2회로 검증했습니다.",
     stage: "비행 검증 완료",
     role: "추진 시스템 개발",
-    specNote: "비추력은 해수면 기준입니다.",
-    description:
-      "Pallas-Mini는 AJR-1과 AJR-2에 탑재한 모터입니다. 무게를 줄이고 연소 중 추력을 일정하게 유지하는 데 중점을 뒀습니다. 프로젝트 기록에 따르면 추력 효율은 92%를 넘었습니다.",
+    description: [
+      "Pallas-Mini는 아주로가 처음 제작한 고체 모터입니다. 경량화에 중점을 두고 중립형 추력을 구현하기 위해 4세그먼트 BATES 형상을 적용했습니다. 추력 효율은 92%를 넘었습니다.",
+      "지상 연소 시험을 5회 진행했고, AJR-1과 AJR-2에 각각 한 차례씩 탑재해 총 2회의 비행으로 검증했습니다.",
+    ].join("\n\n"),
   },
   ajr1: {
     ...flight,
@@ -28,7 +29,6 @@ const descriptions = {
     summary: "VFSpace의 3 kN급 LOX/Kerosene 연소기 설계를 바탕으로 스테인리스강 전시용 모델을 제작했습니다.",
     stage: "전시용 모델 제작 완료",
     role: "연소기 설계 및 제작 업체 협의",
-    specNote: "전시용 모델만 제작했고 개발용 모델은 설계 단계에 머물렀습니다.",
     description: [
       "VFSpace에서 재생 냉각 연소기 Helios 0.3의 설계를 맡았습니다. 프로젝트 전반에 걸쳐 3D 프린팅 업체와 직접 협의했습니다.",
       "당시에는 추진제 공급 시스템과 시험 설비가 없어 분말 베드 융합 방식의 제작 경험을 쌓기 위해 스테인리스강으로 전시용 모델을 먼저 만들었습니다. 사진에 보이는 연소기가 이 모델입니다. Helios 0.3에 사용할 Methane Torch Ignitor는 별도 프로젝트로 진행했습니다.",
@@ -39,7 +39,6 @@ const descriptions = {
     summary: "Helios 0.3용으로 개발하고 지상 시험을 마친 가스–가스 스파크 점화기입니다.",
     stage: "지상 시험 완료",
     role: "프로젝트 총괄",
-    specNote: "점화기 단독으로 지상 시험을 진행했습니다.",
     description: "가공에 걸리는 시간을 줄여 설계 변경 사항을 더 빠르게 반영하는 것이 목표였습니다.",
   },
   ajr2: {
@@ -50,11 +49,10 @@ const descriptions = {
       "AJR-2에서는 기체 무게를 줄이고 현장에서 더 편하게 운용할 수 있도록 하는 데 집중했습니다. 회수 시스템은 AJR-1과 마찬가지로 서보로 작동하는 페어링을 사용했습니다.",
   },
   vulcan_200: {
-    category: "200 N급 GOX/GCH4 엔진",
-    summary: "팀장을 맡아 200 N급 가스–가스 엔진 Vulcan-200의 제작과 지상 시험을 이끌었습니다.",
+    category: "GOX/GCH4 엔진",
+    summary: "공칭 추력 200 N의 가스–가스 엔진 Vulcan-200 프로젝트에서 팀장을 맡아 제작과 지상 시험을 이끌었습니다.",
     stage: "완료",
     role: "프로젝트 총괄 및 연소기 설계",
-    specNote: "200 N은 추력 등급이며, 실측 추력은 기재하지 않았습니다.",
     description: [
       "[redacted]의 적층 제조팀 임원 한 분이 먼저 연락해 도움을 제안해 주신 것을 계기로 Vulcan-200을 개인 프로젝트로 시작했습니다. 분말 베드 융합 방식으로 IN718 연소기를 출력했고, 그 과정에서 전문가들의 피드백을 받으며 적층 제조를 고려한 설계(DfAM)를 더 깊이 이해하게 됐습니다.",
       "프로젝트 규모가 커지면서 전자 장치와 제어, 추진제 공급 시스템을 맡을 팀원들이 합류했고 자문위원들도 검토에 참여했습니다. 저는 연소기와 단일 인젝터 시험 장치를 설계하고 공급 시스템을 검토했습니다. 팀원들의 역할을 나누고 일정도 관리했습니다.",
@@ -66,7 +64,6 @@ const descriptions = {
     summary: "LOX/Ethanol 재생 냉각 연소기를 개발하는 개인 프로젝트로, 첫 출력을 마쳤습니다.",
     stage: "개발 중",
     role: "연소기 개발 및 열 해석",
-    specNote: "개발 단계의 제원으로, 추력 등급은 설계 기준입니다.",
     description: [
       "적층 제조를 고려한 설계를 더 깊이 공부하고 재생 냉각 실증을 준비하기 위해 시작한 프로젝트입니다. 연소기 설계 전반을 맡았고 RPA로 냉각 해석을 진행했습니다.",
       "갤러리에서 CAD 모델과 실제 출력한 연소기를 함께 볼 수 있습니다. 다음으로는 인젝터 제작을 의뢰하고, 여건이 되면 조립 후 시험까지 진행할 계획입니다.",
@@ -78,16 +75,16 @@ const descriptions = {
     summary: "아주로의 경량 추진 모듈 ALPM은 두 차례의 지상 연소 시험을 거쳐 비행에 성공했습니다.",
     stage: "비행 검증 완료",
     role: "추진 시스템 개발",
-    specNote: "초기 설계 제원입니다. 2차 지상 연소 시험 결과는 별도로 정리했습니다.",
-    description:
+    description: [
       "ALPM은 Pallas-Mini에서 출발한 프로젝트입니다. 아주로는 NURA 2026을 준비하면서 경량화한 AJR-3 기체에 맞춰 ALPM의 추력 곡선을 최적화했습니다.",
+      "향후 흑연(Graphite) 노즐을 적용해 무게를 줄이고 더 큰 규모의 모터로 확장할 계획입니다.",
+    ].join("\n\n"),
   },
   ajr3: {
     ...flight,
     category: "사운딩 로켓",
     summary: "아주로는 NURA 2026에서 ALPM을 탑재한 AJR-3의 발사와 회수에 성공했습니다. 대회의 고도 제한이 높아지면서 기체를 더 가볍게 설계했습니다.",
     role: "추진 모듈 개발, 동체 및 구조 설계 자문, 프로젝트 방향 설정",
-    specNote: "비행과 회수에 성공했습니다. 도달 고도는 공개하지 않습니다.",
     description: [
       "NURA 2026에서는 고체 추진제 허용량이 400 g으로 유지된 가운데 고도 제한이 높아졌습니다. 팀은 지름 70 mm의 폴리카보네이트 동체를 채택하고 항공전자 장치와 추진 모듈의 무게를 줄이는 데 집중했습니다.",
       "저는 추진 모듈을 개발하고 동체와 구조 설계에 관해 팀원들에게 조언했습니다. 프로젝트의 전반적인 방향을 정하는 데도 참여했습니다.",
@@ -109,6 +106,8 @@ const terms = new Map(Object.entries({
   Avionics: "항공전자 장치",
   Type: "종류",
   "Thrust class": "추력 등급",
+  "Nominal thrust": "공칭 추력",
+  "Design thrust": "설계 추력",
   Manufacturing: "제작 방식",
   "Display model": "전시용 모델",
   "Development model": "개발용 모델",
@@ -126,7 +125,11 @@ const terms = new Map(Object.entries({
   "Total impulse": "총역적",
   "Specific impulse": "비추력",
   "Propellant mass": "추진제 질량",
-  "Chamber and closures": "연소실 및 마개",
+  Casing: "케이싱",
+  "Forward closure": "전방 마개",
+  "Pressure port (ground test model)": "압력 측정 포트(지상 시험 모델)",
+  '1/8" NPT · Forward closure': '1/8" NPT · 전방 마개',
+  "Logged pressure unit": "데이터 로거 압력 단위",
   Nozzle: "노즐",
   "Outer diameter": "외경",
   Airframe: "동체",
@@ -181,6 +184,7 @@ const media = new Map(Object.entries({
   "Static fire 02": "2차 지상 연소 시험",
   Thrust: "추력",
   Pressure: "압력",
+  "Pressure (bara)": "압력(bara)",
   Impulse: "역적",
   Overview: "종합",
   "ALPM · Second static fire": "ALPM · 2차 지상 연소 시험",
@@ -221,7 +225,6 @@ export function localizeProject(project) {
     testRecord: project.testRecord && {
       ...project.testRecord,
       title: translateMedia(project.testRecord.title),
-      note: "2차 지상 시험의 측정값을 가공한 결과입니다. 데이터 로거에 압력 단위가 기록되지 않았습니다.",
       rows: translateRows(project.testRecord.rows),
     },
     plots,

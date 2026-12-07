@@ -1,6 +1,6 @@
 import useProjectParams from "../lib/useProjectParams";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiLink, FiPrinter } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiLink } from "react-icons/fi";
 import { RiNewspaperLine } from "react-icons/ri";
 import { SiInstagram, SiYoutube, SiYoutubeshorts } from "react-icons/si";
 import { projects, projectsById, projectsBySlug, relatedProjects } from "../content/projects";
@@ -77,15 +77,7 @@ function Specifications({ project, record }) {
       aria-labelledby={heading}
       id={record ? "test-record" : "specifications"}
     >
-      <div>
-        <h2 id={heading}>{record?.title || (ko ? "주요 제원" : "Specifications")}</h2>
-        <p>{record?.note || project.specNote}</p>
-        {!record && (
-          <button className="print-sheet" onClick={() => window.print()}>
-            <FiPrinter aria-hidden="true" /> {ko ? "제원표 인쇄" : "Print spec sheet"}
-          </button>
-        )}
-      </div>
+      <h2 id={heading}>{record?.title || (ko ? "주요 제원" : "Specifications")}</h2>
       <table aria-labelledby={heading}>
         <tbody>
           {rows.map(([label, value]) => (
@@ -233,7 +225,6 @@ export default function ProjectDetail() {
               </div>
             </section>
           )}
-          <Specifications project={project} />
           <section className="project-more">
             <div>
               <h2>{ko ? "프로젝트 소개" : "Project notes"}</h2>
@@ -255,6 +246,7 @@ export default function ProjectDetail() {
               </nav>
             )}
           </section>
+          <Specifications project={project} />
         </>
       ) : (
         <h1>{ko ? "프로젝트를 찾을 수 없습니다" : "Project not found"}</h1>

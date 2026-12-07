@@ -10,7 +10,6 @@ const buildProject = ({
   slug,
   group,
   specs,
-  specNote,
   team,
   contributors = [],
   motorId,
@@ -35,7 +34,6 @@ const buildProject = ({
   path: "/projects/" + slug,
   group,
   specs,
-  specNote,
   team,
   contributors,
   motorId,
@@ -62,6 +60,13 @@ const buildProject = ({
 });
 
 const hiddenProjectIds = new Set(["nalda2", "pallas_l2000e", "pallas_micro_v4"]);
+
+const ajouroMotorSpecs = {
+  Casing: "6061-T6",
+  "Forward closure": "6061-T6",
+  Nozzle: "STS304",
+  "Pressure port (ground test model)": '1/8" NPT · Forward closure',
+};
 
 const allProjects = [
   buildProject({
@@ -99,7 +104,7 @@ const allProjects = [
   buildProject({
     id: "pallas_mini",
     slug: "pallas-mini",
-    specNote: "Sea-level conditions apply to the specific impulse figure.",
+    team: "AJOURO",
     group: "solid",
     specs: {
       "Motor class": "I",
@@ -107,8 +112,9 @@ const allProjects = [
       "Total mass": "1 kg",
       "Propellant mass fraction": "Approx. 40%",
       "Specific impulse (sea level)": "107 s",
+      ...ajouroMotorSpecs,
     },
-    summary: "Flight-proven KNSB motor with a weight-optimized, multi-segment design.",
+    summary: "AJOURO’s first solid rocket motor, verified in five static fires and two flights.",
     stage: "Flight Proven",
     title: "Pallas-Mini",
     category: "Flight Proven I-Class KNSB Motor",
@@ -123,7 +129,9 @@ const allProjects = [
       "/images/pallas_mini/pallas_mini_view.png",
     ],
     descriptionLines: [
-      "Pallas-Mini flew on both AJR-1 and AJR-2. The project focused on reducing mass and achieving a neutral thrust curve. The project record reports thrust efficiency above 92%.",
+      "Pallas-Mini was the first solid rocket motor AJOURO built. We focused on reducing mass and used a four-segment BATES grain for a neutral thrust profile. Thrust efficiency exceeded 92%.",
+      "",
+      "We verified the motor in five static fires and two flights, one on AJR-1 and one on AJR-2.",
     ],
     links: [
       {
@@ -144,8 +152,6 @@ const allProjects = [
     id: "ajr1",
     slug: "ajr-1",
     motorId: "pallas_mini",
-    specNote:
-      "The 400 m figure is the vehicle class. Reported altitude is the approximate height reached in flight.",
     team: "AJOURO",
     group: "flight",
     specs: {
@@ -192,7 +198,6 @@ const allProjects = [
     id: "helios03",
     slug: "helios-0-3",
     relatedIds: ["asi"],
-    specNote: "Only the display model was built. The development model remained a design.",
     team: "VFSpace",
     group: "liquid",
     specs: {
@@ -225,7 +230,6 @@ const allProjects = [
   buildProject({
     id: "asi",
     slug: "methane-torch-ignitor",
-    specNote: "The ground test covers the ignitor only.",
     group: "ignitor",
     specs: {
       Type: "Augmented spark ignitor",
@@ -255,8 +259,6 @@ const allProjects = [
     id: "ajr2",
     slug: "ajr-2",
     motorId: "pallas_mini",
-    specNote:
-      "The 400 m figure is the vehicle class. Reported altitude is the approximate height reached in flight.",
     team: "AJOURO",
     group: "flight",
     specs: {
@@ -332,20 +334,20 @@ const allProjects = [
     id: "vulcan_200",
     slug: "vulcan-200",
     cardImage: 1,
-    specNote: "The thrust class is a rating. Measured thrust is not listed.",
     group: "liquid",
     specs: {
       Type: "Engine",
       Injector: "Unlike-doublet impinging injector",
-      "Thrust class": "200 N",
+      "Nominal thrust": "200 N",
+      "Design thrust": "189 N",
       Propellants: "GOX / GCH4",
       Manufacturing: "Additive manufacturing",
       Material: "IN718",
     },
-    summary: "I led the team that built and ground-tested Vulcan-200, a 200 N-class gas–gas engine.",
+    summary: "I led the team that built and ground-tested Vulcan-200, a gas–gas engine with a nominal thrust of 200 N.",
     stage: "Completed",
     title: "Vulcan-200",
-    category: "200N GOX / GCH4 Engine",
+    category: "GOX / GCH4 Engine",
     role: "Project manager and combustor designer",
     contributors: [
       {
@@ -354,6 +356,14 @@ const allProjects = [
         role: {
           ko: "공급계 설계, 조립 및 운용",
           en: "Feed system design, assembly and operation",
+        },
+      },
+      {
+        name: "홍정기",
+        handle: "jeonggirocket",
+        role: {
+          ko: "공급계 설계, 파이로 점화기 개발",
+          en: "Feed system design and pyrotechnic igniter development",
         },
       },
       {
@@ -438,7 +448,6 @@ const allProjects = [
   buildProject({
     id: "pallas_l1000e",
     slug: "1kn-lox-ethanol-combustor",
-    specNote: "Development specifications. The thrust class is a design rating.",
     group: "liquid",
     specs: {
       Type: "Combustor",
@@ -521,17 +530,15 @@ const allProjects = [
     id: "alpm",
     slug: "alpm",
     team: "AJOURO",
-    specNote:
-      "Original project specifications. Results from the second static fire are listed separately.",
     testRecord: {
       title: "Static fire 02",
-      note: "Processed measurements from the second ground test. The logger did not record a pressure unit.",
       rows: {
         "Burn duration": "2.11 s",
         "Peak thrust (filtered)": "324.0 N",
         "Average thrust": "211.7 N",
         "Total impulse": "447.1 N·s",
         "Specific impulse": "113.4 s",
+        "Logged pressure unit": "bara",
       },
     },
     videos: [{ file: "alpm/static-fire-02", title: "ALPM · Second static fire" }],
@@ -548,8 +555,7 @@ const allProjects = [
       "Propellant mass": "400 g",
       "Total mass": "< 1050 g",
       "Propellant mass fraction": "> 38 %",
-      "Chamber and closures": "Al6061-T6",
-      Nozzle: "STS304",
+      ...ajouroMotorSpecs,
     },
     summary:
       "AJOURO's Advanced Lightweight Propulsion Module completed two static fires and a successful flight.",
@@ -580,12 +586,14 @@ const allProjects = [
       { test: "Static fire 01", label: "Thrust", src: "/images/alpm/alpm-thrust.svg" },
       { test: "Static fire 01", label: "Pressure", src: "/images/alpm/alpm-pressure.svg" },
       { test: "Static fire 02", label: "Thrust", src: "/optimized/plots/alpm-plot-thrust.svg" },
-      { test: "Static fire 02", label: "Pressure", src: "/optimized/plots/alpm-plot-pressure.svg" },
+      { test: "Static fire 02", label: "Pressure (bara)", src: "/optimized/plots/alpm-plot-pressure.svg" },
       { test: "Static fire 02", label: "Impulse", src: "/optimized/plots/alpm-plot-impulse.svg" },
       { test: "Static fire 02", label: "Overview", src: "/optimized/plots/alpm-plot-overview.svg" },
     ],
     descriptionLines: [
       "ALPM grew out of the Pallas-Mini project. AJOURO optimized its thrust curve for the lightweight AJR-3 airframe ahead of NURA 2026.",
+      "",
+      "We plan to explore a graphite nozzle to reduce weight and support larger versions of ALPM.",
     ],
     links: [
       {
@@ -612,7 +620,6 @@ const allProjects = [
     role: "Propulsion module development, airframe and structures advisor, project direction",
     summary:
       "AJOURO launched and recovered the ALPM-powered AJR-3 at NURA 2026. The team designed a lighter vehicle for the competition's raised altitude limit.",
-    specNote: "Flight and recovery were successful. Altitude figures are withheld.",
     specs: {
       "Vehicle class": "Sounding rocket",
       "Flight event": "NURA 2026",
