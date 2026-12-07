@@ -82,7 +82,7 @@ export default function ProjectModel({ models, heading, title }) {
   const ko = useKorean();
   const multiple = models.length > 1;
   const instructions = ko
-    ? "드래그로 회전하고 휠이나 두 손가락으로 확대·축소하세요."
+    ? "드래그해 모델을 회전하고 마우스 휠이나 두 손가락으로 확대·축소하세요."
     : "Drag to rotate. Scroll or pinch to zoom.";
   return (
     <section className="project-model" aria-labelledby="model-heading">

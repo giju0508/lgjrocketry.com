@@ -24,15 +24,15 @@ const Contact = () => {
   const canSend = hydrated && configured;
   const access = params.get("access");
   const inquiry = hydrated && ["Solforge", "CalForge"].includes(access)
-    ? (ko ? `${access} 접근 권한을 요청드립니다.` : `I’d like to request access to ${access}.`)
+    ? (ko ? `${access} 저장소 접근 권한을 요청합니다.` : `I’d like to request access to the ${access} repository.`)
     : "";
   const messages = {
     missing: ko ? "모든 항목을 입력해 주세요." : "Please fill in all fields.",
     invalid: ko ? "올바른 이메일 주소를 입력해 주세요." : "Please enter a valid email address.",
-    success: ko ? "메시지를 보냈습니다." : "Message sent successfully.",
+    success: ko ? "메시지를 보냈습니다." : "Message sent.",
     failed: ko
       ? "메시지를 보내지 못했습니다. 다시 시도하거나 이메일로 연락해 주세요."
-      : "Your message could not be sent. Please try again or email us.",
+      : "Your message could not be sent. Please try again or email me.",
   };
   const [fields, setFields] = useState({ name: "", email: "" });
   const form = { message: inquiry, ...fields };
@@ -167,8 +167,8 @@ const Contact = () => {
             {canSend ? messages[status] : (
               <span className="text-zinc-600">
                 {hydrated
-                  ? (ko ? "현재 양식으로 전송할 수 없습니다. 이메일로 연락해 주세요." : "This form is unavailable. Please email us.")
-                  : (ko ? "양식이 열리지 않으면 이메일로 연락해 주세요." : "If the form is unavailable, email us.")}
+                  ? (ko ? "지금은 문의 양식을 사용할 수 없습니다. 이메일로 연락해 주세요." : "This form is unavailable. Please email me.")
+                  : (ko ? "문의 양식이 열리지 않으면 이메일로 연락해 주세요." : "If the form is unavailable, email me.")}
               </span>
             )}
             {(!canSend || status === "failed") && (

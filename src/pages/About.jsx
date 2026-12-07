@@ -49,7 +49,7 @@ export default function About() {
         <div>
           <p className="kicker">{ko ? "자기소개" : "About Me"}</p>
           <h1>
-            Lee Giju<span>.</span>
+            {ko ? "이기주" : "Lee Giju"}<span>.</span>
           </h1>
           <p className="about-intro">
             {introduction}
@@ -90,7 +90,7 @@ export default function About() {
                       <div className="award-links">
                         <Link to={award.project.path}>{ko ? "AJR-1 프로젝트" : "AJR-1 project"}</Link>
                         <a href={award.article} target="_blank" rel="noreferrer">
-                          {ko ? "아주대학교 수상 기사" : "Ajou University news (Korean)"} ↗
+                          {ko ? "아주대학교 수상 소식" : "Ajou University news (Korean)"} ↗
                         </a>
                       </div>
                     )}

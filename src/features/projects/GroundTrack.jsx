@@ -44,10 +44,10 @@ export default function GroundTrack() {
   const launch = ko ? "발사" : "Launch";
   const end = ko ? "마지막 기록" : "Last sample";
   const topView = ko
-    ? "AJR-3의 비행 궤적을 위에서 본 모습입니다. 위쪽이 북쪽입니다."
+    ? "AJR-3의 지상 궤적입니다. 화면 위쪽이 북쪽입니다."
     : "Top view of AJR-3’s ground track. North is up.";
   const orbitView = ko
-    ? "드래그하거나 그래프를 선택한 뒤 방향키를 눌러 궤적을 회전할 수 있습니다. 점선은 비행 궤적을 지면에 투영한 선입니다."
+    ? "드래그하거나 그래프를 선택한 뒤 방향키로 시점을 조절하세요. 점선은 비행 궤적을 지면에 투영한 선입니다."
     : "Drag to rotate the flight path, or focus the plot and use the arrow keys. The dashed line shows its projection on the ground.";
   const project = projection(view);
   const [x, y] = project(points[sample]);
@@ -79,12 +79,12 @@ export default function GroundTrack() {
         <p>{flat ? topView : orbitView}</p>
         <p>
           {ko
-            ? "궤적이 끊긴 구간은 GPS 신호를 수신하지 못한 구간입니다. 기체를 회수하기 전, 하강 중에 기록이 끝났습니다."
+            ? "궤적이 끊긴 곳에서는 GPS 신호를 받지 못했습니다. 기록은 기체를 회수하기 전 하강 중에 끝났습니다."
             : "Gaps mark interruptions in GPS reception. Recording ended during descent, before recovery."}
         </p>
         <p className="privacy">
           {ko
-            ? "세로축에는 별도의 축척을 적용했습니다. 고도와 절대 좌표는 공개하지 않습니다."
+            ? "고도축은 수평축과 축척이 다릅니다. 고도와 절대 좌표는 공개하지 않습니다."
             : "The vertical axis is scaled independently. Altitude and absolute coordinates are withheld."}
         </p>
       </div>
@@ -197,7 +197,7 @@ export default function GroundTrack() {
             min={0}
             max={last}
             value={sample}
-            aria-label={ko ? "기록된 비행 궤적상의 위치" : "Position along recorded flight path"}
+            aria-label={ko ? "비행 궤적 위의 위치" : "Position along recorded flight path"}
             onChange={(e) => setSample(e.target.valueAsNumber)}
           />
           <span>{end}</span>

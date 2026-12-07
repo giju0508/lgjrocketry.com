@@ -15,23 +15,23 @@ import {
 import Grid from "../features/projects/ProjectCollection";
 
 const introductions = {
-  all: "My work on propulsion systems and sounding rockets, from concept designs to flight records.",
+  all: "Design, test and flight records from my work on propulsion systems and sounding rockets.",
   propulsion:
-    "Liquid engines, solid motors and ignitors at different stages of development and testing.",
-  liquid: "Engine and combustor projects, including development models and ground tests.",
-  solid: "Solid motor projects, from early concepts to hardware flown on sounding rockets.",
-  ignitor: "Development and test records for ignitors across a range of applications.",
+    "Development and testing of liquid rocket engines, solid rocket motors and ignitors.",
+  liquid: "Liquid rocket engine and combustor designs, models and ground tests.",
+  solid: "Design, static fire and flight records for solid rocket motors used on sounding rockets.",
+  ignitor: "Ignitor development and ground tests.",
   flight:
-    "AJOURO sounding rockets flown at NURA. Explore team roles, flight footage and recovery records.",
+    "My role on AJOURO’s NURA sounding rocket projects, with flight footage and recovery records.",
 };
 
 const introductionsKo = {
-  all: "추진 시스템과 사운딩 로켓 프로젝트의 초기 구상부터 비행 기록까지 모았습니다.",
-  propulsion: "개발과 시험을 진행한 액체 엔진, 고체 모터, 점화기를 소개합니다.",
-  liquid: "액체 엔진과 연소기의 개발 모델과 지상 시험 기록을 확인할 수 있습니다.",
-  solid: "초기 설계부터 사운딩 로켓에 탑재한 모터까지, 고체 모터 개발 과정을 담았습니다.",
-  ignitor: "다양한 용도의 점화기 개발 과정과 시험 기록을 소개합니다.",
-  flight: "아주로가 NURA 대회에서 발사한 사운딩 로켓과 담당 업무, 비행 영상, 회수 기록을 소개합니다.",
+  all: "추진기관과 사운딩 로켓의 설계·시험·비행 기록입니다.",
+  propulsion: "액체로켓 엔진, 고체 모터, 점화기의 개발 과정과 시험 결과를 정리했습니다.",
+  liquid: "액체로켓 엔진과 연소기의 설계 자료, 전시용 모형과 지상시험 기록입니다.",
+  solid: "사운딩 로켓에 탑재한 고체 모터의 설계와 지상연소시험, 비행 기록을 모았습니다.",
+  ignitor: "점화기 개발 및 지상시험 기록입니다.",
+  flight: "아주로가 NURA 대회에서 발사한 기체별로 담당 업무와 비행 영상, 회수 기록을 정리했습니다.",
 };
 
 function ProjectIndex({ items, search }) {
@@ -122,7 +122,7 @@ export default function Projects() {
           onChange={(event) => navigate(archive(group, index, event.target.value === "oldest"))}
         >
           <option value="newest">{ko ? "최신순" : "Newest first"}</option>
-          <option value="oldest">{ko ? "오래된순" : "Oldest first"}</option>
+          <option value="oldest">{ko ? "오래된 순" : "Oldest first"}</option>
         </select>
       </div>
       <Collection items={items} search={filterSearch(group, index, oldest)} />

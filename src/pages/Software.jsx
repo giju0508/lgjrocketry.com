@@ -10,28 +10,28 @@ const software = [
     platform: "Windows",
     beta: true,
     en: "While designing a regeneratively cooled combustor, I found RPA expensive and some of its features limiting. I started LGJ Propulsion Analysis (LPA) to bring performance and thermal analysis into one tool that I could use and extend more easily.",
-    ko: "재생냉각 연소기를 설계하면서 RPA의 가격이 부담스러웠고 일부 기능에도 한계를 느꼈습니다. 성능과 열전달을 한곳에서 해석하고 필요한 기능을 쉽게 추가할 수 있도록 LGJ Propulsion Analysis(LPA)를 만들었습니다.",
+    ko: "재생냉각 연소기를 설계할 때 RPA의 가격이 부담스러웠고 일부 기능에도 한계가 있었습니다. 직접 개발한 LGJ Propulsion Analysis(LPA)에서는 성능 해석과 열해석을 함께 수행하고 필요한 기능을 직접 추가할 수 있습니다.",
   },
   {
     name: "HyForge",
     platform: "Windows · x64",
-    en: "I started HyForge as a personal research project because I could find few publicly available hybrid rocket motor simulators. I’ve shared the code on GitHub and am refining the interface to make it easy to use in future projects.",
-    ko: "하이브리드 로켓 모터용 공개 시뮬레이터가 드물어 개인 연구로 HyForge를 만들고 코드를 공개했습니다. 처음 써도 조작법을 쉽게 익힐 수 있도록 화면을 구성했고, 실제 모터 개발에 활용하기 위해 계속 개선하고 있습니다.",
+    en: "I started HyForge as a personal research project because I could find few publicly available hybrid rocket motor simulators. The interface lets me compare results across runs. I’m adapting HyForge for use in motor development.",
+    ko: "공개된 하이브리드 로켓 모터 시뮬레이터가 드물어 개인 연구로 HyForge를 시작했습니다. 여러 해석 결과를 쉽게 비교할 수 있도록 화면을 구성했고, 실제 모터 개발에 활용하기 위해 개선 중입니다.",
   },
   {
     name: "Solforge",
     platform: "Windows · C++",
     beta: true,
     private: true,
-    en: "The solid motor simulators I tried made it difficult to describe different grain shapes. I built Solforge to make entering and previewing common geometries quick and intuitive. I’d like to release it as open source in the future.",
-    ko: "기존 고체 로켓 모터 시뮬레이터에서는 다양한 그레인 형상을 표현하기 어려웠습니다. 자주 쓰는 형상을 빠르게 입력하고 바로 확인할 수 있도록 Solforge를 만들었습니다. 앞으로는 오픈소스로 공개하고 싶습니다.",
+    en: "The solid motor simulators I tried made it difficult to describe different grain shapes. I built Solforge to make entering and previewing common geometries quick and intuitive. I’m considering an open-source release.",
+    ko: "기존 고체 로켓 모터 시뮬레이터는 입력할 수 있는 그레인 형상이 제한적이었습니다. Solforge에서는 여러 형상을 빠르게 입력하고 미리 볼 수 있습니다. 오픈소스 공개도 검토 중입니다.",
   },
   {
     name: "CalForge",
     platform: "Python 3.11",
     private: true,
-    en: "I built CalForge to complement Solforge when curved surfaces and more complex shapes proved difficult to describe. Solforge is for quick previews, while CalForge lets me review the original 3D CAD model in detail.",
-    ko: "곡면이 복잡한 그레인은 Solforge만으로 표현하기 어려워 CAD 모델을 직접 불러올 수 있는 CalForge를 만들었습니다. Solforge가 형상을 빠르게 입력하고 확인하는 데 초점을 둔다면, CalForge는 3D 모델을 세밀하게 검토하는 데 쓰입니다.",
+    en: "CalForge imports 3D CAD models for geometry review and simulation. I use it for detailed design reviews and for curved or complex grain geometries that are difficult to represent in Solforge.",
+    ko: "CalForge는 3D CAD 모델을 직접 불러와 그레인 형상을 검토하고 시뮬레이션하는 프로그램입니다. Solforge에서 표현하기 어려운 복잡한 곡면을 다루거나 설계안을 상세히 검토할 때 사용합니다.",
   },
 ];
 
@@ -50,7 +50,7 @@ function SoftwareEntry({ app }) {
         {app.private && (
           <>
             <FiLock aria-hidden="true" />
-            {ko ? "비공개 저장소 · 접근 권한 필요" : "Private repository · Access required"}
+            {ko ? "비공개 저장소" : "Private repository"}
           </>
         )}
       </div>
@@ -92,11 +92,11 @@ export default function Software() {
       <div className="software-intro">
         <p>
           {ko
-            ? "누구나 쉽게 쓸 수 있는 오픈소스 도구를 만드는 것이 목표입니다. 앞으로는 실제 시험 데이터와 해석 결과를 비교해 시뮬레이션의 정확도를 높이고 싶습니다."
-            : "My goal is to build open-source tools that are easy to use. I plan to compare simulation results with test data to improve their accuracy."}
+            ? "로켓 추진기관 해석용 소프트웨어를 개발하고 있습니다. LPA와 HyForge의 소스 코드는 GitHub에 공개했습니다. 향후 시험 데이터와 해석 결과를 비교해 모델을 보정할 계획입니다."
+            : "I develop software for rocket propulsion analysis. The source code for LPA and HyForge is available on GitHub. I plan to calibrate the models against test data."}
         </p>
         <Link to="/contact">
-          {ko ? "함께 개발하거나 시험해 보고 싶으시다면 언제든 연락해 주세요." : "Get in touch if you’d like to collaborate on development or testing."}
+          {ko ? "소프트웨어 개발이나 시험에 함께하실 분은 연락해 주세요." : "Get in touch if you’d like to collaborate on development or testing."}
           <FiArrowRight aria-hidden="true" />
         </Link>
       </div>
@@ -108,8 +108,8 @@ export default function Software() {
         <ProgressiveImage
           src="/images/software/lpa.png"
           alt={ko
-            ? "프로젝트 목록과 엔진 정의 작업 영역이 보이는 LPA 화면"
-            : "LPA desktop interface with project navigation and the Engine Definition workspace"}
+            ? "LPA의 프로젝트 목록과 엔진 설정 화면"
+            : "LPA project list and Engine Definition workspace"}
           sizes="(max-width: 1040px) 90vw, 940px"
         />
       </figure>

@@ -20,14 +20,14 @@ export default function Hero() {
     <section className="wrap intro">
       <div className="copy">
         <p className="kicker">
-          Lee Giju <span>/</span> {ko ? "포트폴리오" : "Portfolio"}
+          {ko ? "이기주" : "Lee Giju"} <span>/</span> {ko ? "포트폴리오" : "Portfolio"}
         </p>
         <h1>
           {ko ? "로켓 추진" : <>Rocket<br />Propulsion</>}<span>.</span>
         </h1>
         <p className="lead">
-          {ko ? "액체 추진부터 고체 모터와 비행체까지," : "Liquid propulsion, solid motors, and flight vehicles."}
-          <br />{ko ? "직접 참여한 프로젝트를 소개합니다." : "A collection of my engineering projects."}
+          {ko ? "액체로켓 연소기와 고체 로켓 모터," : "My work on liquid rocket combustors,"}
+          <br />{ko ? "사운딩 로켓의 설계·제작·시험 기록입니다." : "solid motors and sounding rockets."}
         </p>
         <Link className="primary" to={archive("all")}>
           {ko ? "프로젝트 둘러보기" : "Explore projects"} <FiArrowRight />

@@ -231,7 +231,7 @@ export default function ProjectDetail() {
               </div>
             )}
           </dl>
-          <nav className="section-links" aria-label={ko ? "섹션 바로가기" : "On this page"}>
+          <nav className="section-links" aria-label={ko ? "항목별 바로가기" : "On this page"}>
             {sections.map(([target, label]) => (
               <a key={target} className="jump" href={`#${target}`}>
                 {label} <FiChevronDown aria-hidden="true" />

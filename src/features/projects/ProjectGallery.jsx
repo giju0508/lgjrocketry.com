@@ -73,11 +73,11 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
   const imageAlt = customCaption
     ? `${title}: ${customCaption}`
     : `${title} ${ko ? "이미지" : "image"} ${currentIndex + 1}`;
-  const zoomLabel = isZoomed ? (ko ? "확대 초기화" : "Reset zoom") : (ko ? "확대" : "Zoom in");
+  const zoomLabel = isZoomed ? (ko ? "원래 크기로" : "Reset zoom") : (ko ? "확대" : "Zoom in");
   const originalLabel = ko ? "원본 열기" : "Open original";
   const zoomedDescription = ko
-    ? "확대한 이미지입니다. 스크롤하여 자세히 볼 수 있습니다."
-    : "Zoomed image, scroll to inspect details";
+    ? "스크롤하면 확대된 이미지의 다른 부분을 볼 수 있습니다."
+    : "Scroll to view the enlarged image.";
 
   const nextImage = () => {
     setIsZoomed(false);
@@ -272,7 +272,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
-                aria-label={ko ? "큰 이미지 닫기" : "Close expanded image"}
+                aria-label={ko ? "크게 보기 닫기" : "Close expanded image"}
                 autoFocus
                 className={lightButtonClass}
               >
@@ -283,7 +283,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               ref={imageViewportRef}
               tabIndex={isZoomed ? 0 : -1}
               role="region"
-              aria-label={isZoomed ? zoomedDescription : (ko ? "큰 이미지" : "Expanded image")}
+              aria-label={isZoomed ? zoomedDescription : (ko ? "이미지 크게 보기" : "Expanded image")}
               className={isZoomed ? "viewer-stage is-zoomed" : "viewer-stage"}
               onPointerDown={startPan}
               onPointerMove={movePan}
