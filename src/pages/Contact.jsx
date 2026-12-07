@@ -7,9 +7,9 @@ import { useKorean } from "../lib/locale";
 
 const { phone } = contactContent;
 const subscribe = () => () => {};
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 const configured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 const links = [
   { name: contactContent.email, url: `mailto:${contactContent.email}`, icon: FiMail },
@@ -20,9 +20,10 @@ const links = [
 const Contact = () => {
   const ko = useKorean();
   const [params] = useSearchParams();
-  const ready = useSyncExternalStore(subscribe, () => configured, () => false);
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  const canSend = hydrated && configured;
   const access = params.get("access");
-  const inquiry = ready && ["Solforge", "CalForge"].includes(access)
+  const inquiry = hydrated && ["Solforge", "CalForge"].includes(access)
     ? (ko ? `${access} 접근 권한을 요청드립니다.` : `I’d like to request access to ${access}.`)
     : "";
   const messages = {
@@ -46,7 +47,7 @@ const Contact = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!ready || isSending) return;
+    if (!canSend || isSending) return;
     setStatus("");
 
     const missing = ["name", "email", "message"].find((key) => !form[key].trim());
@@ -113,7 +114,7 @@ const Contact = () => {
         </address>
 
         <form method="post" noValidate onSubmit={handleSubmit} aria-label={ko ? "메시지 보내기" : "Send a message"}>
-          <fieldset disabled={!ready || isSending} className="grid min-w-0 gap-6 lg:grid-cols-2">
+          <fieldset disabled={!hydrated || isSending} className="grid min-w-0 gap-6 lg:grid-cols-2">
             <label className="grid gap-2 text-sm font-semibold">
               {ko ? "이름" : "Name"}
               <input
@@ -154,7 +155,7 @@ const Contact = () => {
             </label>
           </fieldset>
 
-          <button type="submit" disabled={!ready || isSending} className="primary disabled:opacity-60">
+          <button type="submit" disabled={!canSend || isSending} className="primary disabled:opacity-60">
             {isSending ? (ko ? "보내는 중…" : "Sending…") : (ko ? "메시지 보내기" : "Send message")}{" "}
             <FiArrowRight aria-hidden="true" />
           </button>
@@ -162,9 +163,11 @@ const Contact = () => {
             role="status"
             className={`mt-4 text-sm empty:hidden ${status === "success" ? "text-emerald-800" : "text-red-800"}`}
           >
-            {ready ? messages[status] : (
+            {canSend ? messages[status] : (
               <span className="text-zinc-600">
-                {ko ? "양식이 열리지 않으면 이메일로 연락해 주세요. " : "If the form is unavailable, email "}
+                {hydrated
+                  ? (ko ? "현재 양식으로 전송할 수 없습니다. 이메일로 연락해 주세요. " : "This form is unavailable. Please email ")
+                  : (ko ? "양식이 열리지 않으면 이메일로 연락해 주세요. " : "If the form is unavailable, email ")}
                 <a className="underline" href={`mailto:${contactContent.email}`}>{contactContent.email}</a>
               </span>
             )}
