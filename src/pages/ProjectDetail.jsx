@@ -167,8 +167,8 @@ export default function ProjectDetail() {
   const titleOf = (entry) => (ko ? localizeProject(entry).title : entry.title);
   const index = params.get("view") === "index";
   const oldest = params.get("sort") === "oldest";
-  const flight = id === "ajr3";
-  const footageTitle = flight ? (ko ? "비행 영상" : "Flight footage") : (ko ? "시험 영상" : "Test footage");
+  const hasGroundTrack = id === "ajr3";
+  const footageTitle = project.group === "flight" ? (ko ? "비행 영상" : "Flight footage") : (ko ? "시험 영상" : "Test footage");
   const footage = project.videos.length > 0 && <Footage project={project} heading={footageTitle} />;
   const modelTitle = ko ? "3D 모델" : project.models.length > 1 ? "3D models" : "3D model";
   const modelSection = project.models.length > 0 && (
@@ -178,7 +178,7 @@ export default function ProjectDetail() {
   const sections = [
     ["notes-heading", ko ? "프로젝트 소개" : "Project notes"],
     Object.keys(project.specs ?? {}).length > 0 && ["specifications", ko ? "주요 제원" : "Specifications"],
-    flight && ["track-heading", ko ? "비행 궤적" : "Flight path"],
+    hasGroundTrack && ["track-heading", ko ? "비행 궤적" : "Flight path"],
     project.modelsBeforeFootage && modelLink,
     footage && ["footage-heading", footageTitle],
     !project.modelsBeforeFootage && modelLink,
@@ -270,7 +270,7 @@ export default function ProjectDetail() {
         )}
       </section>
       <Specifications project={project} />
-      {flight && <GroundTrack />}
+      {hasGroundTrack && <GroundTrack />}
       {project.modelsBeforeFootage && modelSection}
       {footage}
       {!project.modelsBeforeFootage && modelSection}

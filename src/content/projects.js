@@ -129,6 +129,7 @@ export const projects = [
   buildProject({
     id: "ajr1",
     slug: "ajr-1",
+    videos: [{ youtube: "f6b4FRlGqX4", title: "Flight video" }],
     motorId: "pallas_mini",
     team: "AJOURO",
     group: "flight",
@@ -209,6 +210,7 @@ export const projects = [
   buildProject({
     id: "asi",
     slug: "methane-torch-ignitor",
+    videos: [{ youtube: "Z7pxDd2Fwcc", title: "Ground test" }],
     group: "ignitor",
     specs: {
       Type: "Augmented spark ignitor",
@@ -228,12 +230,6 @@ export const projects = [
       "I led the development of a GOX/GCH4 augmented-spark ignitor for Helios 0.3, a 3 kN LOX/kerosene rocket engine.",
       "",
       "The one-piece design, machined from a single billet, was intended to shorten machining lead times and speed up design revisions. We ground-tested the ignitor on its own.",
-    ],
-    links: [
-      {
-        name: "Ground test",
-        url: "https://youtu.be/Z7pxDd2Fwcc",
-      },
     ],
   }),
   buildProject({
