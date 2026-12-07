@@ -1,14 +1,17 @@
 import useProjectParams from "../lib/useProjectParams";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiPrinter } from "react-icons/fi";
-import { projects, projectsById, relatedProjects } from "../content/projects";
-import { archive, groups, selectedGroup } from "../lib/projectCategories";
+import { projects, projectsById, projectsBySlug, relatedProjects } from "../content/projects";
+import { localizeProject } from "../content/projectsKo";
+import { useKorean } from "../lib/locale";
+import { archive, groups, groupsKo, selectedGroup } from "../lib/projectCategories";
 import GroundTrack from "../features/projects/GroundTrack";
 import ProjectGallery from "../features/projects/ProjectGallery";
 import MarkdownContent from "../components/ui/MarkdownContent";
 import "./ProjectDetail.css";
 
 function Specifications({ project, record }) {
+  const ko = useKorean();
   const rows = Object.entries(record?.rows ?? project.specs ?? {});
   const heading = record ? "record-heading" : "spec-heading";
   if (!rows.length) return null;
@@ -19,11 +22,11 @@ function Specifications({ project, record }) {
       id={record ? "test-record" : "specifications"}
     >
       <div>
-        <h2 id={heading}>{record?.title || "Specifications"}</h2>
+        <h2 id={heading}>{record?.title || (ko ? "주요 제원" : "Specifications")}</h2>
         <p>{record?.note || project.specNote}</p>
         {!record && (
           <button className="print-sheet" onClick={() => window.print()}>
-            <FiPrinter aria-hidden="true" /> Print spec sheet
+            <FiPrinter aria-hidden="true" /> {ko ? "제원표 인쇄" : "Print spec sheet"}
           </button>
         )}
       </div>
@@ -36,7 +39,7 @@ function Specifications({ project, record }) {
                 {value ?? (
                   <span className="redacted">
                     <span aria-hidden="true">000.00 m</span>
-                    <span className="sr-only">Withheld</span>
+                    <span className="sr-only">{ko ? "비공개" : "Withheld"}</span>
                   </span>
                 )}
               </td>
@@ -49,59 +52,69 @@ function Specifications({ project, record }) {
 }
 
 export default function ProjectDetail() {
-  const { id } = useParams();
+  const ko = useKorean();
+  const labels = ko ? groupsKo : groups;
+  const { slug } = useParams();
+  const { search, hash } = useLocation();
   const params = useProjectParams();
-  if (id.toLowerCase() === "alpm_v2" || id === "ALPM") {
-    return <Navigate replace to={{ pathname: "/projects/alpm", search: params.toString() }} />;
+  const source = projectsBySlug.get(slug);
+  if (!source) {
+    const legacyId = slug.toLowerCase() === "alpm_v2" || slug === "ALPM" ? "alpm" : slug;
+    if (Object.hasOwn(projectsById, legacyId)) {
+      return <Navigate replace to={{ pathname: projectsById[legacyId].path, search, hash }} />;
+    }
   }
+  const id = source?.id;
   const group = selectedGroup(params);
-  const project = Object.hasOwn(projectsById, id) && projectsById[id];
+  const project = ko && source ? localizeProject(source) : source;
   const motor = projectsById[project?.motorId];
   const flightLinks = motor ? [motor] : projects.filter((vehicle) => vehicle.motorId === id);
-  const related = project ? relatedProjects(project) : [];
+  const related = source ? relatedProjects(source) : [];
+  const titleOf = (entry) => (ko ? localizeProject(entry).title : entry.title);
+  const footage = ko ? { flight: "비행 영상", test: "시험 영상" } : { flight: "Flight footage", test: "Test footage" };
   const index = params.get("view") === "index";
 
   return (
     <article key={id} className="wrap page project">
       <Link className="back" to={archive(group, index)}>
         <FiArrowLeft />
-        {groups[group]}
+        {labels[group]}
       </Link>
       {project ? (
         <>
           <div className="profile">
             <div>
               <p className="kicker">
-                <Link to={archive(project.group)}>{groups[project.group]}</Link>
+                <Link to={archive(project.group)}>{labels[project.group]}</Link>
                 <span>/</span> {project.year}
               </p>
               <h1>{project.title}</h1>
               <p className="lead">{project.summary || project.category}</p>
               <dl className="profile-facts">
                 <div>
-                  <dt>Status</dt>
+                  <dt>{ko ? "상태" : "Status"}</dt>
                   <dd>
                     <span className="dot" />
                     {project.stage}
                   </dd>
                 </div>
                 <div>
-                  <dt>My role</dt>
+                  <dt>{ko ? "담당 업무" : "My role"}</dt>
                   <dd>{project.role}</dd>
                 </div>
                 {project.team && (
                   <div>
-                    <dt>Team</dt>
+                    <dt>{ko ? "소속" : "Team"}</dt>
                     <dd>{project.team}</dd>
                   </div>
                 )}
                 {flightLinks.length > 0 && (
                   <div>
-                    <dt>{motor ? "Motor" : "Flown on"}</dt>
+                    <dt>{motor ? (ko ? "탑재 모터" : "Motor") : (ko ? "탑재 기체" : "Flown on")}</dt>
                     <dd className="related-projects">
                       {flightLinks.map((entry) => (
-                        <Link key={entry.id} to={"/projects/" + entry.id}>
-                          {entry.title} <FiArrowUpRight aria-hidden="true" />
+                        <Link key={entry.id} to={entry.path}>
+                          {titleOf(entry)} <FiArrowUpRight aria-hidden="true" />
                         </Link>
                       ))}
                     </dd>
@@ -110,16 +123,16 @@ export default function ProjectDetail() {
               </dl>
               {id === "ajr3" && (
                 <a className="jump" href="#track-heading">
-                  Flight path <FiChevronDown />
+                  {ko ? "비행 궤적" : "Flight path"} <FiChevronDown />
                 </a>
               )}
               {project.testRecord && (
                 <a className="jump" href="#test-record">
-                  Static fire 02 <FiChevronDown />
+                  {project.testRecord.title} <FiChevronDown />
                 </a>
               )}
               <a className="jump" href="#specifications">
-                Specifications <FiChevronDown />
+                {ko ? "주요 제원" : "Specifications"} <FiChevronDown />
               </a>
             </div>
             <div className="gallery">
@@ -132,11 +145,29 @@ export default function ProjectDetail() {
               />
             </div>
           </div>
+          {project.links.length > 0 && (
+            <section className="project-media" aria-labelledby="media-heading">
+              <h2 id="media-heading">{ko ? "관련 자료 및 링크" : "Media & links"}</h2>
+              <div>
+                {project.links.map((link) => (
+                  <a
+                    className="resource"
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {link.name} <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
           {id === "ajr3" && <GroundTrack />}
           {project.testRecord && <Specifications project={project} record={project.testRecord} />}
           {project.videos.length > 0 && (
             <section className="footage" aria-labelledby="footage-heading">
-              <h2 id="footage-heading">{id === "ajr3" ? "Flight footage" : "Test footage"}</h2>
+              <h2 id="footage-heading">{id === "ajr3" ? footage.flight : footage.test}</h2>
               <div className="films">
                 {project.videos.map(({ file, title }) => (
                   <figure key={file}>
@@ -157,45 +188,27 @@ export default function ProjectDetail() {
           <Specifications project={project} />
           <section className="project-more">
             <div>
-              <h2>Project notes</h2>
+              <h2>{ko ? "프로젝트 소개" : "Project notes"}</h2>
               <div className="reading">
                 <MarkdownContent content={project.description} />
               </div>
             </div>
-            <div>
-              {project.links.length > 0 && (
-                <>
-                  <h2>Media &amp; links</h2>
-                  {project.links.map((link) => (
-                    <a
-                      className="resource"
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {link.name} <FiArrowUpRight aria-hidden="true" />
-                    </a>
-                  ))}
-                </>
-              )}
-              {related.length > 0 && (
-                <nav className="related-links" aria-labelledby="related-heading">
-                  <h2 id="related-heading">Related Projects</h2>
-                  {related.map((entry) => (
-                    <Link key={entry.id} to={"/projects/" + entry.id}>
-                      <span>{entry.title}</span>
-                      <small>{entry.year}</small>
-                      <FiArrowUpRight aria-hidden="true" />
-                    </Link>
-                  ))}
-                </nav>
-              )}
-            </div>
+            {related.length > 0 && (
+              <nav className="related-links" aria-labelledby="related-heading">
+                <h2 id="related-heading">{ko ? "관련 프로젝트" : "Related Projects"}</h2>
+                {related.map((entry) => (
+                  <Link key={entry.id} to={entry.path}>
+                    <span>{titleOf(entry)}</span>
+                    <small>{entry.year}</small>
+                    <FiArrowUpRight aria-hidden="true" />
+                  </Link>
+                ))}
+              </nav>
+            )}
           </section>
         </>
       ) : (
-        <h1>Project not found</h1>
+        <h1>{ko ? "프로젝트를 찾을 수 없습니다" : "Project not found"}</h1>
       )}
     </article>
   );

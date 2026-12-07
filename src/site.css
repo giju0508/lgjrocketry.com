@@ -33,7 +33,7 @@
   .drop button,
   .controls button,
   .brand,
-  nav a,
+  :where(.bar) nav a,
   .intro figcaption a,
   .primary,
   .row a,
@@ -68,6 +68,38 @@
     height: 78px;
     position: relative;
   }
+  .language {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: clamp(14px, 2vw, 32px);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .language a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 36px;
+  }
+  .language a + a {
+    position: relative;
+  }
+  .language a + a::before {
+    content: "/";
+    position: absolute;
+    left: -2px;
+    color: #989ba0;
+  }
+  .language [aria-current], .language a:hover {
+    color: #b43800;
+  }
+  &:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
   .brand {
     white-space: nowrap;
     font-size: 22px;
@@ -80,20 +112,20 @@
   .reading a svg {
     color: var(--orange);
   }
-  nav {
+  :where(.bar) nav {
     display: flex;
     align-items: center;
     gap: clamp(18px, 2.45vw, 42px);
     font-size: 15px;
     font-weight: 500;
   }
-  nav a,
-  nav button {
+  :where(.bar) nav a,
+  :where(.bar) nav button {
     min-height: 44px;
   }
-  nav .active,
-  nav a:hover,
-  nav button:hover,
+  :where(.bar) nav .active,
+  :where(.bar) nav a:hover,
+  :where(.bar) nav button:hover,
   [aria-current="page"]:not(.contact),
   .back:hover,
   .row a:not(.brand):hover,
@@ -408,7 +440,7 @@
     .wrap {
       width: 90%;
     }
-    nav {
+    :where(.bar) nav {
       gap: 20px;
       font-size: 14px;
     }
@@ -419,7 +451,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 1040px) {
+  @media (max-width: 1190px) {
     .bar {
       height: 64px;
     }
@@ -437,10 +469,10 @@
       justify-content: center;
       font-size: 24px;
     }
-    nav {
+    :where(.bar) nav {
       display: none;
     }
-    nav.opened {
+    :where(.bar) nav.opened {
       display: grid;
       position: absolute;
       top: 100%;
@@ -454,7 +486,7 @@
       max-height: calc(100dvh - 64px);
       overflow: auto;
     }
-    nav button,
+    :where(.bar) nav button,
     .contact {
       width: 100%;
       justify-content: space-between;
@@ -518,6 +550,15 @@
     }
   }
   @media (max-width: 580px) {
+    .language {
+      margin-right: 4px;
+    }
+    .language a {
+      min-width: 32px;
+    }
+    .bar .brand {
+      font-size: clamp(16px, 5vw, 20px);
+    }
     .tiles {
       grid-template-columns: 1fr;
     }
@@ -564,7 +605,6 @@
   }
   .resource {
     font-size: 14px;
-    margin-right: 10px;
   }
   .resource svg {
     color: var(--orange);
@@ -714,6 +754,26 @@
 }
 
 .site .software {
+  .software-profile h2 {
+    margin-bottom: 16px;
+  }
+  .software-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 6vw, 88px);
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+  .software-tools article {
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+  .software-tools h2 {
+    margin-bottom: 16px;
+  }
+  .software-tools .software-meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
   .software-profile {
     display: grid;
     grid-template-columns: 0.82fr 1.18fr;
@@ -756,7 +816,8 @@
     color: var(--muted);
   }
   @media (max-width: 900px) {
-    .software-profile {
+    .software-profile,
+    .software-tools {
       grid-template-columns: 100%;
       gap: 36px;
     }

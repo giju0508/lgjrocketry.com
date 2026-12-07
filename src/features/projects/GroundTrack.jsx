@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { FiRotateCcw } from "react-icons/fi";
 import segments from "../../content/ajr3Track.json";
+import { useKorean } from "../../lib/locale";
 import "./GroundTrack.css";
 
 // These are display coordinates, with an independently scaled vertical axis.
@@ -35,10 +36,19 @@ function Marker({ position: [x, y], label }) {
 }
 
 export default function GroundTrack() {
+  const ko = useKorean();
   const [view, setView] = useState(initial);
   const [sample, setSample] = useState(last);
   const drag = useRef(null);
   const flat = view.tilt === 90;
+  const launch = ko ? "발사" : "Launch";
+  const end = ko ? "마지막 기록" : "Last sample";
+  const topView = ko
+    ? "AJR-3의 비행 궤적을 위에서 본 모습입니다. 위쪽이 북쪽입니다."
+    : "Top view of AJR-3’s ground track. North is up.";
+  const orbitView = ko
+    ? "드래그하거나 그래프를 선택한 뒤 방향키를 눌러 궤적을 회전할 수 있습니다. 점선은 비행 궤적을 지면에 투영한 선입니다."
+    : "Drag to rotate the flight path, or focus the plot and use the arrow keys. The dashed line shows its projection on the ground.";
   const project = projection(view);
   const [x, y] = project(points[sample]);
   const floor = ([east, north]) => project([east, north]);
@@ -64,18 +74,18 @@ export default function GroundTrack() {
   return (
     <section className="ground-track" aria-labelledby="track-heading">
       <div>
-        <p className="kicker">Flight record</p>
-        <h2 id="track-heading">Flight path</h2>
+        <p className="kicker">{ko ? "비행 기록" : "Flight record"}</p>
+        <h2 id="track-heading">{ko ? "비행 궤적" : "Flight path"}</h2>
+        <p>{flat ? topView : orbitView}</p>
         <p>
-          {flat
-            ? "Top view of AJR-3’s ground track. North is up."
-            : "Drag to rotate the flight path, or focus the plot and use the arrow keys. The dashed line shows its projection on the ground."}
-        </p>
-        <p>
-          Gaps mark interruptions in GPS reception. Recording ended during descent, before recovery.
+          {ko
+            ? "궤적이 끊긴 구간은 GPS 신호를 수신하지 못한 구간입니다. 기체를 회수하기 전, 하강 중에 기록이 끝났습니다."
+            : "Gaps mark interruptions in GPS reception. Recording ended during descent, before recovery."}
         </p>
         <p className="privacy">
-          The vertical axis is scaled independently. Altitude and absolute coordinates are withheld.
+          {ko
+            ? "세로축에는 별도의 축척을 적용했습니다. 고도와 절대 좌표는 공개하지 않습니다."
+            : "The vertical axis is scaled independently. Altitude and absolute coordinates are withheld."}
         </p>
       </div>
       <figure>
@@ -84,7 +94,7 @@ export default function GroundTrack() {
             3D
           </button>
           <button aria-pressed={flat} onClick={() => setView({ yaw: 0, tilt: 90 })}>
-            Top view
+            {ko ? "위에서 보기" : "Top view"}
           </button>
           <button
             className="track-reset"
@@ -92,7 +102,7 @@ export default function GroundTrack() {
               setView(initial);
               setSample(last);
             }}
-            aria-label="Reset flight view"
+            aria-label={ko ? "비행 궤적 보기 초기화" : "Reset flight view"}
           >
             <FiRotateCcw />
           </button>
@@ -104,8 +114,10 @@ export default function GroundTrack() {
           tabIndex={flat ? undefined : 0}
           aria-label={
             flat
-              ? "AJR-3 ground track, north up"
-              : "AJR-3 3D flight path. Arrow keys rotate and tilt."
+              ? (ko ? "AJR-3 지상 궤적, 위쪽이 북쪽" : "AJR-3 ground track, north up")
+              : (ko
+                ? "AJR-3의 3차원 비행 궤적입니다. 방향키로 회전과 기울기를 조절할 수 있습니다."
+                : "AJR-3 3D flight path. Arrow keys rotate and tilt.")
           }
           onPointerDown={(e) => {
             if (flat || e.button !== 0 || !e.isPrimary) return;
@@ -173,22 +185,22 @@ export default function GroundTrack() {
               fill="none"
             />
           )}
-          <Marker position={project(points[0])} label="Launch" />
-          <Marker position={project(points[last])} label="Last sample" />
+          <Marker position={project(points[0])} label={launch} />
+          <Marker position={project(points[last])} label={end} />
           <circle cx={x} cy={y} r="16" fill="#ff5b12" opacity=".3" />
           <circle cx={x} cy={y} r="7" fill="#171819" stroke="white" strokeWidth="2" />
         </svg>
         <label>
-          <span>Launch</span>
+          <span>{launch}</span>
           <input
             type="range"
             min={0}
             max={last}
             value={sample}
-            aria-label="Position along recorded flight path"
+            aria-label={ko ? "기록된 비행 궤적상의 위치" : "Position along recorded flight path"}
             onChange={(e) => setSample(e.target.valueAsNumber)}
           />
-          <span>Last sample</span>
+          <span>{end}</span>
         </label>
       </figure>
     </section>

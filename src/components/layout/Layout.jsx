@@ -1,14 +1,16 @@
 import { useLocation, useMatch } from "react-router-dom";
-import { projectsById } from "../../content/projects";
+import { projectsBySlug } from "../../content/projects";
 import { selectedGroup } from "../../lib/projectCategories";
 import { useEffect, useState } from "react";
 import PageMetadata from "../PageMetadata";
 import useProjectParams from "../../lib/useProjectParams";
+import { useKorean } from "../../lib/locale";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import SoundtrackPlayer from "../ui/SoundtrackPlayer";
 
 const Layout = ({ children }) => {
+  const ko = useKorean();
   const [musicSession, setMusicSession] = useState(0);
 
   useEffect(() => {
@@ -51,9 +53,8 @@ const Layout = ({ children }) => {
   }, []);
 
   const location = useLocation();
-  const detail = useMatch("/projects/:id");
-  const id = detail?.params.id;
-  const project = Object.hasOwn(projectsById, id) && projectsById[id];
+  const detail = useMatch("/projects/:slug");
+  const project = projectsBySlug.get(detail?.params.slug);
   const params = useProjectParams();
   const group = project
     ? project.group
@@ -65,7 +66,7 @@ const Layout = ({ children }) => {
     <div className="site">
       <PageMetadata pathname={location.pathname} group={group} />
       <a className="skip-link" href="#main">
-        Skip to content
+        {ko ? "본문 바로가기" : "Skip to content"}
       </a>
       <Navbar key={location.pathname + location.search} group={group} />
       <main id="main" tabIndex={-1}>

@@ -15,6 +15,7 @@ for (const page of pages) {
     throw new Error("Missing canonical URL for " + page.path);
   }
   const html = template
+    .replace('<html lang="en">', page.locale === "ko_KR" ? '<html lang="ko">' : '<html lang="en">')
     .replace("</head>", () => head + "</head>")
     .replace(root, () => body);
   const file = path.join(outDir, page.path === "/" ? "index.html" : page.path + ".html");
@@ -33,5 +34,7 @@ await writeFile(path.join(outDir, "sitemap.xml"), [
   "",
 ].join("\n"));
 await writeFile(path.join(outDir, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + origin + "/sitemap.xml\n");
-await writeSocialImages(pages, outDir);
-console.log("Generated " + pages.length + " pages and social cards, sitemap.xml and robots.txt.");
+// Both locales share the same project photography and English product names.
+const cards = pages.filter((page) => !page.locale);
+await writeSocialImages(cards, outDir);
+console.log(`Generated ${pages.length} pages, ${cards.length} social cards, sitemap.xml and robots.txt.`);

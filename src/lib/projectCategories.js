@@ -1,11 +1,21 @@
 export const groups = {
   all: "All Projects",
   propulsion: "All Propulsion",
-  liquid: "Liquid Engine",
+  liquid: "Liquid Propulsion",
   solid: "Solid Motor",
   ignitor: "Ignitor",
   flight: "Flight Vehicles",
   other: "Other",
+};
+
+export const groupsKo = {
+  all: "전체 프로젝트",
+  propulsion: "추진 전체",
+  liquid: "액체 추진",
+  solid: "고체 모터",
+  ignitor: "점화기",
+  flight: "비행체",
+  other: "기타",
 };
 
 export const propulsion = ["liquid", "solid", "ignitor"];

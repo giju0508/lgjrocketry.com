@@ -7,6 +7,7 @@ const buildDescription = (lines) => lines.join("\n");
 
 const buildProject = ({
   id,
+  slug,
   group,
   specs,
   specNote,
@@ -29,6 +30,8 @@ const buildProject = ({
   links = [],
 }) => ({
   id,
+  slug,
+  path: "/projects/" + slug,
   group,
   specs,
   specNote,
@@ -61,6 +64,7 @@ const hiddenProjectIds = new Set(["nalda2", "pallas_l2000e", "pallas_micro_v4"])
 const allProjects = [
   buildProject({
     id: "nalda2",
+    slug: "nalda-2",
     group: "flight",
     title: "NALDA - 2",
     category: "600m-Class Sounding Rocket",
@@ -92,6 +96,7 @@ const allProjects = [
   }),
   buildProject({
     id: "pallas_mini",
+    slug: "pallas-mini",
     specNote: "Sea-level conditions apply to the specific impulse figure.",
     group: "solid",
     specs: {
@@ -135,6 +140,7 @@ const allProjects = [
   }),
   buildProject({
     id: "ajr1",
+    slug: "ajr-1",
     motorId: "pallas_mini",
     specNote:
       "The 400 m figure is the vehicle class. Reported altitude is the approximate height reached in flight.",
@@ -182,6 +188,7 @@ const allProjects = [
   }),
   buildProject({
     id: "helios03",
+    slug: "helios-0-3",
     relatedIds: ["asi"],
     specNote: "Only the display model was built. The development model remained a design.",
     team: "VFSpace",
@@ -215,6 +222,7 @@ const allProjects = [
   }),
   buildProject({
     id: "asi",
+    slug: "methane-torch-ignitor",
     specNote: "The ground test covers the ignitor only.",
     group: "ignitor",
     specs: {
@@ -243,6 +251,7 @@ const allProjects = [
   }),
   buildProject({
     id: "ajr2",
+    slug: "ajr-2",
     motorId: "pallas_mini",
     specNote:
       "The 400 m figure is the vehicle class. Reported altitude is the approximate height reached in flight.",
@@ -281,9 +290,10 @@ const allProjects = [
   }),
   buildProject({
     id: "pallas_l2000e",
+    slug: "pallas-l2000e",
     group: "liquid",
     title: "Pallas - L2000E",
-    category: "2kN LOX / Ethanol Combustor",
+    category: "2kN LOX/Ethanol Combustor",
     role: "Designer",
     year: "2026",
     images: [
@@ -318,6 +328,7 @@ const allProjects = [
   }),
   buildProject({
     id: "vulcan_200",
+    slug: "vulcan-200",
     cardImage: 1,
     specNote: "The thrust class is a rating. Measured thrust is not listed.",
     group: "liquid",
@@ -358,7 +369,7 @@ const allProjects = [
       "Engine 3D CAD ( Cross Section view )",
     ],
     descriptionLines: [
-      "Vulcan-200 began as a personal project after an executive on INNOSPACE’s additive manufacturing team reached out and offered to help. I printed the IN718 combustor using powder bed fusion. Feedback from the specialists throughout the process deepened my understanding of design for additive manufacturing (DfAM).",
+      "Vulcan-200 began as a personal project after an executive from the additive manufacturing team at [redacted] reached out and offered to help. I printed the IN718 combustor using powder bed fusion. Feedback from the specialists throughout the process deepened my understanding of design for additive manufacturing (DfAM).",
       "",
       "As the project grew, teammates took on electronics, controls and the feed system, and advisors reviewed our work. I designed the combustor and single-injector test hardware, reviewed the feed system, assigned responsibilities and managed the schedule.",
       "",
@@ -378,19 +389,20 @@ const allProjects = [
   }),
   buildProject({
     id: "pallas_l1000e",
+    slug: "1kn-lox-ethanol-combustor",
     specNote: "Development specifications. The thrust class is a design rating.",
     group: "liquid",
     specs: {
       Type: "Combustor",
       "Thrust class": "1 kN",
-      Propellants: "LOX / Ethanol",
+      Propellants: "LOX/Ethanol",
       Manufacturing: "Additive manufacturing",
       Material: "IN718",
     },
-    summary: "An independent project to develop a regeneratively cooled LOX/ethanol combustor. The first print is complete.",
+    summary: "An independent project to develop a regeneratively cooled LOX/Ethanol combustor. The first print is complete.",
     stage: "Development",
-    title: "1 kN Ethalox Combustor",
-    category: "1kN LOX / Ethanol Engine",
+    title: "1kN LOX/Ethanol Combustor",
+    category: "1kN LOX/Ethanol Combustor",
     role: "Combustor development and thermal analysis",
     year: "2026",
     images: [
@@ -411,6 +423,7 @@ const allProjects = [
   }),
   buildProject({
     id: "pallas_micro_v4",
+    slug: "pallas-micro-v4",
     group: "solid",
     title: "Pallas Micro v4",
     category: "H-Class KNSB Motor",
@@ -458,6 +471,7 @@ const allProjects = [
   }),
   buildProject({
     id: "alpm",
+    slug: "alpm",
     team: "AJOURO",
     specNote:
       "Original project specifications. Results from the second static fire are listed separately.",
@@ -539,6 +553,7 @@ const allProjects = [
   }),
   buildProject({
     id: "ajr3",
+    slug: "ajr-3",
     motorId: "alpm",
     title: "AJR-3",
     group: "flight",
@@ -596,6 +611,8 @@ const allProjects = [
 export const projects = allProjects.filter((project) => !hiddenProjectIds.has(project.id));
 
 export const projectsById = Object.fromEntries(projects.map((project) => [project.id, project]));
+
+export const projectsBySlug = new Map(projects.map((project) => [project.slug, project]));
 
 export function relatedProjects(project) {
   return projects.filter(

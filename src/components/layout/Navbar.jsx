@@ -1,10 +1,37 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
-import { archive, groups, propulsion } from "../../lib/projectCategories";
+import { archive, groups, groupsKo, propulsion } from "../../lib/projectCategories";
+import { localizedPath, useKorean } from "../../lib/locale";
 import Brand from "./Brand";
 
+const subscribe = () => () => {};
+
+function LanguageSwitch() {
+  const ko = useKorean();
+  const { pathname, search, hash } = useLocation();
+  const suffix = useSyncExternalStore(subscribe, () => search + hash, () => "");
+  return (
+    <div className="language" role="group" aria-label={ko ? "언어 선택" : "Language"}>
+      {[false, true].map((korean) => (
+        <a
+          key={String(korean)}
+          lang={korean ? "ko" : "en"}
+          hrefLang={korean ? "ko" : "en"}
+          href={localizedPath(pathname, korean) + suffix}
+          aria-label={korean ? "한국어" : "English"}
+          aria-current={ko === korean ? "true" : undefined}
+        >
+          {korean ? "KR" : "EN"}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export default function Navbar({ group }) {
+  const ko = useKorean();
+  const labels = ko ? groupsKo : groups;
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -34,12 +61,13 @@ export default function Navbar({ group }) {
       {(open || expanded) && <div className="dismiss" onClick={close} />}
       <div className="wrap bar">
         <Brand />
+        <LanguageSwitch />
         <button
           className="toggle"
           ref={menu}
           aria-expanded={open}
           aria-controls="site-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={ko ? (open ? "메뉴 닫기" : "메뉴 열기") : (open ? "Close menu" : "Open menu")}
           onClick={() => (open ? close() : setOpen(true))}
         >
           {open ? <FiX /> : <FiMenu />}
@@ -55,7 +83,7 @@ export default function Navbar({ group }) {
             to="/projects"
             className={group === "all" && location.pathname === "/projects" ? "active" : ""}
           >
-            All Projects
+            {labels.all}
           </Link>
           <div
             className="drop"
@@ -70,12 +98,12 @@ export default function Navbar({ group }) {
               aria-controls="site-propulsion"
               onClick={() => setExpanded(!expanded)}
             >
-              Propulsion <FiChevronDown />
+              {ko ? "추진" : "Propulsion"} <FiChevronDown />
             </button>
             <div id="site-propulsion" hidden={!expanded}>
               {["propulsion", ...propulsion].map((key) => (
                 <Link key={key} to={archive(key)} aria-current={group === key ? "page" : undefined}>
-                  {groups[key]} <FiArrowRight />
+                  {labels[key]} <FiArrowRight />
                 </Link>
               ))}
             </div>
@@ -85,15 +113,15 @@ export default function Navbar({ group }) {
             className={group === "flight" ? "active" : ""}
             to={archive("flight")}
           >
-            Flight Vehicles
+            {labels.flight}
           </Link>
-          <NavLink to="/software">Software</NavLink>
-          <NavLink to="/about">About</NavLink>
+          <NavLink to="/software">{ko ? "소프트웨어" : "Software"}</NavLink>
+          <NavLink to="/about">{ko ? "소개" : "About"}</NavLink>
           <NavLink
             className={({ isActive }) => (isActive ? "contact active" : "contact")}
             to="/contact"
           >
-            Contact <FiArrowUpRight />
+            {ko ? "연락처" : "Contact"} <FiArrowUpRight />
           </NavLink>
         </nav>
       </div>

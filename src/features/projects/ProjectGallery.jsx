@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import ProgressiveImage from "../../components/ui/ProgressiveImage";
 import { getImageSources } from "../../lib/imageSources";
+import { useKorean } from "../../lib/locale";
 
 import "./ProjectGallery.css";
 
@@ -17,6 +18,7 @@ const lightButtonClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 text-xl text-gray-800 hover:border-orange-500";
 
 const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
+  const ko = useKorean();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -66,12 +68,16 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
 
   const currentImage = getImageSources(images[currentIndex]);
   const customCaption = captions[currentIndex]?.trim();
-  const figureCaption = customCaption
-    ? `Fig ${currentIndex + 1}. ${customCaption}`
-    : `Fig ${currentIndex + 1}`;
+  const figureNumber = `${ko ? "그림" : "Fig"} ${currentIndex + 1}`;
+  const figureCaption = customCaption ? `${figureNumber}. ${customCaption}` : figureNumber;
   const imageAlt = customCaption
     ? `${title}: ${customCaption}`
-    : `${title} image ${currentIndex + 1}`;
+    : `${title} ${ko ? "이미지" : "image"} ${currentIndex + 1}`;
+  const zoomLabel = isZoomed ? (ko ? "확대 초기화" : "Reset zoom") : (ko ? "확대" : "Zoom in");
+  const originalLabel = ko ? "원본 열기" : "Open original";
+  const zoomedDescription = ko
+    ? "확대한 이미지입니다. 스크롤하여 자세히 볼 수 있습니다."
+    : "Zoomed image, scroll to inspect details";
 
   const nextImage = () => {
     setIsZoomed(false);
@@ -129,7 +135,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
   };
 
   return (
-    <section aria-label={`${title} image gallery`} className="space-y-3">
+    <section aria-label={`${title} ${ko ? "이미지 갤러리" : "image gallery"}`} className="space-y-3">
       <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
         <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden">
           <ProgressiveImage
@@ -158,14 +164,14 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 hover:text-orange-900 focus-visible:ring-2 focus-visible:ring-orange-300"
             >
               <FiMaximize2 aria-hidden="true" />
-              Expand image
+              {ko ? "크게 보기" : "Expand image"}
             </button>
             {images.length > 1 ? (
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={previousImage}
-                  aria-label="Previous image"
+                  aria-label={ko ? "이전 이미지" : "Previous image"}
                   className={lightButtonClass}
                 >
                   <FiChevronLeft aria-hidden="true" />
@@ -176,7 +182,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
                 <button
                   type="button"
                   onClick={nextImage}
-                  aria-label="Next image"
+                  aria-label={ko ? "다음 이미지" : "Next image"}
                   className={lightButtonClass}
                 >
                   <FiChevronRight aria-hidden="true" />
@@ -194,7 +200,10 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               key={`${image}-${index}`}
               type="button"
               onClick={() => setCurrentIndex(index)}
-              aria-label={`Show image ${index + 1}${captions[index]?.trim() ? `: ${captions[index].trim()}` : ""}`}
+              aria-label={[
+                ko ? `이미지 ${index + 1} 보기` : `Show image ${index + 1}`,
+                captions[index]?.trim(),
+              ].filter(Boolean).join(" · ")}
               aria-pressed={index === currentIndex}
               className={`overflow-hidden rounded-lg border transition focus-visible:ring-2 focus-visible:ring-orange-200 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
                 index === currentIndex
@@ -263,7 +272,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
-                aria-label="Close expanded image"
+                aria-label={ko ? "큰 이미지 닫기" : "Close expanded image"}
                 autoFocus
                 className={lightButtonClass}
               >
@@ -274,7 +283,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
               ref={imageViewportRef}
               tabIndex={isZoomed ? 0 : -1}
               role="region"
-              aria-label={isZoomed ? "Zoomed image; scroll to inspect details" : "Expanded image"}
+              aria-label={isZoomed ? zoomedDescription : (ko ? "큰 이미지" : "Expanded image")}
               className={isZoomed ? "viewer-stage is-zoomed" : "viewer-stage"}
               onPointerDown={startPan}
               onPointerMove={movePan}
@@ -300,21 +309,21 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
                   type="button"
                   onClick={() => setIsZoomed((previous) => !previous)}
                   aria-pressed={isZoomed}
-                  aria-label={isZoomed ? "Reset zoom" : "Zoom in"}
-                  title={isZoomed ? "Reset zoom" : "Zoom in"}
+                  aria-label={zoomLabel}
+                  title={zoomLabel}
                 >
                   {isZoomed ? <FiMinimize2 aria-hidden="true" /> : <FiZoomIn aria-hidden="true" />}
-                  <span>{isZoomed ? "Reset zoom" : "Zoom in"}</span>
+                  <span>{zoomLabel}</span>
                 </button>
                 <a
                   href={currentImage.original}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open original"
-                  title="Open original"
+                  aria-label={originalLabel}
+                  title={originalLabel}
                 >
                   <FiExternalLink aria-hidden="true" />
-                  <span>Open original</span>
+                  <span>{originalLabel}</span>
                 </a>
               </div>
               {images.length > 1 && (
@@ -322,7 +331,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
                   <button
                     type="button"
                     onClick={previousImage}
-                    aria-label="Previous expanded image"
+                    aria-label={ko ? "이전 이미지 크게 보기" : "Previous expanded image"}
                     className={lightButtonClass}
                   >
                     <FiChevronLeft aria-hidden="true" />
@@ -333,7 +342,7 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
                   <button
                     type="button"
                     onClick={nextImage}
-                    aria-label="Next expanded image"
+                    aria-label={ko ? "다음 이미지 크게 보기" : "Next expanded image"}
                     className={lightButtonClass}
                   >
                     <FiChevronRight aria-hidden="true" />

@@ -1,12 +1,14 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { experienceTimeline } from "../../content/siteContent";
+import { useKorean } from "../../lib/locale";
 
 export default function ExperienceTimeline() {
+  const ko = useKorean();
   return (
     <section className="about-experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
+      <h2 id="experience-title">{ko ? "학력 및 경력" : "Experience"}</h2>
       <ol>
-        {experienceTimeline.map((item) => (
+        {experienceTimeline(ko).map((item) => (
           <li key={item.id}>
             <p className="experience-period">{item.period}</p>
             <h3>{item.role}</h3>
@@ -19,7 +21,7 @@ export default function ExperienceTimeline() {
                 item.company
               )}
             </p>
-            <p lang="ko">{item.description}</p>
+            <p>{item.description}</p>
           </li>
         ))}
       </ol>

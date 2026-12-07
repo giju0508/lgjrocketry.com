@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FiArrowRight, FiArrowUpRight, FiMail, FiPhone } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 import { contactContent } from "../content/siteContent";
+import { useKorean } from "../lib/locale";
 
 const { phone } = contactContent;
 const links = [
@@ -11,27 +12,47 @@ const links = [
 ];
 
 const Contact = () => {
+  const ko = useKorean();
+  const messages = {
+    missing: ko ? "모든 항목을 입력해 주세요." : "Please fill in all fields.",
+    invalid: ko ? "올바른 이메일 주소를 입력해 주세요." : "Please enter a valid email address.",
+    unavailable: ko
+      ? "지금은 문의 양식을 사용할 수 없습니다. 이 페이지의 이메일 주소로 연락해 주세요."
+      : "The contact form is unavailable. Please use the email address on this page.",
+    success: ko ? "메시지를 보냈습니다." : "Message sent successfully.",
+    failed: ko
+      ? "메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요."
+      : "Failed to send message. Please try again later.",
+  };
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
   });
   const [isSending, setIsSending] = useState(false);
-  const [status, setStatus] = useState({ type: "", message: "" });
+  const [status, setStatus] = useState("");
 
   const handleChange = (event) => {
     const { id, value } = event.target;
-    if (status.message) setStatus({ type: "", message: "" });
+    if (status) setStatus("");
     setForm((previous) => ({ ...previous, [id]: value }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (isSending) return;
-    setStatus({ type: "", message: "" });
+    setStatus("");
 
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setStatus({ type: "error", message: "Please fill in all fields." });
+    const missing = Object.keys(form).find((key) => !form[key].trim());
+    if (missing) {
+      setStatus("missing");
+      event.currentTarget.elements[missing].focus();
+      return;
+    }
+    const email = event.currentTarget.elements.email;
+    if (!email.validity.valid) {
+      setStatus("invalid");
+      email.focus();
       return;
     }
 
@@ -40,11 +61,7 @@ const Contact = () => {
     const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setStatus({
-        type: "error",
-        message:
-          "Email service is not configured right now. Please use the email address on this page.",
-      });
+      setStatus("unavailable");
       return;
     }
 
@@ -64,14 +81,11 @@ const Contact = () => {
         { publicKey: PUBLIC_KEY },
       );
 
-      setStatus({ type: "success", message: "Message sent successfully." });
+      setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("EmailJS error:", error);
-      setStatus({
-        type: "error",
-        message: "Failed to send message. Please try again later.",
-      });
+      setStatus("failed");
     } finally {
       setIsSending(false);
     }
@@ -79,9 +93,9 @@ const Contact = () => {
 
   return (
     <section className="wrap page">
-      <p className="kicker">Contact</p>
+      <p className="kicker">{ko ? "연락처" : "Contact"}</p>
       <h1>
-        Get in touch<span>.</span>
+        {ko ? "연락하기" : "Get in touch"}<span>.</span>
       </h1>
 
       <div className="mt-10 grid gap-12 md:mt-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-24">
@@ -101,10 +115,10 @@ const Contact = () => {
           ))}
         </address>
 
-        <form onSubmit={handleSubmit} aria-label="Send a message">
+        <form noValidate onSubmit={handleSubmit} aria-label={ko ? "메시지 보내기" : "Send a message"}>
           <fieldset disabled={isSending} className="grid min-w-0 gap-6 lg:grid-cols-2">
             <label className="grid gap-2 text-sm font-semibold">
-              Name
+              {ko ? "이름" : "Name"}
               <input
                 type="text"
                 id="name"
@@ -117,7 +131,7 @@ const Contact = () => {
               />
             </label>
             <label className="grid gap-2 text-sm font-semibold">
-              Email
+              {ko ? "이메일" : "Email"}
               <input
                 type="email"
                 id="email"
@@ -130,7 +144,7 @@ const Contact = () => {
               />
             </label>
             <label className="grid gap-2 text-sm font-semibold lg:col-span-2">
-              Message
+              {ko ? "메시지" : "Message"}
               <textarea
                 id="message"
                 name="message"
@@ -144,13 +158,14 @@ const Contact = () => {
           </fieldset>
 
           <button type="submit" disabled={isSending} className="primary disabled:opacity-60">
-            {isSending ? "Sending…" : "Send message"} <FiArrowRight aria-hidden="true" />
+            {isSending ? (ko ? "보내는 중…" : "Sending…") : (ko ? "메시지 보내기" : "Send message")}{" "}
+            <FiArrowRight aria-hidden="true" />
           </button>
           <p
             role="status"
-            className={`mt-4 text-sm empty:hidden ${status.type === "error" ? "text-red-800" : "text-emerald-800"}`}
+            className={`mt-4 text-sm empty:hidden ${status === "success" ? "text-emerald-800" : "text-red-800"}`}
           >
-            {status.message}
+            {messages[status]}
           </p>
         </form>
       </div>

@@ -1,19 +1,22 @@
 import { origin, pages } from "../content/pages";
-import { groups } from "../lib/projectCategories";
+import { groups, groupsKo } from "../lib/projectCategories";
+import { localizedPath, useKorean } from "../lib/locale";
 
 export default function PageMetadata({ pathname, group }) {
-  const page = pages.find((item) => item.path === pathname);
+  const ko = useKorean();
+  const translatedPath = localizedPath(pathname, true);
+  const page = pages.find((item) => item.path === (ko ? translatedPath : pathname));
   if (!page) {
     return (
       <>
-        <title>Page not found | LGJ Rocketry</title>
+        <title>{ko ? "페이지를 찾을 수 없습니다 | LGJ Rocketry" : "Page not found | LGJ Rocketry"}</title>
         <meta name="robots" content="noindex" />
       </>
     );
   }
 
   const filtered = pathname === "/projects" && group !== "all";
-  const heading = filtered ? groups[group] : page.heading || page.title;
+  const heading = filtered ? (ko ? groupsKo : groups)[group] : page.heading || page.title;
   const title = pathname === "/" ? heading : heading + " | LGJ Rocketry";
   const url = origin + page.path;
   const image = origin + page.image;
@@ -23,9 +26,13 @@ export default function PageMetadata({ pathname, group }) {
       <title>{title}</title>
       <meta name="description" content={page.description} />
       <link rel="canonical" href={url} />
+      <link rel="alternate" hrefLang="en" href={origin + pathname} />
+      <link rel="alternate" hrefLang="ko" href={origin + translatedPath} />
+      <link rel="alternate" hrefLang="x-default" href={origin + pathname} />
       <meta property="og:type" content={pathname.startsWith("/projects/") ? "article" : "website"} />
       <meta property="og:site_name" content="LGJ Rocketry" />
       <meta property="og:locale" content={page.locale || "en_US"} />
+      <meta property="og:locale:alternate" content={ko ? "en_US" : "ko_KR"} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={page.description} />
       <meta property="og:url" content={url} />
