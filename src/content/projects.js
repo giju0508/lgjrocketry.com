@@ -220,11 +220,14 @@ export const projects = [
     summary: "A gas–gas spark ignitor developed and ground-tested for Helios 0.3.",
     stage: "Ground tested",
     title: "Methane Torch Ignitor",
+    subtitle: "Augmented-Spark Ignitor for Helios 0.3",
     role: "Project Manager",
     year: "2025",
     images: ["/images/methane-torch-ignitor/methane-torch-ignitor-main.jpg", "/images/methane-torch-ignitor/methane-torch-ignitor-gallery-01.jpg"],
     descriptionLines: [
-      "The project aimed to shorten machining lead times and reduce the time between revisions.",
+      "I led the development of a GOX/GCH4 augmented-spark ignitor for Helios 0.3, a 3 kN LOX/kerosene rocket engine.",
+      "",
+      "The one-piece design, machined from a single billet, was intended to shorten machining lead times and speed up design revisions. We ground-tested the ignitor on its own.",
     ],
     links: [
       {

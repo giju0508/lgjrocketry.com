@@ -35,7 +35,10 @@ const descriptions = {
     summary: "Helios 0.3용 가스–가스 스파크 점화기로, 지상시험을 마쳤습니다.",
     stage: "지상시험 완료",
     role: "프로젝트 총괄",
-    description: "가공 기간을 줄여 설계 변경을 더 빨리 반영하는 것이 목표였습니다.",
+    description: [
+      "3 kN급 LOX/Kerosene 로켓 엔진 Helios 0.3에 사용할 메탄 토치 점화기 개발을 총괄했습니다. GOX/GCH4를 사용하는 증강 스파크 점화기(ASI)입니다.",
+      "가공 기간을 줄이고 설계 변경을 빠르게 반영하기 위해 빌릿 일체 가공 방식을 채택했습니다. 지상시험은 점화기 단독으로 진행했습니다.",
+    ].join("\n\n"),
   },
   ajr2: {
     ...flight,
