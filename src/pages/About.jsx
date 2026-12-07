@@ -10,7 +10,7 @@ import "./About.css";
 const awards = [
   {
     year: 2024,
-    ko: ["제33회 전국대학교로켓발사대회", "동상(한국과학우주청소년단 총재상)"],
+    ko: ["제33회 전국대학교로켓발사대회", "동상(한국과학우주청소년단 총재상) · 4위"],
     en: ["33rd NURA National University Rocket Launch Competition", "Bronze Award (4th Place)"],
     project: projectsById.ajr1,
     article: ajr1AwardUrl,

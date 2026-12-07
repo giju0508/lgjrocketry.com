@@ -27,7 +27,7 @@ const buildProject = ({
   motorId,
   relatedIds = [],
   title,
-  category,
+  subtitle,
   role,
   year,
   summary,
@@ -52,7 +52,7 @@ const buildProject = ({
   motorId,
   relatedIds,
   title,
-  category,
+  subtitle,
   role,
   year,
   summary,
@@ -98,8 +98,8 @@ export const projects = [
     },
     summary: "AJOURO’s first solid rocket motor, verified in five static fires and two flights.",
     stage: "Flight Proven",
-    title: "Pallas-Mini",
-    category: "Flight Proven I152 KNSB Motor",
+    title: "Pallas Mini",
+    subtitle: "AJOURO’s First I-Class KNSB Motor",
     role: "Propulsion system development",
     year: "2024",
     images: [
@@ -111,13 +111,13 @@ export const projects = [
       "/images/pallas-mini/pallas-mini-view.png",
     ],
     descriptionLines: [
-      "We focused on reducing mass and used a four-segment BATES grain for a neutral thrust profile. Thrust efficiency exceeded 92%.",
+      "Pallas Mini was AJOURO’s first I-class KNSB solid rocket motor. It used a four-segment BATES grain for a neutral thrust profile.",
       "",
-      "After ground testing, the motor flew once on AJR-1 and once on AJR-2.",
+      "The motor achieved at least 92% efficiency relative to the design value and was flight-tested on both AJR-1 and AJR-2.",
     ],
     links: [
       {
-        name: "Pallas-Mini clip",
+        name: "Pallas Mini clip",
         url: "https://www.instagram.com/reel/C9Z9RQeB2ds/",
       },
       {
@@ -133,16 +133,16 @@ export const projects = [
     team: "AJOURO",
     group: "flight",
     specs: {
-      "Vehicle class": "400 m sounding rocket",
+      "Vehicle class": "300 m sounding rocket",
       "Flight event": "NURA 2024",
       "Reported altitude": "Approx. 250 m",
       "Recovery outcome": "Recovered",
       Avionics: "Pixhawk",
     },
-    summary: "AJOURO launched this 400 m-class sounding rocket at NURA 2024.",
+    summary: "AJOURO launched and recovered its first 300 m-class sounding rocket at NURA 2024.",
     stage: "Flight Proven",
     title: "AJR-1",
-    category: "400 m-class sounding rocket for NURA 2024",
+    subtitle: "AJOURO’s First Sounding Rocket for NURA",
     role: "Propulsion system development and technical advice on vehicle systems",
     year: "2024",
     images: [
@@ -155,7 +155,7 @@ export const projects = [
       "/images/ajr-1/ajr-1-gallery-06.jpg",
     ],
     descriptionLines: [
-      "AJOURO recovered AJR-1 after its NURA 2024 flight. The recovery system used a servo-operated fairing.",
+      "AJR-1 was AJOURO’s first 300 m-class sounding rocket. It used Pixhawk for avionics and a servo-operated fairing for recovery. The team successfully launched and recovered AJR-1 at NURA 2024.",
     ],
     links: [
       {
@@ -179,23 +179,25 @@ export const projects = [
     team: "VF Space",
     group: "liquid",
     specs: {
-      Type: "Combustor",
+      Type: "Engine",
       Thrust: "3 kN",
       Propellants: "LOX/Kerosene",
+      "Chamber pressure": "15 bar",
+      "O/F ratio": "2.2",
       Manufacturing: "Powder bed fusion",
       Material: "STS316L",
     },
-    summary: "A stainless steel display model of VF Space’s 3 kN LOX/kerosene combustor design.",
-    stage: "Display model built",
+    summary: "Helios 0.3 is VF Space’s 3 kN LOX/kerosene rocket engine. I designed its regeneratively cooled combustor.",
+    stage: "Combustor model built",
     title: "Helios 0.3",
-    category: "3 kN regeneratively cooled LOX/kerosene combustor",
+    subtitle: "3 kN LOX/Kerosene Engine",
     role: "Combustor design and supplier coordination",
     year: "2024",
     images: ["/images/helios-0-3/helios-0-3-main.jpg"],
     descriptionLines: [
-      "At VF Space, I designed the regeneratively cooled combustor and worked directly with the 3D printing supplier.",
+      "Helios 0.3 is VF Space’s 3 kN LOX/kerosene rocket engine. I designed the regeneratively cooled combustor and worked directly with the 3D printing supplier.",
       "",
-      "We had no propellant feed system or test facilities at the time. We built the display model first to gain experience with powder bed fusion. The Methane Torch Ignitor for Helios 0.3 was a separate project.",
+      "The combustor model was made from STS316L stainless steel using powder bed fusion (PBF).",
     ],
     links: [
       {
@@ -218,7 +220,6 @@ export const projects = [
     summary: "A gas–gas spark ignitor developed and ground-tested for Helios 0.3.",
     stage: "Ground tested",
     title: "Methane Torch Ignitor",
-    category: "Methane Torch Ignitor for Helios 0.3",
     role: "Project Manager",
     year: "2025",
     images: ["/images/methane-torch-ignitor/methane-torch-ignitor-main.jpg", "/images/methane-torch-ignitor/methane-torch-ignitor-gallery-01.jpg"],
@@ -248,7 +249,7 @@ export const projects = [
     summary: "AJOURO launched and recovered this 400 m-class sounding rocket at NURA 2025.",
     stage: "Flight Proven",
     title: "AJR-2",
-    category: "400 m-class sounding rocket for NURA 2025",
+    subtitle: "AJOURO’s Second Sounding Rocket with a Lighter Airframe",
     role: "Propulsion system development and technical advice on vehicle systems",
     year: "2025",
     images: [
@@ -260,7 +261,9 @@ export const projects = [
       "/images/ajr-2/ajr-2-gallery-05.png",
     ],
     descriptionLines: [
-      "The team revised the AJR-1 design to reduce mass and simplify field operations. AJR-2 retained the servo-operated fairing for recovery.",
+      "AJOURO developed AJR-2 from AJR-1 to reduce mass and simplify field operations. The team replaced the PVC airframe with a cardboard tube and retained the servo-operated fairing for recovery.",
+      "",
+      "Like AJR-1, AJR-2 was successfully launched and recovered.",
     ],
     links: [
       {
@@ -299,7 +302,7 @@ export const projects = [
     summary: "I led the team that built and ground-tested Vulcan-200, a gas–gas engine with a nominal thrust of 200 N.",
     stage: "Completed",
     title: "Vulcan-200",
-    category: "GOX/GCH4 Engine",
+    subtitle: "3D-Printed 200 N Methane Engine",
     role: "Project manager and combustor designer",
     contributors: [
       {
@@ -381,7 +384,7 @@ export const projects = [
     descriptionLines: [
       "I started Vulcan-200 as a personal project after an executive on the additive manufacturing team at [redacted] offered support. Specialists advised me on design for additive manufacturing (DfAM). I used powder bed fusion to produce the IN718 combustor.",
       "",
-      "As the project grew, teammates took on electronics, controls and the feed system. I designed the combustor and single-injector test hardware, reviewed the feed system, assigned responsibilities and managed the schedule.",
+      "As the project grew, teammates took on electronics, controls and the feed system. I led the team through fabrication and ground testing. I designed the combustor and single-injector test hardware, reviewed the feed system, assigned responsibilities and managed the schedule.",
       "",
       "I also took part in design revisions, component tests, system assembly and operations. I used the ground test results to assess the thermal analysis tool I wrote for the heat-sink combustor.",
     ],
@@ -410,7 +413,7 @@ export const projects = [
     summary: "An independent project to develop a regeneratively cooled LOX/Ethanol combustor. The first print is complete.",
     stage: "Development",
     title: "1 kN LOX/Ethanol Combustor",
-    category: "1 kN LOX/Ethanol Combustor",
+    subtitle: "1 kN LOX/Ethanol Engine Demonstrator",
     role: "Combustor development and thermal analysis",
     year: "2026",
     images: [
@@ -423,7 +426,7 @@ export const projects = [
     ],
     captions: [],
     descriptionLines: [
-      "I started this project to study design for additive manufacturing (DfAM) and prepare for a regenerative cooling demonstration. I designed the combustor and used RPA for the cooling analysis.",
+      "I started this independent project to study design for additive manufacturing (DfAM) and prepare for a regenerative cooling demonstration. I designed the combustor, used RPA for the cooling analysis and completed the first print.",
       "",
       "I plan to commission the injector next, then assemble and test the combustor if conditions permit.",
     ],
@@ -460,7 +463,7 @@ export const projects = [
       "AJOURO's Advanced Lightweight Propulsion Module completed two static fires and a successful flight.",
     stage: "Flight Proven",
     title: "ALPM",
-    category: "Advanced Lightweight Propulsion Module",
+    subtitle: "Advanced Lightweight Propulsion Module",
     role: "Propulsion system development",
     year: "2026",
     images: [
@@ -489,9 +492,9 @@ export const projects = [
       { test: "Static fire 02", label: "Impulse", src: "/optimized/plots/alpm/alpm-static-fire-02-impulse.svg" },
     ],
     descriptionLines: [
-      "ALPM grew out of the Pallas-Mini project. AJOURO optimized its thrust curve for the lightweight AJR-3 airframe ahead of NURA 2026.",
+      "AJOURO developed the Advanced Lightweight Propulsion Module (ALPM), an I-class KNSB solid rocket motor, for AJR-3. The team optimized the thrust curve for AJR-3 and used a single-segment grain for reliability.",
       "",
-      "We plan to explore a graphite nozzle to reduce weight and support larger versions of ALPM.",
+      "The design allows for future weight reductions, including a switch to a graphite nozzle. The team is also considering a larger version.",
     ],
     links: [
       {
@@ -507,7 +510,7 @@ export const projects = [
     title: "AJR-3",
     group: "flight",
     team: "AJOURO",
-    category: "800 m-class sounding rocket for NURA 2026",
+    subtitle: "AJOURO’s Lightweight 800 m-Class Sounding Rocket",
     year: "2026",
     stage: "Flight Proven",
     role: "Propulsion module development, airframe and structural design advice, and project direction",
@@ -520,7 +523,6 @@ export const projects = [
       "Recovery outcome": "Recovered",
       "Outer diameter": "70 mm",
       Airframe: "Polycarbonate",
-      "Propellant mass limit": "0.40 kg",
     },
     images: [
       "/images/ajr-3/ajr-3-launch-pad.jpg",
@@ -543,7 +545,7 @@ export const projects = [
       { file: "ajr-3/ajr-3-flight", title: "Flight · Field camera" },
     ],
     descriptionLines: [
-      "NURA raised the altitude limit for 2026 while keeping the solid propellant allowance at 0.40 kg. The team chose a 70 mm polycarbonate airframe and focused on weight savings in the avionics and propulsion module.",
+      "To reach NURA’s higher target altitude with the same propellant mass, the team set out to minimize the airframe diameter and reduce the vehicle’s mass. AJR-3 used a 70 mm polycarbonate airframe. The team also reduced the mass of the avionics and propulsion system.",
       "",
       "I developed the propulsion module, advised the team on the airframe and structural design, and helped set the overall direction of the project.",
     ],

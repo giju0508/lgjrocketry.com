@@ -2,13 +2,13 @@ import { RiGithubFill, RiInstagramFill, RiLinkedinBoxFill, RiYoutubeFill } from 
 
 export const aboutContent = {
   en: [
-    "I’m a rocket propulsion engineer and an undergraduate at Ajou University. I develop propulsion systems and advise the team at AJOURO, the university’s rocketry club.",
+    "I’m a rocket propulsion engineer and an undergraduate at Ajou University. I develop propulsion systems and advise the team at AJOURO, the university’s rocketry club. Outside the club, I’ve worked on several independent propulsion projects, including Vulcan-200.",
     "I’ve designed, built and tested solid rocket motors of several sizes, reviewing the nozzle, casing and other components as part of each design. I’ve also designed motors for other teams and advised them on ground tests and flights.",
     "In liquid propulsion, I’ve designed injectors, including pintle injectors, and combustors with regenerative or ablative cooling. On Vulcan-200, I led the team that built and ground-tested a small metal 3D-printed gas–gas combustor.",
     "I’ve operated a directed energy deposition (DED) metal 3D printer. For additively manufactured combustors, I consider the printing process early in the design of the chamber geometry.",
   ],
   ko: [
-    "로켓 추진기관을 개발하는 엔지니어입니다. 아주대학교 국방디지털융합학과에 재학 중이며, 교내 로켓 동아리 아주로(AJOURO)에서 추진기관 개발과 기술 자문을 맡고 있습니다.",
+    "로켓 추진기관을 개발하는 엔지니어입니다. 아주대학교 국방디지털융합학과에 재학 중이며, 교내 로켓 동아리 아주로(AJOURO)에서 추진기관 개발과 기술 자문을 맡고 있습니다. 동아리 활동 외에도 Vulcan-200을 비롯한 여러 개인 프로젝트를 진행해 왔습니다.",
     "여러 크기의 고체 로켓 모터를 직접 설계·제작하고 시험했습니다. 설계 단계에서 노즐과 케이싱 등 주요 구성품을 함께 검토했습니다. 다른 팀의 모터 설계와 지상시험·비행 자문도 맡았습니다.",
     "액체추진 분야에서는 핀틀형을 비롯한 여러 인젝터와 재생냉각·삭마냉각 연소기를 설계했습니다. Vulcan-200 팀장을 맡아 금속 적층제조 방식으로 소형 가스–가스 연소기를 제작하고 지상시험을 진행했습니다.",
     "DED 방식의 금속 3D 프린터를 직접 운용했습니다. 적층제조로 연소기를 제작할 때는 설계 단계에서부터 출력 공정의 특성을 고려해 형상을 정합니다.",

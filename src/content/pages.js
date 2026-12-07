@@ -36,7 +36,7 @@ const english = [
   {
     path: "/about",
     title: "About Lee Giju",
-    description: "Lee Giju’s education, engineering work, role at Ajou University’s AJOURO rocketry club, awards and presentations at Korean Society of Propulsion Engineers conferences.",
+    description: "Lee Giju’s education, engineering experience, independent projects, AJOURO activities, awards and presentations at Korean Society of Propulsion Engineers conferences.",
     subtitle: "Experience, awards and conference presentations",
     photo: "/images/ajr-2/ajr-2-main.jpg",
     image: "/social/about.jpg",
@@ -72,7 +72,7 @@ const korean = {
   "/projects": {
     title: groupsKo.all,
     heading: "추진기관 및 비행체 프로젝트",
-    description: "액체로켓 엔진과 연소기, 고체 모터, 점화기의 개발 및 시험 기록과 아주로 사운딩 로켓의 비행 기록을 정리했습니다.",
+    description: "액체로켓 엔진과 연소기, 고체 모터, 점화기의 개발 및 시험 기록과 사운딩 로켓의 비행 기록을 정리했습니다.",
     subtitle: "프로젝트 모음",
   },
   "/software": {
@@ -82,7 +82,7 @@ const korean = {
   },
   "/about": {
     title: "이기주 소개",
-    description: "이기주의 학력과 경력, 아주대학교 로켓 동아리 아주로(AJOURO)에서 맡은 업무, 수상 이력과 한국추진공학회 발표 기록입니다.",
+    description: "이기주의 학력과 경력, 아주대학교 로켓 동아리 아주로(AJOURO) 활동과 개인 프로젝트, 수상 이력과 한국추진공학회 발표 기록입니다.",
     subtitle: "경력, 수상 및 학술 발표",
   },
   "/contact": {

@@ -18,20 +18,20 @@ const introductions = {
   all: "Design, test and flight records from my work on propulsion systems and sounding rockets.",
   propulsion:
     "Development and testing of liquid rocket engines, solid rocket motors and ignitors.",
-  liquid: "Liquid rocket engine and combustor designs, models and ground tests.",
-  solid: "Design, static fire and flight records for solid rocket motors used on sounding rockets.",
-  ignitor: "Ignitor development and ground tests.",
+  liquid: "Designs and ground test records for liquid rocket engines and combustors.",
+  solid: "Solid rocket motor design, fabrication and static fire records.",
+  ignitor: "Development and ground testing of ignitors for different applications.",
   flight:
-    "My role on AJOURO’s NURA sounding rocket projects, with flight footage and recovery records.",
+    "My role in each sounding rocket project, along with flight footage and recovery records.",
 };
 
 const introductionsKo = {
   all: "추진기관과 사운딩 로켓의 설계·시험·비행 기록입니다.",
   propulsion: "액체로켓 엔진, 고체 모터, 점화기의 개발 과정과 시험 결과를 정리했습니다.",
-  liquid: "액체로켓 엔진과 연소기의 설계 자료, 전시용 모형과 지상시험 기록입니다.",
-  solid: "사운딩 로켓에 탑재한 고체 모터의 설계와 지상연소시험, 비행 기록을 모았습니다.",
-  ignitor: "점화기 개발 및 지상시험 기록입니다.",
-  flight: "아주로가 NURA 대회에서 발사한 기체별로 담당 업무와 비행 영상, 회수 기록을 정리했습니다.",
+  liquid: "액체로켓 엔진과 연소기의 설계 자료와 지상시험 기록입니다.",
+  solid: "고체 로켓 모터의 설계·제작 과정과 지상연소시험 기록을 정리했습니다.",
+  ignitor: "다양한 용도로 개발한 점화기의 설계·제작 과정과 지상시험 기록입니다.",
+  flight: "사운딩 로켓 개발에서 맡은 업무와 비행 영상, 회수 기록을 기체별로 정리했습니다.",
 };
 
 function ProjectIndex({ items, search }) {

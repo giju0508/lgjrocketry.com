@@ -6,36 +6,32 @@ const flight = {
 
 const descriptions = {
   pallas_mini: {
-    category: "I152 KNSB 모터",
     team: "아주로(AJOURO)",
     summary: "아주로가 처음 제작한 고체 로켓 모터입니다. 지상연소시험 5회와 비행 2회로 검증했습니다.",
     stage: "비행 검증 완료",
     role: "추진기관 개발",
     description: [
-      "경량화를 목표로 설계했으며, 중립형 추력 특성을 위해 4세그먼트 BATES 그레인을 적용했습니다. 추력 효율은 92%를 넘었습니다.",
-      "지상연소시험을 마친 뒤 AJR-1과 AJR-2에 각각 한 차례씩 탑재해 비행했습니다.",
+      "Pallas Mini는 아주로가 처음 제작한 I급 KNSB 고체 모터입니다. 중립형 추력 특성을 위해 4세그먼트 BATES 그레인을 적용했습니다.",
+      "설계치 대비 92% 이상의 효율을 달성했으며, AJR-1과 AJR-2에 탑재해 비행 검증을 마쳤습니다.",
     ].join("\n\n"),
   },
   ajr1: {
     ...flight,
-    category: "NURA 2024 출전 400 m급 사운딩 로켓",
-    summary: "아주로가 NURA 2024에서 발사한 400 m급 사운딩 로켓입니다.",
+    summary: "아주로가 처음 제작한 300 m급 사운딩 로켓으로, NURA 2024에서 발사와 회수에 성공했습니다.",
     description:
-      "아주로는 비행 후 AJR-1을 회수했습니다. 회수계에는 서보 구동식 페어링을 적용했습니다.",
+      "AJR-1은 아주로가 처음 제작한 300 m급 사운딩 로켓입니다. 항공전자 장치로 Pixhawk를 사용했고, 회수계에는 서보 구동식 페어링을 적용했습니다. NURA 2024에서 발사와 회수에 모두 성공했습니다.",
   },
   helios03: {
     team: "VF Space",
-    category: "3 kN급 LOX/Kerosene 재생냉각 연소기",
-    summary: "VF Space에서 설계한 3 kN급 LOX/Kerosene 재생냉각 연소기입니다. 사진 속 연소기는 스테인리스강으로 제작한 전시용 모델입니다.",
-    stage: "전시용 모델 제작 완료",
+    summary: "Helios 0.3은 VF Space의 3 kN급 LOX/Kerosene 로켓 엔진입니다. 재생냉각 연소기 설계를 맡았습니다.",
+    stage: "연소기 모델 제작 완료",
     role: "연소기 설계 및 제작사 협의",
     description: [
-      "연소기 설계를 맡아 3D 프린팅 업체와 제작 과정을 직접 협의했습니다.",
-      "당시에는 추진제 공급계와 시험 설비가 없었습니다. 먼저 전시용 모델을 제작하며 PBF 공정을 익혔습니다. Helios 0.3용 메탄 토치 점화기는 별도 프로젝트로 개발했습니다.",
+      "Helios 0.3은 VF Space의 3 kN급 LOX/Kerosene 로켓 엔진입니다. 저는 재생냉각 연소기 설계를 맡아 3D 프린팅 업체와 제작 과정을 직접 협의했습니다.",
+      "연소기 모델은 STS316L 스테인리스강을 사용해 PBF 방식으로 제작했습니다.",
     ].join("\n\n"),
   },
   asi: {
-    category: "Helios 0.3용 메탄 토치 점화기",
     summary: "Helios 0.3용 가스–가스 스파크 점화기로, 지상시험을 마쳤습니다.",
     stage: "지상시험 완료",
     role: "프로젝트 총괄",
@@ -43,50 +39,47 @@ const descriptions = {
   },
   ajr2: {
     ...flight,
-    category: "NURA 2025 출전 400 m급 사운딩 로켓",
     summary: "아주로가 NURA 2025에서 발사하고 회수한 400 m급 사운딩 로켓입니다.",
-    description:
-      "기체 중량을 줄이고 현장 운용을 간소화하기 위해 AJR-1을 개량했습니다. 회수계에는 AJR-1과 마찬가지로 서보 구동식 페어링을 적용했습니다.",
+    description: [
+      "기체 중량을 줄이고 현장 운용을 간소화하기 위해 AJR-1을 개량했습니다. 동체는 기존 PVC 관에서 지관으로 변경하고, 회수계에는 서보 구동식 페어링을 그대로 적용했습니다.",
+      "AJR-2도 AJR-1과 마찬가지로 발사와 회수에 모두 성공했습니다.",
+    ].join("\n\n"),
   },
   vulcan_200: {
-    category: "GOX/GCH4 엔진",
     summary: "공칭 추력 200 N의 가스–가스 엔진입니다. 팀장을 맡아 엔진 제작과 지상시험을 총괄했습니다.",
     stage: "완료",
     role: "프로젝트 총괄 및 연소기 설계",
     description: [
       "Vulcan-200은 [redacted] 적층제조팀 임원의 지원 제안으로 시작한 개인 프로젝트입니다. 설계 과정에서 전문가에게 DfAM 자문을 받았고, IN718 연소기를 PBF 방식으로 제작했습니다.",
-      "이후 전자·제어와 추진제 공급계를 맡을 팀원들이 합류했습니다. 저는 연소기와 단일 인젝터 시험장치를 설계하고 공급계 설계를 검토했습니다. 업무 분담과 일정 관리도 맡았습니다.",
+      "전자·제어와 추진제 공급계 담당자가 합류한 뒤 팀장으로서 제작과 지상시험을 총괄했습니다. 연소기와 단일 인젝터 시험장치를 설계하고 공급계 설계를 검토했으며, 업무 분담과 일정 관리도 맡았습니다.",
       "설계 변경, 부품 시험, 시스템 조립과 운용에 참여했습니다. 직접 작성한 히트싱크 연소기용 열해석 도구는 지상시험 결과를 토대로 검토했습니다.",
     ].join("\n\n"),
   },
   pallas_l1000e: {
-    category: "1 kN급 LOX/Ethanol 연소기",
     summary: "개인 프로젝트로 개발 중인 1 kN급 LOX/Ethanol 재생냉각 연소기입니다. 연소기 1차 출력을 마쳤습니다.",
     stage: "개발 중",
     role: "연소기 개발 및 열해석",
     description: [
-      "DfAM을 익히고 재생냉각 실증을 준비하기 위해 연소기를 직접 설계했습니다. 냉각 해석에는 RPA를 사용했습니다.",
+      "DfAM을 익히고 재생냉각 실증을 준비하기 위해 시작한 개인 프로젝트입니다. 연소기를 직접 설계하고 RPA로 냉각 해석을 진행했으며, 연소기 1차 출력을 마쳤습니다.",
       "인젝터 제작을 의뢰한 뒤 여건이 갖춰지면 조립과 시험을 진행할 계획입니다.",
     ].join("\n\n"),
   },
   alpm: {
     team: "아주로(AJOURO)",
-    category: "고성능 경량 추진 모듈",
     summary: "아주로의 경량 추진 모듈 ALPM은 두 차례의 지상연소시험을 거쳐 비행에 성공했습니다.",
     stage: "비행 검증 완료",
     role: "추진기관 개발",
     description: [
-      "ALPM은 Pallas-Mini를 기반으로 개발했습니다. 아주로는 NURA 2026을 준비하면서 경량화한 AJR-3 기체에 맞춰 ALPM의 추력 곡선을 최적화했습니다.",
-      "흑연 노즐을 적용해 중량을 줄이고, 향후 더 큰 모터로 확장할 계획입니다.",
+      "ALPM(Advanced Lightweight Propulsion Module)은 아주로가 AJR-3용으로 개발한 I급 KNSB 고체 모터입니다. AJR-3에 맞춰 추력 곡선을 최적화하고 신뢰성이 높은 단일 세그먼트 그레인을 적용했습니다.",
+      "향후 흑연 노즐 적용 등으로 중량을 더 줄일 수 있도록 설계했으며, 모터 대형화도 염두에 두고 있습니다.",
     ].join("\n\n"),
   },
   ajr3: {
     ...flight,
-    category: "NURA 2026 출전 800 m급 사운딩 로켓",
     summary: "아주로는 NURA 2026에서 ALPM을 탑재한 AJR-3의 발사와 회수에 성공했습니다. 대회 고도 제한이 높아져 기체를 더 가볍게 설계했습니다.",
     role: "추진 모듈 개발, 동체 및 구조 설계 자문, 프로젝트 방향 설정",
     description: [
-      "고체 추진제 허용량은 이전 대회와 같은 0.40 kg이었습니다. 팀은 지름 70 mm의 폴리카보네이트 동체를 채택했습니다. 경량화의 주 대상은 항공전자 장치와 추진 모듈이었습니다.",
+      "NURA 대회에서 이전과 같은 추진제 질량으로 더 높은 고도에 도달하기 위해 기체 직경 최소화와 경량화를 목표로 설계했습니다. 직경 70 mm급 폴리카보네이트 동체를 사용하고 항공전자 장치와 추진기관의 중량을 줄였습니다.",
       "저는 추진 모듈 개발과 동체 및 구조 설계 자문을 맡았고, 프로젝트 방향 설정에도 참여했습니다.",
     ].join("\n\n"),
   },
@@ -107,6 +100,7 @@ const terms = new Map(Object.entries({
   Thrust: "추력",
   "Design Thrust": "설계 추력",
   "Chamber pressure": "챔버 내압",
+  "O/F ratio": "혼합비(O/F)",
   "Cooling method": "냉각 방식",
   Manufacturing: "제작 방식",
   Application: "적용 대상",
@@ -127,7 +121,7 @@ const terms = new Map(Object.entries({
   Nozzle: "노즐",
   "Outer diameter": "외경",
   Airframe: "동체",
-  "Propellant mass limit": "추진제 질량 제한",
+  "300 m sounding rocket": "300 m급 사운딩 로켓",
   "400 m sounding rocket": "400 m급 사운딩 로켓",
   "800 m sounding rocket": "800 m급 사운딩 로켓",
   Recovered: "회수 성공",
@@ -144,7 +138,7 @@ const terms = new Map(Object.entries({
 
 const media = new Map(Object.entries({
   "Static fire": "지상연소시험",
-  "Pallas-Mini clip": "Pallas-Mini 짧은 영상",
+  "Pallas Mini clip": "Pallas Mini 짧은 영상",
   "Flight video": "비행 영상",
   "Flight clip": "짧은 비행 영상",
   "AJOURO bronze award (4th place)": "아주로 동상 수상(4위)",

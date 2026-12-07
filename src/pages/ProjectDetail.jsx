@@ -176,12 +176,11 @@ export default function ProjectDetail() {
   );
   const modelLink = modelSection && ["model-heading", modelTitle];
   const sections = [
-    flight && ["track-heading", ko ? "비행 궤적" : "Flight path"],
-    flight && footage && ["footage-heading", footageTitle],
     ["notes-heading", ko ? "프로젝트 소개" : "Project notes"],
     Object.keys(project.specs ?? {}).length > 0 && ["specifications", ko ? "주요 제원" : "Specifications"],
+    flight && ["track-heading", ko ? "비행 궤적" : "Flight path"],
     project.modelsBeforeFootage && modelLink,
-    !flight && footage && ["footage-heading", footageTitle],
+    footage && ["footage-heading", footageTitle],
     !project.modelsBeforeFootage && modelLink,
     project.links.length > 0 && ["media-heading", ko ? "관련 자료" : "Media & links"],
   ].filter(Boolean);
@@ -199,7 +198,7 @@ export default function ProjectDetail() {
             <span>/</span> {project.year}
           </p>
           <h1>{project.title}</h1>
-          <p className="lead">{project.summary || project.category}</p>
+          <p className="lead" lang={project.subtitle ? "en" : undefined}>{project.subtitle ?? project.summary}</p>
           <dl className="profile-facts">
             <div>
               <dt>{ko ? "상태" : "Status"}</dt>
@@ -249,8 +248,6 @@ export default function ProjectDetail() {
           />
         </div>
       </div>
-      {flight && <GroundTrack />}
-      {flight && footage}
       <section className="project-more">
         <div>
           <h2 id="notes-heading">{ko ? "프로젝트 소개" : "Project notes"}</h2>
@@ -273,8 +270,9 @@ export default function ProjectDetail() {
         )}
       </section>
       <Specifications project={project} />
+      {flight && <GroundTrack />}
       {project.modelsBeforeFootage && modelSection}
-      {!flight && footage}
+      {footage}
       {!project.modelsBeforeFootage && modelSection}
       {project.links.length > 0 && (
         <section className="project-media" aria-labelledby="media-heading">

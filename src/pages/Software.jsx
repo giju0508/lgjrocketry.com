@@ -92,7 +92,7 @@ export default function Software() {
       <div className="software-intro">
         <p>
           {ko
-            ? "로켓 추진기관 해석용 소프트웨어를 개발하고 있습니다. LPA와 HyForge의 소스 코드는 GitHub에 공개했습니다. 향후 시험 데이터와 해석 결과를 비교해 모델을 보정할 계획입니다."
+            ? "로켓 추진기관 해석용 소프트웨어를 개발하고 있습니다. LPA와 HyForge의 소스 코드는 GitHub에 공개되어 있습니다. 향후 시험 데이터와 해석 결과를 비교해 모델을 보정할 계획입니다."
             : "I develop software for rocket propulsion analysis. The source code for LPA and HyForge is available on GitHub. I plan to calibrate the models against test data."}
         </p>
         <Link to="/contact">
