@@ -816,9 +816,31 @@
 }
 
 .site .software {
+  .software-intro {
+    max-width: 76ch;
+    margin-top: 24px;
+    line-height: 1.7;
+    word-break: keep-all;
+    color: #45494f;
+  }
+  .software-intro a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #b73d00;
+    font-weight: 600;
+  }
+  .software-intro a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .software-intro svg {
+    display: inline;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
   .software-tools {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(24px, 3vw, 52px);
     margin-block: clamp(40px, 5vw, 76px);
   }
@@ -835,6 +857,8 @@
   }
   .lead {
     margin-block: 20px 24px;
+    word-break: keep-all;
+    text-wrap: pretty;
     font-size: clamp(16px, 1.15vw, 18px);
     line-height: 1.65;
   }
@@ -884,7 +908,7 @@
     font-size: 14px;
     font-weight: 600;
   }
-  @media (max-width: 1150px) {
+  @media (max-width: 819px) {
     .software-tools {
       grid-template-columns: 1fr;
       gap: 36px;

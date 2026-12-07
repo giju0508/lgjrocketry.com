@@ -53,12 +53,53 @@
   text-decoration-color: currentColor;
 }
 
+.about-timelines,
+.about-presentations {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 5vw, 76px);
+}
+
 .about-timelines {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 6vw, 96px);
-  border-top: 1px solid var(--line);
-  padding-top: clamp(40px, 5vw, 76px);
+}
+
+.about-presentations {
+  margin-top: clamp(40px, 5vw, 76px);
+}
+
+#presentations {
+  scroll-margin-top: 100px;
+}
+
+.about-presentations li {
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  gap: 24px;
+}
+
+.presentation-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b73d00;
+}
+
+.presentation-meta time {
+  font-weight: 400;
+}
+
+.presentation-conference {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-presentations a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 15px;
 }
 
 .about-experience ol {
@@ -135,6 +176,17 @@
 
   .about-experience li {
     padding-left: 22px;
+  }
+
+  .about-presentations li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .presentation-meta {
+    flex-flow: row wrap;
+    align-items: baseline;
+    column-gap: 14px;
   }
 
   .about-award {

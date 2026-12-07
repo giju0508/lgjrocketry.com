@@ -3,6 +3,7 @@ import { useKorean } from "../lib/locale";
 import { aboutContent } from "../content/siteContent";
 import { ajr1AwardUrl, projectsById } from "../content/projects";
 import ExperienceTimeline from "../features/about/ExperienceTimeline";
+import ConferencePresentations from "../features/about/ConferencePresentations";
 import ProgressiveImage from "../components/ui/ProgressiveImage";
 import "./About.css";
 
@@ -100,6 +101,7 @@ export default function About() {
           </ol>
         </section>
       </div>
+      <ConferencePresentations />
     </div>
   );
 }
