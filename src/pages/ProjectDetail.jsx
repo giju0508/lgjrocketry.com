@@ -1,117 +1,202 @@
-import { Link, useParams } from "react-router-dom";
-import EmptyState from "../components/ui/EmptyState";
-import MarkdownContent from "../components/ui/MarkdownContent";
-import { projectsById } from "../content/projects";
+import useProjectParams from "../lib/useProjectParams";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { FiArrowLeft, FiArrowUpRight, FiChevronDown, FiPrinter } from "react-icons/fi";
+import { projects, projectsById, relatedProjects } from "../content/projects";
+import { archive, groups, selectedGroup } from "../lib/projectCategories";
+import GroundTrack from "../features/projects/GroundTrack";
 import ProjectGallery from "../features/projects/ProjectGallery";
+import MarkdownContent from "../components/ui/MarkdownContent";
+import "./ProjectDetail.css";
 
-const isInteractiveLink = (url) => Boolean(url && url !== "#");
+function Specifications({ project, record }) {
+  const rows = Object.entries(record?.rows ?? project.specs ?? {});
+  const heading = record ? "record-heading" : "spec-heading";
+  if (!rows.length) return null;
+  return (
+    <section
+      className={record ? "sheet test-record" : "sheet"}
+      aria-labelledby={heading}
+      id={record ? "test-record" : "specifications"}
+    >
+      <div>
+        <h2 id={heading}>{record?.title || "Specifications"}</h2>
+        <p>{record?.note || project.specNote}</p>
+        {!record && (
+          <button className="print-sheet" onClick={() => window.print()}>
+            <FiPrinter aria-hidden="true" /> Print spec sheet
+          </button>
+        )}
+      </div>
+      <table aria-labelledby={heading}>
+        <tbody>
+          {rows.map(([label, value]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>
+                {value ?? (
+                  <span className="redacted">
+                    <span aria-hidden="true">000.00 m</span>
+                    <span className="sr-only">Withheld</span>
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
 
-const ProjectDetail = () => {
+export default function ProjectDetail() {
   const { id } = useParams();
-  const project = projectsById[id];
-
-  if (!project) {
-    return (
-      <EmptyState
-        title="Project not found"
-        description="The requested project could not be found in the archive."
-        action={
-          <Link
-            to="/projects"
-            className="inline-flex items-center justify-center rounded-full border border-orange-400/30 bg-black/25 px-5 py-3 text-sm font-semibold text-orange-100 transition hover:border-orange-300/55 hover:bg-orange-400/[0.12]"
-          >
-            Return to Projects
-          </Link>
-        }
-      />
-    );
+  const params = useProjectParams();
+  if (id.toLowerCase() === "alpm_v2" || id === "ALPM") {
+    return <Navigate replace to={{ pathname: "/projects/alpm", search: params.toString() }} />;
   }
+  const group = selectedGroup(params);
+  const project = Object.hasOwn(projectsById, id) && projectsById[id];
+  const motor = projectsById[project?.motorId];
+  const flightLinks = motor ? [motor] : projects.filter((vehicle) => vehicle.motorId === id);
+  const related = project ? relatedProjects(project) : [];
+  const index = params.get("view") === "index";
 
   return (
-    <div className="space-y-8">
-      <Link
-        to="/projects"
-        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-slate-300 transition hover:text-orange-200"
-      >
-        ← Back to Projects
+    <article key={id} className="wrap page project">
+      <Link className="back" to={archive(group, index)}>
+        <FiArrowLeft />
+        {groups[group]}
       </Link>
-
-      <section className="space-y-6">
-        <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-          <div className="max-w-3xl space-y-3">
-            <div className="space-y-2">
-              <p className="text-sm leading-6 text-slate-400">
-                {project.category}
+      {project ? (
+        <>
+          <div className="profile">
+            <div>
+              <p className="kicker">
+                <Link to={archive(project.group)}>{groups[project.group]}</Link>
+                <span>/</span> {project.year}
               </p>
-              <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
-                {project.title}
-              </h1>
-            </div>
-            {project.summary ? <p className="max-w-2xl text-base leading-7 text-slate-300">{project.summary}</p> : null}
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {project.links.map((link, index) =>
-              isInteractiveLink(link.url) ? (
-                <a
-                  key={`${link.name || "pending"}-${index}`}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-orange-200 transition hover:border-orange-300/55 hover:bg-white/5"
-                >
-                  <span>{link.name}</span>
-                  <span>↗</span>
+              <h1>{project.title}</h1>
+              <p className="lead">{project.summary || project.category}</p>
+              <dl className="profile-facts">
+                <div>
+                  <dt>Status</dt>
+                  <dd>
+                    <span className="dot" />
+                    {project.stage}
+                  </dd>
+                </div>
+                <div>
+                  <dt>My role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+                {project.team && (
+                  <div>
+                    <dt>Team</dt>
+                    <dd>{project.team}</dd>
+                  </div>
+                )}
+                {flightLinks.length > 0 && (
+                  <div>
+                    <dt>{motor ? "Motor" : "Flown on"}</dt>
+                    <dd className="related-projects">
+                      {flightLinks.map((entry) => (
+                        <Link key={entry.id} to={"/projects/" + entry.id}>
+                          {entry.title} <FiArrowUpRight aria-hidden="true" />
+                        </Link>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {id === "ajr3" && (
+                <a className="jump" href="#track-heading">
+                  Flight path <FiChevronDown />
                 </a>
-              ) : (
-                <span
-                  key={`${link.name || "pending"}-${index}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-slate-400"
-                >
-                  {link.name}
-                </span>
-              ),
-            )}
-          </div>
-        </div>
-
-        <dl className="grid gap-5 border-y border-white/10 py-6 sm:grid-cols-[0.6fr_1.5fr_1fr] sm:gap-8">
-            <div className="space-y-2">
-              <dt className="text-xs font-medium text-slate-400">Year</dt>
-              <dd className="text-sm font-medium text-white">{project.year}</dd>
+              )}
+              {project.testRecord && (
+                <a className="jump" href="#test-record">
+                  Static fire 02 <FiChevronDown />
+                </a>
+              )}
+              <a className="jump" href="#specifications">
+                Specifications <FiChevronDown />
+              </a>
             </div>
-            <div className="space-y-2">
-              <dt className="text-xs font-medium text-slate-400">My role</dt>
-              <dd className="text-sm font-medium leading-6 text-white">{project.role === "PM" ? "Project management" : project.role}</dd>
+            <div className="gallery">
+              <ProjectGallery
+                key={id}
+                images={project.images}
+                captions={project.captions}
+                plots={project.plots}
+                title={project.title}
+              />
             </div>
-            {project.stage ? <div className="space-y-2">
-              <dt className="text-xs font-medium text-slate-400">Project stage</dt>
-              <dd className="text-sm font-medium text-orange-200">{project.stage}</dd>
-            </div> : null}
-        </dl>
-        {project.highlight ? <p className="border-l-2 border-orange-400 pl-4 text-sm leading-6 text-slate-200">{project.highlight}</p> : null}
-      </section>
-
-      <ProjectGallery
-        key={project.id}
-        title={project.title}
-        images={project.images}
-        captions={project.captions}
-      />
-
-      <section className="grid gap-6 border-t border-white/10 pt-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
-        <div className="space-y-5">
-          <h2 className="text-xl font-semibold text-white">Project overview</h2>
-          <div className="flex flex-wrap gap-x-3 gap-y-2">
-            {project.tags.map((tag) => <span key={tag} className="text-xs leading-5 text-slate-400">#{tag}</span>)}
           </div>
-        </div>
-        <article className="min-w-0">
-            <MarkdownContent content={project.description} />
-        </article>
-      </section>
-    </div>
+          {id === "ajr3" && <GroundTrack />}
+          {project.testRecord && <Specifications project={project} record={project.testRecord} />}
+          {project.videos.length > 0 && (
+            <section className="footage" aria-labelledby="footage-heading">
+              <h2 id="footage-heading">{id === "ajr3" ? "Flight footage" : "Test footage"}</h2>
+              <div className="films">
+                {project.videos.map(({ file, title }) => (
+                  <figure key={file}>
+                    <video
+                      aria-label={title}
+                      poster={"/videos/" + file + ".jpg"}
+                      src={"/videos/" + file + ".mp4"}
+                      controls
+                      playsInline
+                      preload="none"
+                    />
+                    <figcaption>{title}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+          <Specifications project={project} />
+          <section className="project-more">
+            <div>
+              <h2>Project notes</h2>
+              <div className="reading">
+                <MarkdownContent content={project.description} />
+              </div>
+            </div>
+            <div>
+              {project.links.length > 0 && (
+                <>
+                  <h2>Media &amp; links</h2>
+                  {project.links.map((link) => (
+                    <a
+                      className="resource"
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {link.name} <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                </>
+              )}
+              {related.length > 0 && (
+                <nav className="related-links" aria-labelledby="related-heading">
+                  <h2 id="related-heading">Related Projects</h2>
+                  {related.map((entry) => (
+                    <Link key={entry.id} to={"/projects/" + entry.id}>
+                      <span>{entry.title}</span>
+                      <small>{entry.year}</small>
+                      <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  ))}
+                </nav>
+              )}
+            </div>
+          </section>
+        </>
+      ) : (
+        <h1>Project not found</h1>
+      )}
+    </article>
   );
-};
-
-export default ProjectDetail;
+}

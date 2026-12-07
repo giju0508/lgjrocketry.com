@@ -11,17 +11,31 @@ import {
 import ProgressiveImage from "../../components/ui/ProgressiveImage";
 import { getImageSources } from "../../lib/imageSources";
 
-const iconButtonClass =
-  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl text-slate-100 transition hover:border-white/35 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080b10]";
+import "./ProjectGallery.css";
 
-const ProjectGallery = ({ title, images, captions = [] }) => {
+const lightButtonClass =
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 text-xl text-gray-800 hover:border-orange-500";
+
+const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const dialogRef = useRef(null);
+  const pan = useRef(null);
   const imageViewportRef = useRef(null);
+  const thumbnailsRef = useRef(null);
   const dialogTitleId = useId();
   const dialogCaptionId = useId();
+
+  useEffect(() => {
+    const strip = thumbnailsRef.current;
+    const selected = strip?.children[currentIndex];
+    if (!selected) return;
+    const frame = strip.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+    if (item.left < frame.left + 4) strip.scrollLeft += item.left - frame.left - 4;
+    else if (item.right > frame.right - 4) strip.scrollLeft += item.right - frame.right + 4;
+  }, [currentIndex]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -69,6 +83,26 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
     setCurrentIndex((previous) => (previous - 1 + images.length) % images.length);
   };
 
+  const startPan = (event) => {
+    if (!isZoomed || event.button !== 0 || event.pointerType !== "mouse") return;
+    const viewport = event.currentTarget;
+    // Keep native scrollbar interaction and touch scrolling.
+    if (
+      event.clientX >= viewport.getBoundingClientRect().left + viewport.clientWidth ||
+      event.clientY >= viewport.getBoundingClientRect().top + viewport.clientHeight
+    )
+      return;
+    event.preventDefault();
+    viewport.setPointerCapture(event.pointerId);
+    pan.current = { x: event.clientX + viewport.scrollLeft, y: event.clientY + viewport.scrollTop };
+  };
+
+  const movePan = (event) => {
+    if (!pan.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    event.currentTarget.scrollLeft = pan.current.x - event.clientX;
+    event.currentTarget.scrollTop = pan.current.y - event.clientY;
+  };
+
   const handleDialogKeyDown = (event) => {
     if (event.key === "Tab") {
       const controls = event.currentTarget.querySelectorAll("button, a[href]");
@@ -96,28 +130,24 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
 
   return (
     <section aria-label={`${title} image gallery`} className="space-y-3">
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
-        <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden p-3 sm:aspect-video sm:p-6">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <img
-              src={currentImage.placeholder || getImageSources(images[currentIndex], 320).src}
-              alt=""
-              className="h-full w-full scale-110 object-cover opacity-20 blur-3xl"
-            />
-            <div className="absolute inset-0 bg-black/40" />
-          </div>
+      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+        <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden">
           <ProgressiveImage
             src={images[currentIndex]}
             alt={imageAlt}
-            className="relative h-full w-full rounded-lg"
+            className="relative h-full w-full"
             imageClassName="object-contain"
-            sizes="(min-width: 1080px) 950px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)"
+            sizes="(min-width: 900px) 48vw, 90vw"
             loading="eager"
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-white/10 px-4 py-3 sm:px-5">
-          <p aria-live="polite" aria-atomic="true" className="min-w-0 flex-[1_1_240px] text-sm leading-6 text-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-gray-200 px-4 py-3 sm:px-5">
+          <p
+            aria-live="polite"
+            aria-atomic="true"
+            className="min-w-0 flex-[1_1_90px] text-sm leading-6 text-gray-700"
+          >
             {figureCaption}
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -125,20 +155,30 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
               type="button"
               onClick={() => setIsExpanded(true)}
               aria-haspopup="dialog"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-orange-200 transition hover:bg-white/5 hover:text-orange-100 focus-visible:ring-2 focus-visible:ring-orange-300"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-orange-800 transition hover:bg-orange-50 hover:text-orange-900 focus-visible:ring-2 focus-visible:ring-orange-300"
             >
               <FiMaximize2 aria-hidden="true" />
               Expand image
             </button>
             {images.length > 1 ? (
               <div className="flex items-center gap-2">
-                <button type="button" onClick={previousImage} aria-label="Previous image" className={iconButtonClass}>
+                <button
+                  type="button"
+                  onClick={previousImage}
+                  aria-label="Previous image"
+                  className={lightButtonClass}
+                >
                   <FiChevronLeft aria-hidden="true" />
                 </button>
-                <span className="min-w-10 text-center text-sm tabular-nums text-slate-300">
+                <span className="min-w-10 text-center text-sm tabular-nums text-gray-600">
                   {currentIndex + 1} / {images.length}
                 </span>
-                <button type="button" onClick={nextImage} aria-label="Next image" className={iconButtonClass}>
+                <button
+                  type="button"
+                  onClick={nextImage}
+                  aria-label="Next image"
+                  className={lightButtonClass}
+                >
                   <FiChevronRight aria-hidden="true" />
                 </button>
               </div>
@@ -148,7 +188,7 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
       </div>
 
       {images.length > 1 ? (
-        <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3">
+        <div className="thumbnails" ref={thumbnailsRef}>
           {images.map((image, index) => (
             <button
               key={`${image}-${index}`}
@@ -156,17 +196,19 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
               onClick={() => setCurrentIndex(index)}
               aria-label={`Show image ${index + 1}${captions[index]?.trim() ? `: ${captions[index].trim()}` : ""}`}
               aria-pressed={index === currentIndex}
-              className={`overflow-hidden rounded-lg border transition focus-visible:ring-2 focus-visible:ring-orange-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080b10] ${
+              className={`overflow-hidden rounded-lg border transition focus-visible:ring-2 focus-visible:ring-orange-200 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
                 index === currentIndex
-                  ? "border-orange-300 ring-1 ring-orange-300/45"
-                  : "border-white/10 opacity-65 hover:border-white/30 hover:opacity-100"
+                  ? "border-orange-500 ring-1 ring-orange-500/45"
+                  : "border-gray-200 opacity-65 hover:border-gray-400 hover:opacity-100"
               }`}
             >
               <ProgressiveImage
                 src={image}
                 alt=""
                 className="aspect-[4/3] h-full w-full"
-                imageClassName="object-cover"
+                imageClassName={
+                  /\.svg$|-plot-/i.test(image) ? "object-contain bg-white" : "object-cover"
+                }
                 maxWidth={320}
                 sizes="(min-width: 768px) 160px, (min-width: 640px) calc((100vw - 96px) / 6), calc((100vw - 56px) / 4)"
               />
@@ -174,6 +216,34 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
           ))}
         </div>
       ) : null}
+
+      {plots.length > 0 && (
+        <div className="plot-links">
+          {[...new Set(plots.map(({ test }) => test))].map((test) => (
+            <div key={test} role="group" aria-label={test}>
+              <span>{test}</span>
+              <div>
+                {plots
+                  .filter((plot) => plot.test === test)
+                  .map(({ src, label }) => (
+                    <button
+                      type="button"
+                      key={src}
+                      aria-label={`${test} · ${label}`}
+                      aria-haspopup="dialog"
+                      onClick={() => {
+                        setCurrentIndex(images.indexOf(src));
+                        setIsExpanded(true);
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -184,18 +254,18 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
           setIsZoomed(false);
         }}
         onKeyDown={handleDialogKeyDown}
-        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-7xl overflow-y-auto rounded-2xl border border-white/15 bg-[#080b10] p-0 text-white shadow-2xl backdrop:bg-black/90 backdrop:backdrop-blur-md"
+        className="gallery-viewer"
       >
-        {isExpanded ? (
+        {isExpanded && (
           <>
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-[#080b10] px-4 py-3 sm:px-6">
-              <h2 id={dialogTitleId} className="text-base font-semibold sm:text-lg">{title}</h2>
+            <div className="viewer-top">
+              <h2 id={dialogTitleId}>{title}</h2>
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
                 aria-label="Close expanded image"
                 autoFocus
-                className={iconButtonClass}
+                className={lightButtonClass}
               >
                 <FiX aria-hidden="true" />
               </button>
@@ -205,60 +275,74 @@ const ProjectGallery = ({ title, images, captions = [] }) => {
               tabIndex={isZoomed ? 0 : -1}
               role="region"
               aria-label={isZoomed ? "Zoomed image; scroll to inspect details" : "Expanded image"}
-              className="h-[55dvh] min-h-40 overflow-auto overscroll-contain bg-black/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-300 sm:h-[65dvh]"
+              className={isZoomed ? "viewer-stage is-zoomed" : "viewer-stage"}
+              onPointerDown={startPan}
+              onPointerMove={movePan}
+              onLostPointerCapture={() => {
+                pan.current = null;
+              }}
             >
-              <div className={`p-2 sm:p-4 ${isZoomed ? "h-[200%] w-[200%]" : "h-full w-full"}`}>
-                <ProgressiveImage
-                  src={images[currentIndex]}
-                  alt={imageAlt}
-                  className="h-full w-full"
-                  imageClassName="object-contain"
-                  maxWidth={2048}
-                  sizes={isZoomed ? "(min-width: 1280px) 2496px, calc((100vw - 48px) * 2)" : "(min-width: 1280px) 1248px, calc(100vw - 48px)"}
-                  loading="eager"
-                />
-              </div>
+              <ProgressiveImage
+                src={images[currentIndex]}
+                alt={imageAlt}
+                imageClassName="object-contain"
+                maxWidth={2048}
+                sizes={isZoomed ? "min(200vw, 2880px)" : "min(100vw, 1440px)"}
+                loading="eager"
+              />
             </div>
-            <div className="space-y-3 border-t border-white/10 px-4 py-4 sm:px-6">
-              <p id={dialogCaptionId} aria-live="polite" aria-atomic="true" className="text-sm leading-6 text-slate-200">
+            <div className="viewer-bottom">
+              <p id={dialogCaptionId} aria-live="polite" aria-atomic="true">
                 {figureCaption}
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="viewer-actions">
+                <button
+                  type="button"
+                  onClick={() => setIsZoomed((previous) => !previous)}
+                  aria-pressed={isZoomed}
+                  aria-label={isZoomed ? "Reset zoom" : "Zoom in"}
+                  title={isZoomed ? "Reset zoom" : "Zoom in"}
+                >
+                  {isZoomed ? <FiMinimize2 aria-hidden="true" /> : <FiZoomIn aria-hidden="true" />}
+                  <span>{isZoomed ? "Reset zoom" : "Zoom in"}</span>
+                </button>
+                <a
+                  href={currentImage.original}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open original"
+                  title="Open original"
+                >
+                  <FiExternalLink aria-hidden="true" />
+                  <span>Open original</span>
+                </a>
+              </div>
+              {images.length > 1 && (
+                <div className="viewer-paging">
                   <button
                     type="button"
-                    onClick={() => setIsZoomed((previous) => !previous)}
-                    aria-pressed={isZoomed}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-slate-100 transition hover:text-orange-100 focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#080b10]"
+                    onClick={previousImage}
+                    aria-label="Previous expanded image"
+                    className={lightButtonClass}
                   >
-                    {isZoomed ? <FiMinimize2 aria-hidden="true" /> : <FiZoomIn aria-hidden="true" />}
-                    {isZoomed ? "Reset zoom" : "Zoom in"}
+                    <FiChevronLeft aria-hidden="true" />
                   </button>
-                  <a
-                    href={currentImage.original}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-orange-200 transition hover:text-orange-100 focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#080b10]"
+                  <span>
+                    {currentIndex + 1} / {images.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next expanded image"
+                    className={lightButtonClass}
                   >
-                    Open original
-                    <FiExternalLink aria-hidden="true" />
-                  </a>
+                    <FiChevronRight aria-hidden="true" />
+                  </button>
                 </div>
-                {images.length > 1 ? (
-                  <div className="flex items-center gap-3">
-                    <button type="button" onClick={previousImage} aria-label="Previous expanded image" className={iconButtonClass}>
-                      <FiChevronLeft aria-hidden="true" />
-                    </button>
-                    <span className="min-w-10 text-center text-sm tabular-nums text-slate-300">{currentIndex + 1} / {images.length}</span>
-                    <button type="button" onClick={nextImage} aria-label="Next expanded image" className={iconButtonClass}>
-                      <FiChevronRight aria-hidden="true" />
-                    </button>
-                  </div>
-                ) : null}
-              </div>
+              )}
             </div>
           </>
-        ) : null}
+        )}
       </dialog>
     </section>
   );

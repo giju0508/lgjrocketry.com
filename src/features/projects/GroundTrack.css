@@ -1,0 +1,55 @@
+.site .ground-track {
+  .track-tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 12px 14px 0;
+  }
+  .track-tools button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 16px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .track-tools [aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+  .track-tools .track-reset {
+    margin-left: auto;
+    width: 40px;
+    padding: 0;
+    font-size: 17px;
+  }
+  .track-tools button:hover {
+    border-color: var(--orange);
+  }
+  .orbit {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .orbit:active {
+    cursor: grabbing;
+  }
+  .orbit:focus-visible {
+    outline-offset: -3px;
+  }
+  svg text {
+    paint-order: stroke;
+    stroke: #f7f8f9;
+    stroke-width: 5px;
+    fill: #191b20;
+  }
+  @media (max-width: 600px) {
+    svg text {
+      font-size: 23px;
+    }
+  }
+}

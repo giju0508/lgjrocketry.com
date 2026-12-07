@@ -1,59 +1,63 @@
 import { Link } from "react-router-dom";
-import PageHeader from "../components/ui/PageHeader";
 import { aboutContent } from "../content/siteContent";
+import { ajr1AwardUrl } from "../content/projects";
 import ExperienceTimeline from "../features/about/ExperienceTimeline";
 import ProgressiveImage from "../components/ui/ProgressiveImage";
+import "./About.css";
 
-const About = () => {
+export default function About() {
+  const [introduction, ...paragraphs] = aboutContent.paragraphs;
+
   return (
-    <div className="space-y-12 sm:space-y-16">
-      <PageHeader eyebrow="About" title={aboutContent.title} />
+    <div className="wrap page about-page">
+      <section className="about-profile">
+        <div>
+          <p className="kicker">{aboutContent.title}</p>
+          <h1>
+            Lee Giju<span>.</span>
+          </h1>
+          <p className="about-intro" lang="ko">
+            {introduction}
+          </p>
+        </div>
+        <ProgressiveImage
+          src="/images/ajr2/ajr2_main.jpg"
+          alt="AJR-2 on the launch rail"
+          className="about-photo"
+          imageClassName="object-cover object-center"
+          sizes="(min-width: 1500px) 630px, (min-width: 820px) 42vw, 90vw"
+          priority
+        />
+      </section>
 
-      <section className="border-t border-white/10 pt-8 sm:pt-10">
-        <div className="space-y-8">
-          <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
-            <article>
-              <div className="space-y-5 text-base leading-8 text-slate-300">
-                {aboutContent.paragraphs.map((paragraph, index) => (
-                  <p
-                    key={index}
-                    className={index === 0 ? "text-lg leading-8 text-slate-100" : undefined}
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </article>
+      <div className="about-story" lang="ko">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <p>
+          제가 실제로 설계하고 시험한 내용은{" "}
+          <Link to="/projects" lang="en">
+            Projects
+          </Link>{" "}
+          탭에서 확인해보실 수 있습니다.
+        </p>
+      </div>
 
-            <figure className="overflow-hidden rounded-2xl bg-white/[0.03]">
-              <ProgressiveImage
-                src="/images/ajr2/ajr2_main.jpg"
-                alt="AJR-2"
-                className="h-full min-h-[260px] w-full"
-                imageClassName="object-cover object-center"
-                sizes="(min-width: 1024px) 390px, calc(100vw - 48px)"
-              />
-            </figure>
-          </div>
-
-          <div className="border-l-2 border-orange-400/70 pl-5">
-            <p className="text-base leading-8 text-slate-200">
-              제가 실제로 설계하고 시험한 내용은{" "}
-              <Link
-                to="/projects"
-                className="font-semibold text-orange-200 underline decoration-orange-300/40 underline-offset-4 transition hover:text-orange-100 hover:decoration-orange-100"
-              >
-                Projects
-              </Link>{" "}
-              탭에서 확인해보실 수 있습니다.
-            </p>
+      <section className="about-experience about-award" aria-labelledby="awards">
+        <h2 id="awards">Awards</h2>
+        <div lang="ko">
+          <p className="experience-period">2024. 08 · AJOURO</p>
+          <h3>제22회 전국항공우주과학경진대회</h3>
+          <p>대학생 로켓발사대회 부문 동상(4등) · 아주로 팀 수상</p>
+          <div className="award-links">
+            <Link to="/projects/ajr1">AJR-1 프로젝트</Link>
+            <a href={ajr1AwardUrl} target="_blank" rel="noreferrer">
+              아주대학교 수상 기사 ↗
+            </a>
           </div>
         </div>
       </section>
-
       <ExperienceTimeline />
     </div>
   );
-};
-
-export default About;
+}

@@ -1,8 +1,14 @@
 import { useState } from "react";
-import { RiArrowRightUpLine, RiMailSendLine } from "react-icons/ri";
+import { FiArrowRight, FiArrowUpRight, FiMail, FiPhone } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
-import PageHeader from "../components/ui/PageHeader";
 import { contactContent } from "../content/siteContent";
+
+const { phone } = contactContent;
+const links = [
+  { name: contactContent.email, url: `mailto:${contactContent.email}`, icon: FiMail },
+  { name: phone, url: `tel:${phone.replace(/[^+\d]/g, "")}`, icon: FiPhone },
+  ...contactContent.socials,
+];
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -15,14 +21,16 @@ const Contact = () => {
 
   const handleChange = (event) => {
     const { id, value } = event.target;
+    if (status.message) setStatus({ type: "", message: "" });
     setForm((previous) => ({ ...previous, [id]: value }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSending) return;
     setStatus({ type: "", message: "" });
 
-    if (!form.name || !form.email || !form.message) {
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setStatus({ type: "error", message: "Please fill in all fields." });
       return;
     }
@@ -70,154 +78,83 @@ const Contact = () => {
   };
 
   return (
-    <div className="space-y-8 sm:space-y-10">
-      <PageHeader
-        eyebrow="Contact"
-        title={contactContent.title}
-        description={contactContent.subtitle}
-      />
+    <section className="wrap page">
+      <p className="kicker">Contact</p>
+      <h1>
+        Get in touch<span>.</span>
+      </h1>
 
-      <section className="grid gap-10 border-t border-white/10 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <article className="space-y-8">
-          <div className="space-y-3">
-            <RiMailSendLine className="text-3xl text-orange-200" aria-hidden="true" />
-            <h2 className="text-2xl font-semibold text-white">Reach Out</h2>
-            <p className="max-w-sm text-base leading-7 text-slate-300">
-              Email form, direct email, and phone contact are all available here.
-            </p>
-          </div>
+      <div className="mt-10 grid gap-12 md:mt-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-24">
+        <address className="not-italic">
+          {links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target={link.url.startsWith("https:") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 border-b border-zinc-200 py-4 text-base hover:text-[#b33b00] lg:text-lg"
+            >
+              <link.icon aria-hidden="true" className="shrink-0 text-xl" />
+              <span className="flex-1 wrap-anywhere">{link.name}</span>
+              <FiArrowUpRight aria-hidden="true" className="shrink-0 text-xl text-(--orange)" />
+            </a>
+          ))}
+        </address>
 
-          <dl className="space-y-5">
-            <div>
-              <dt className="text-sm font-medium text-slate-400">Email</dt>
-              <dd className="mt-1.5">
-                <a
-                  href={`mailto:${contactContent.email}`}
-                  className="break-all text-lg font-medium text-orange-200 underline decoration-orange-300/30 underline-offset-4 transition hover:text-orange-100 hover:decoration-orange-100"
-                >
-                  {contactContent.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm font-medium text-slate-400">Phone</dt>
-              <dd className="mt-1.5 text-lg font-medium text-white">
-                {contactContent.phone}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="border-t border-white/10 pt-6">
-            <h3 className="text-base font-semibold text-white">Social Profiles</h3>
-            <div className="mt-3 divide-y divide-white/10">
-              {contactContent.socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-3 py-3.5 text-slate-300 transition hover:text-orange-100"
-                >
-                  <social.icon className="shrink-0 text-2xl" aria-hidden="true" />
-                  <span className="flex-1 text-base font-medium">{social.name}</span>
-                  <RiArrowRightUpLine
-                    className="shrink-0 text-lg text-slate-500 transition group-hover:text-orange-200"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-            </div>
-          </div>
-        </article>
-
-        <div className="space-y-6 border-t border-white/10 pt-8 lg:border-t-0 lg:pt-0">
-          <h2 className="text-2xl font-semibold text-white">Send a Message</h2>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-orange-300/70 focus:bg-white/[0.05] focus:ring-2 focus:ring-orange-300/15"
-                  placeholder="Steve"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-orange-300/70 focus:bg-white/[0.05] focus:ring-2 focus:ring-orange-300/15"
-                  placeholder="lgj@lgjrkt.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="message"
-                className="mb-2 block text-sm font-medium text-slate-300"
-              >
-                Message
-              </label>
+        <form onSubmit={handleSubmit} aria-label="Send a message">
+          <fieldset disabled={isSending} className="grid min-w-0 gap-6 lg:grid-cols-2">
+            <label className="grid gap-2 text-sm font-semibold">
+              Name
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autoComplete="name"
+                value={form.name}
+                onChange={handleChange}
+                required
+                className="min-w-0 rounded-xl border border-zinc-400 px-4 py-3 text-base font-normal focus:border-orange-600"
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-semibold">
+              Email
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                required
+                className="min-w-0 rounded-xl border border-zinc-400 px-4 py-3 text-base font-normal focus:border-orange-600"
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-semibold lg:col-span-2">
+              Message
               <textarea
                 id="message"
-                rows="6"
+                name="message"
+                rows={6}
                 value={form.message}
                 onChange={handleChange}
                 required
-                className="w-full resize-y rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-orange-300/70 focus:bg-white/[0.05] focus:ring-2 focus:ring-orange-300/15"
-                placeholder="Hello! I'd like to discuss a project..."
+                className="min-w-0 resize-y rounded-xl border border-zinc-400 px-4 py-3 text-base font-normal focus:border-orange-600"
               />
-            </div>
+            </label>
+          </fieldset>
 
-            {status.message ? (
-              <p
-                role="status"
-                className={`rounded-xl border px-4 py-3 text-sm ${
-                  status.type === "success"
-                    ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
-                    : "border-orange-400/20 bg-orange-400/10 text-orange-100"
-                }`}
-              >
-                {status.message}
-              </p>
-            ) : null}
-
-            <button
-              type="submit"
-              disabled={isSending}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-6 py-3.5 text-base font-semibold text-black transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[180px]"
-            >
-              {isSending ? "Sending..." : "Send Message"}
-            </button>
-          </form>
-
-          <p className="text-sm leading-6 text-slate-400">
-            If the form is unavailable, please use the direct email address on this page.
+          <button type="submit" disabled={isSending} className="primary disabled:opacity-60">
+            {isSending ? "Sending…" : "Send message"} <FiArrowRight aria-hidden="true" />
+          </button>
+          <p
+            role="status"
+            className={`mt-4 text-sm empty:hidden ${status.type === "error" ? "text-red-800" : "text-emerald-800"}`}
+          >
+            {status.message}
           </p>
-        </div>
-      </section>
-    </div>
+        </form>
+      </div>
+    </section>
   );
 };
 

@@ -1,15 +1,4 @@
-import { RiInstagramFill, RiLinkedinBoxFill } from "react-icons/ri";
-
-export const heroContent = {
-  status: "Ready for Liftoff",
-  role: "Rocket Propulsion Engineer",
-  name: "LEE GIJU",
-  subTitle: "Rocket Propulsion System Development",
-  description:
-    "I design liquid and solid propulsion hardware built to be tested, iterated, and proven with real data.",
-  ctaMain: "View Projects",
-  ctaSecondary: "Contact Me",
-};
+import { RiGithubFill, RiInstagramFill, RiLinkedinBoxFill, RiYoutubeFill } from "react-icons/ri";
 
 export const aboutContent = {
   title: "About Me",
@@ -76,18 +65,21 @@ export const experienceTimeline = [
 ];
 
 export const contactContent = {
-  title: "Contact Me!",
-  subtitle: "Let's build something awesome together.",
-  phone: "82+ 10-7109-0397",
+  phone: "+82 10-7109-0397",
   email: "giju0508@gmail.com",
   socials: [
     {
-      name: "Instagram: Main",
-      url: "https://www.instagram.com/2giju",
-      icon: RiInstagramFill,
+      name: "GitHub",
+      url: "https://github.com/giju0508",
+      icon: RiGithubFill,
     },
     {
-      name: "Instagram: Rocketry",
+      name: "YouTube",
+      url: "https://www.youtube.com/@LGJRocketry",
+      icon: RiYoutubeFill,
+    },
+    {
+      name: "Instagram",
       url: "https://instagram.com/lgj_rocketry",
       icon: RiInstagramFill,
     },

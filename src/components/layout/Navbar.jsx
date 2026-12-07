@@ -1,59 +1,102 @@
-import { Link, useLocation } from "react-router-dom";
-import { getImageSources } from "../../lib/imageSources";
+import { useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { archive, groups, propulsion } from "../../lib/projectCategories";
+import Brand from "./Brand";
 
-const logo = getImageSources("/LGJLogo.png", 320);
-
-const navigationItems = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/projects", label: "Projects" },
-  { to: "/contact", label: "Contact" },
-];
-
-const Navbar = () => {
+export default function Navbar({ group }) {
   const location = useLocation();
-
-  const getLinkClass = (path) => {
-    const isActive =
-      path === "/"
-        ? location.pathname === "/"
-        : location.pathname === path || location.pathname.startsWith(`${path}/`);
-
-    return isActive
-      ? "border-orange-300/60 bg-orange-400/16 text-orange-50"
-      : "border-transparent text-slate-300 hover:border-orange-400/38 hover:bg-orange-400/[0.1] hover:text-orange-50";
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const menu = useRef(null);
+  const trigger = useRef(null);
+  const onEscape = (e) => {
+    if (e.key !== "Escape") return;
+    if (expanded) {
+      setExpanded(false);
+      trigger.current.focus();
+    } else if (open) {
+      setOpen(false);
+      menu.current.focus();
+    }
   };
-
+  const close = () => {
+    setOpen(false);
+    setExpanded(false);
+  };
   return (
-    <nav className="fixed inset-x-0 top-2 z-50 sm:top-4">
-      <div className="mx-auto w-full max-w-[1080px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-black/85 px-3 py-2 shadow-xl shadow-black/20 backdrop-blur-2xl sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-3">
+    <header
+      onKeyDown={onEscape}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+    >
+      {(open || expanded) && <div className="dismiss" onClick={close} />}
+      <div className="wrap bar">
+        <Brand />
+        <button
+          className="toggle"
+          ref={menu}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => (open ? close() : setOpen(true))}
+        >
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <nav
+          id="site-nav"
+          className={open ? "opened" : ""}
+          onClick={(e) => {
+            if (e.target.closest("a")) close();
+          }}
+        >
           <Link
-            to="/"
-            className="flex items-center gap-3 px-1 py-1 transition hover:text-orange-50"
+            to="/projects"
+            className={group === "all" && location.pathname === "/projects" ? "active" : ""}
           >
-            <img src={logo.src} width="36" height="36" alt="LGJ Rocketry Logo" className="h-8 w-8 sm:h-9 sm:w-9" />
-            <span className="text-sm font-semibold tracking-wide text-white">
-              LGJ Rocketry
-            </span>
+            All Projects
           </Link>
-
-          <div className="grid w-full grid-cols-4 gap-2 sm:w-auto sm:flex sm:flex-wrap sm:items-center">
-            {navigationItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                aria-current={(item.to === "/" ? location.pathname === "/" : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)) ? "page" : undefined}
-                className={`inline-flex min-h-10 items-center justify-center rounded-full border px-3 py-2 text-center text-xs font-medium transition sm:px-4 sm:text-sm ${getLinkClass(item.to)}`}
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div
+            className="drop"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+            }}
+          >
+            <button
+              ref={trigger}
+              className={[...propulsion, "propulsion"].includes(group) ? "active" : ""}
+              aria-expanded={expanded}
+              aria-controls="site-propulsion"
+              onClick={() => setExpanded(!expanded)}
+            >
+              Propulsion <FiChevronDown />
+            </button>
+            <div id="site-propulsion" hidden={!expanded}>
+              {["propulsion", ...propulsion].map((key) => (
+                <Link key={key} to={archive(key)} aria-current={group === key ? "page" : undefined}>
+                  {groups[key]} <FiArrowRight />
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+          <Link
+            aria-current={group === "flight" ? "page" : undefined}
+            className={group === "flight" ? "active" : ""}
+            to={archive("flight")}
+          >
+            Flight Vehicles
+          </Link>
+          <NavLink to="/software">Software</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? "contact active" : "contact")}
+            to="/contact"
+          >
+            Contact <FiArrowUpRight />
+          </NavLink>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

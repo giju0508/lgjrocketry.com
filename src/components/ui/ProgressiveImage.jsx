@@ -24,6 +24,12 @@ const ImageWithPreview = ({
         />
       ) : null}
       <img
+        ref={(image) => {
+          // A pre-rendered image can finish loading before React attaches onLoad.
+          if (!image?.complete) return;
+          if (image.naturalWidth) setLoaded(true);
+          else if (!useOriginal) setUseOriginal(true);
+        }}
         src={useOriginal ? source.original : source.src}
         srcSet={useOriginal ? undefined : source.srcSet}
         sizes={sizes}

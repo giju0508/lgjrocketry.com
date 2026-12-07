@@ -9,6 +9,34 @@ const publicDir = path.join(root, "public");
 const widths = [320, 640, 1024, 1600, 2048];
 const manifest = {};
 
+// Use the report's white gutters as viewport boundaries. Each standalone
+// chart keeps its original labels and legend without replotting any data.
+async function exportReportPlots() {
+  const report = await readFile(path.join(publicDir, "images/alpm/alpm-static-fire-02-report.png"));
+  const { width, height } = await sharp(report).metadata();
+  if (width !== 2700 || height !== 1800) {
+    throw new Error("ALPM report layout changed. Review the four chart viewports.");
+  }
+  const panels = [
+    ["overview", 0, 56, 872],
+    ["thrust", 1350, 56, 872],
+    ["pressure", 0, 928, 872],
+    ["impulse", 1350, 928, 872],
+  ];
+  const folder = path.join(publicDir, "optimized/plots");
+  await mkdir(folder, { recursive: true });
+  for (const [name, x, y, panelHeight] of panels) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="${panelHeight + 40}" viewBox="0 0 1390 ${panelHeight + 40}">
+      <title>ALPM static fire 02 — ${name}</title>
+      <rect width="100%" height="100%" fill="white"/>
+      <svg x="20" y="20" width="1350" height="${panelHeight}" viewBox="${x} ${y} 1350 ${panelHeight}" overflow="hidden">
+        <image width="${width}" height="${height}" href="data:image/png;base64,${report.toString("base64")}"/>
+      </svg>
+    </svg>`;
+    await writeFile(path.join(folder, `alpm-plot-${name}.svg`), svg);
+  }
+}
+
 async function findImages(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(entries.map(async (entry) => {
@@ -18,6 +46,7 @@ async function findImages(directory) {
   return files.flat().sort();
 }
 
+await exportReportPlots();
 const images = [...await findImages(path.join(publicDir, "images")), path.join(publicDir, "LGJLogo.png")];
 
 for (const file of images) {
