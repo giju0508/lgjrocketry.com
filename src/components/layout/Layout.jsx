@@ -7,7 +7,7 @@ import { useKorean } from "../../lib/locale";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 
-const Layout = ({ children }) => {
+const Layout = ({ children, christmas }) => {
   const ko = useKorean();
   const location = useLocation();
   const detail = useMatch("/projects/:slug");
@@ -20,12 +20,12 @@ const Layout = ({ children }) => {
       : "all";
 
   return (
-    <div className="site">
+    <div className={christmas.enabled ? "site christmas" : "site"}>
       <PageMetadata pathname={location.pathname} group={group} />
       <a className="skip-link" href="#main">
         {ko ? "본문 바로가기" : "Skip to content"}
       </a>
-      <Navbar key={location.pathname + location.search} group={group} />
+      <Navbar key={location.pathname + location.search} group={group} christmas={christmas} />
       <main id="main" tabIndex={-1}>
         {children}
       </main>

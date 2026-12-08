@@ -1,6 +1,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FiArrowRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { LuSnowflake } from "react-icons/lu";
 import { archive, groups, groupsKo, propulsion } from "../../lib/projectCategories";
 import { localizedPath, useKorean } from "../../lib/locale";
 import Brand from "./Brand";
@@ -29,7 +30,28 @@ function LanguageSwitch() {
   );
 }
 
-export default function Navbar({ group }) {
+function ChristmasSwitch({ christmas }) {
+  const ko = useKorean();
+  if (!christmas.available) return null;
+  const label = ko ? "크리스마스 테마" : "Christmas theme";
+  return (
+    <button
+      type="button"
+      className="christmas-switch"
+      role="switch"
+      aria-checked={christmas.enabled}
+      aria-label={label}
+      title={label}
+      onClick={christmas.toggle}
+    >
+      <LuSnowflake aria-hidden="true" />
+      <span>{ko ? "크리스마스" : "Christmas"}</span>
+      <span className="switch-track" aria-hidden="true" />
+    </button>
+  );
+}
+
+export default function Navbar({ group, christmas }) {
   const ko = useKorean();
   const labels = ko ? groupsKo : groups;
   const location = useLocation();
@@ -59,9 +81,10 @@ export default function Navbar({ group }) {
       }}
     >
       {(open || expanded) && <div className="dismiss" onClick={close} />}
-      <div className="wrap bar">
+      <div className={christmas.available ? "wrap bar december" : "wrap bar"}>
         <Brand />
         <LanguageSwitch />
+        <ChristmasSwitch christmas={christmas} />
         <button
           className="toggle"
           ref={menu}
@@ -118,6 +141,7 @@ export default function Navbar({ group }) {
           </Link>
           <NavLink to="/software">{ko ? "소프트웨어" : "Software"}</NavLink>
           <LanguageSwitch />
+          <ChristmasSwitch christmas={christmas} />
           <NavLink
             className={({ isActive }) => (isActive ? "contact active" : "contact")}
             to="/contact"

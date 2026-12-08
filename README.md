@@ -1,5 +1,9 @@
 # LGJ Rocketry
 
+## Christmas theme
+
+The theme runs during December in Seoul time. The header switch remembers each browser's choice for that season only. To disable the theme and switch for everyone, set `VITE_CHRISTMAS_ENABLED=false` in the deployment environment and rebuild. For local development, put the same setting in `.env.local` and restart Vite. Remove the setting to restore the December schedule.
+
 ## Image optimization
 
 Run `npm install`, then `npm run dev` or `npm run build`. Both commands generate responsive WebP images with Sharp before Vite starts. Use Node.js 20.19+ or 22.12+.

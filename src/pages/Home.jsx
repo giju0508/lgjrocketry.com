@@ -2,16 +2,20 @@ import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { projectsById } from "../content/projects";
 import Hero from "../features/home/Hero";
+import ChristmasDecor from "../features/home/ChristmasDecor";
 import Grid from "../features/projects/ProjectCollection";
 import { useKorean } from "../lib/locale";
 
 const featured = ["vulcan_200", "alpm", "ajr3"].map((id) => projectsById[id]).filter(Boolean);
 
-export default function Home() {
+export default function Home({ christmas }) {
   const ko = useKorean();
   return (
     <>
-      <Hero />
+      <div className="home-hero">
+        {christmas && <ChristmasDecor />}
+        <Hero />
+      </div>
       <section className="selection">
         <div className="wrap">
           <div className="row">

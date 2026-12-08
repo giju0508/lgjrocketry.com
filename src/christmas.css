@@ -1,0 +1,105 @@
+.site .december {
+  nav { gap: clamp(14px, 1.45vw, 26px); }
+  .christmas-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    min-height: 44px;
+    border: 1px solid #d7d9dc;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #484d51;
+    svg { font-size: 17px; }
+    &[aria-checked="true"] {
+      color: #104f3e;
+      background: #edf5ee;
+      border-color: #dbe9dd;
+    }
+    &:hover { border-color: currentColor; }
+  }
+  .switch-track {
+    width: 26px;
+    height: 16px;
+    padding: 3px;
+    background: #73797d;
+    border-radius: 16px;
+    &::before {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+    }
+  }
+  [aria-checked="true"] .switch-track {
+    background: #104f3e;
+    &::before { transform: translateX(10px); }
+  }
+  & > .christmas-switch { display: none; }
+  @media (min-width: 1191px) and (max-width: 1360px), (max-width: 580px) {
+    .christmas-switch span:first-of-type { display: none; }
+  }
+  @media (max-width: 1190px) {
+    & > .christmas-switch { display: inline-flex; margin-right: 6px; }
+    nav .christmas-switch { display: none; }
+  }
+  @media (max-width: 580px) {
+    .christmas-switch { padding-inline: 8px; margin-right: 0; }
+  }
+  @media (max-width: 420px) {
+    & > .language { display: none; }
+    & > .christmas-switch { margin-left: auto; }
+    nav .language { display: flex; }
+  }
+}
+
+.site.christmas {
+  header .brand {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 20px;
+      left: 14px;
+      top: -8px;
+      background: url("./features/home/santa-hat.svg") center / contain no-repeat;
+      transform: rotate(15deg);
+      @media (max-width: 1190px) {
+        width: 23px;
+        left: 12px;
+        top: -9px;
+      }
+    }
+  }
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    background: #fffaf0;
+    --orange: #c72e32;
+  }
+  .christmas-decor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .intro {
+    padding-block: clamp(76px, 7vw, 106px) clamp(58px, 5.5vw, 90px);
+    h1, .kicker { color: #113e32; }
+    .primary {
+      color: white;
+      background: #104f3e;
+      &:hover { background: #18664e; }
+    }
+    @media (max-width: 760px) { padding-block: 64px 38px; }
+  }
+  .contact svg, .selection .row a svg { color: #c72e32; }
+}

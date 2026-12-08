@@ -7,6 +7,8 @@ import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import NotFound from "./pages/NotFound";
 import "./site.css";
+import "./christmas.css";
+import useChristmas from "./lib/useChristmas";
 import { useKorean } from "./lib/locale";
 
 const Software = lazy(() => import("./pages/Software"));
@@ -16,9 +18,10 @@ const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
 export default function App() {
   const ko = useKorean();
+  const christmas = useChristmas();
   return (
     <>
-      <Layout>
+      <Layout christmas={christmas}>
         <Suspense
           fallback={
             <div className="wrap page" role="status">
@@ -28,7 +31,7 @@ export default function App() {
         >
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home christmas={christmas.enabled} />} />
             <Route path="/software" element={<Software />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
