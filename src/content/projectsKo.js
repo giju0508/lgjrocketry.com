@@ -141,6 +141,7 @@ const terms = new Map(Object.entries({
 
 const media = new Map(Object.entries({
   "Static fire": "지상연소시험",
+  "Static fire clip": "지상연소시험 짧은 영상",
   "Pallas Mini clip": "Pallas Mini 짧은 영상",
   "Flight video": "비행 영상",
   "Flight clip": "짧은 비행 영상",

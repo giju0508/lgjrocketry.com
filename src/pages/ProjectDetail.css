@@ -273,6 +273,10 @@
   .films figure:only-child {
     grid-column: 1/-1;
   }
+  .films figure:only-child:has(> iframe) {
+    width: min(100%, 800px);
+    justify-self: center;
+  }
   .films iframe {
     width: 100%;
     aspect-ratio: 16 / 9;

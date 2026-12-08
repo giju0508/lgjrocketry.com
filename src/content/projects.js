@@ -439,10 +439,7 @@ export const projects = [
       poster: "/images/alpm/alpm-model.png",
     }],
     team: "AJOURO",
-    videos: [
-      { youtube: "dkUpxH47JBM", title: "First static fire" },
-      { youtube: "bh4e9BOEqoQ", title: "Second static fire", file: "alpm/alpm-static-fire-02" },
-    ],
+    videos: [{ youtube: "sANYDEiWyMU", title: "Static fire" }],
     group: "solid",
     specs: {
       "Motor class": "I296",
@@ -496,6 +493,14 @@ export const projects = [
       "The design allows for future weight reductions, including a switch to a graphite nozzle. The team is also considering a larger version.",
     ],
     links: [
+      {
+        name: "Static fire",
+        url: "https://youtu.be/sANYDEiWyMU",
+      },
+      {
+        name: "Static fire clip",
+        url: "https://youtube.com/shorts/KJjxfVHjYFI?si=4lynV5uoDOcOfHM7",
+      },
       {
         name: "ALPM clip",
         url: "https://www.instagram.com/reel/DghSuvATtLN/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
