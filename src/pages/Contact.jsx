@@ -1,11 +1,10 @@
 import { useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router-dom";
-import { FiArrowRight, FiArrowUpRight, FiMail, FiPhone } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiMail } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 import { contactContent } from "../content/siteContent";
 import { useKorean } from "../lib/locale";
 
-const { phone } = contactContent;
 const subscribe = () => () => {};
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
@@ -13,7 +12,6 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 const configured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 const links = [
   { name: contactContent.email, url: `mailto:${contactContent.email}`, icon: FiMail },
-  { name: phone, url: `tel:${phone.replace(/[^+\d]/g, "")}`, icon: FiPhone },
   ...contactContent.socials,
 ];
 

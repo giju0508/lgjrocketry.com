@@ -1,0 +1,60 @@
+.site .hero-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  .primary {
+    margin-top: 0;
+  }
+  .cv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid #cccfd3;
+    border-radius: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    &:hover, &[aria-expanded="true"] {
+      border-color: var(--orange);
+    }
+    svg {
+      color: var(--orange);
+      font-size: 18px;
+    }
+  }
+  #cv-notice {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 1100px) {
+    gap: 8px;
+    .primary, .cv-button {
+      padding-inline: 14px;
+      gap: 8px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    margin-top: 22px;
+  }
+  @media (min-width: 761px) and (max-width: 840px) {
+    .primary, .cv-button {
+      padding-inline: 10px;
+      gap: 5px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 359px) {
+    .primary, .cv-button {
+      flex-basis: 100%;
+      justify-content: center;
+    }
+  }
+}

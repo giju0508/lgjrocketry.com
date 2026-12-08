@@ -276,10 +276,10 @@ export const projects = [
     slug: "vulcan-200",
     modelsBeforeFootage: true,
     models: [
-      { name: "Injector", src: "/models/vulcan-200/vulcan-200-injector.glb", orbit: "-32deg 60deg 110%" },
-      { name: "Combustor", src: "/models/vulcan-200/vulcan-200-combustor.glb", orbit: "48deg 66deg 112%" },
-      { name: "Bombe Rig", src: "/models/vulcan-200/vulcan-200-bombe-rig.glb", orbit: "-52deg 68deg 109%" },
-      { name: "Combustor Rig", src: "/models/vulcan-200/vulcan-200-combustor-rig.glb", orbit: "30deg 64deg 95%" },
+      { name: "Injector", src: "/models/vulcan-200/vulcan-200-injector.glb", poster: "/models/vulcan-200/vulcan-200-injector.webp", orbit: "-32deg 60deg 110%" },
+      { name: "Combustor", src: "/models/vulcan-200/vulcan-200-combustor.glb", poster: "/models/vulcan-200/vulcan-200-combustor.webp", orbit: "48deg 66deg 112%" },
+      { name: "Bombe Rig", src: "/models/vulcan-200/vulcan-200-bombe-rig.glb", poster: "/models/vulcan-200/vulcan-200-bombe-rig.webp", orbit: "-52deg 68deg 109%" },
+      { name: "Combustor Rig", src: "/models/vulcan-200/vulcan-200-combustor-rig.glb", poster: "/models/vulcan-200/vulcan-200-combustor-rig.webp", orbit: "30deg 64deg 95%" },
     ],
     videos: [
       { youtube: "Xx73Hbmmn40", title: "Project overview" },

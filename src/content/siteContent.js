@@ -77,7 +77,6 @@ export const experienceTimeline = (ko) => [
 ];
 
 export const contactContent = {
-  phone: "+82 10-7109-0397",
   email: "giju0508@gmail.com",
   socials: [
     {

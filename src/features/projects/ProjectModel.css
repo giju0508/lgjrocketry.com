@@ -18,14 +18,26 @@
     aspect-ratio: 4 / 3;
     margin-top: 0;
   }
-  .model-status {
+  .model-open {
     position: absolute;
     inset: 0;
     display: grid;
-    place-items: center;
-    color: var(--muted);
+    place-items: end center;
+    padding-bottom: 16px;
     font-size: 14px;
-    pointer-events: none;
+    border-radius: inherit;
+    &:focus-visible { outline-offset: -4px; }
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 24px;
+      color: white;
+      background: #161719eb;
+      font-weight: 600;
+    }
+    &:hover span, &:focus-visible span { background: #a63600; }
   }
   @media (max-width: 700px) {
     .model-grid {

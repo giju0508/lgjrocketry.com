@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { projectsById } from "../../content/projects";
 import { localizeProject } from "../../content/projectsKo";
 import { archive, groups, groupsKo } from "../../lib/projectCategories";
 import { useKorean } from "../../lib/locale";
 import Picture from "../projects/ProjectPicture";
+import "./Hero.css";
 
 const showcase = ["vulcan_200", "pallas_mini", "pallas_l1000e"]
   .map((id) => projectsById[id])
@@ -14,6 +15,7 @@ const showcase = ["vulcan_200", "pallas_mini", "pallas_l1000e"]
 export default function Hero() {
   const ko = useKorean();
   const [index, setIndex] = useState(0);
+  const [showCvNotice, setShowCvNotice] = useState(false);
   const item = ko ? localizeProject(showcase[index]) : showcase[index];
   const step = (delta) => setIndex((i) => (i + delta + showcase.length) % showcase.length);
   return (
@@ -29,9 +31,23 @@ export default function Hero() {
           {ko ? "액체로켓 연소기와 고체 로켓 모터," : "My work on liquid rocket combustors,"}
           <br />{ko ? "사운딩 로켓의 설계·제작·시험 기록입니다." : "solid motors and sounding rockets."}
         </p>
-        <Link className="primary" to={archive("all")}>
-          {ko ? "프로젝트 둘러보기" : "Explore projects"} <FiArrowRight />
-        </Link>
+        <div className="hero-actions">
+          <Link className="primary" to={archive("all")}>
+            {ko ? "프로젝트 둘러보기" : "Explore projects"} <FiArrowRight />
+          </Link>
+          <button
+            type="button"
+            className="cv-button"
+            aria-controls="cv-notice"
+            aria-expanded={showCvNotice}
+            onClick={() => setShowCvNotice((visible) => !visible)}
+          >
+            {ko ? "CV 다운로드" : "Download CV"} <FiDownload aria-hidden="true" />
+          </button>
+          <p id="cv-notice" role="status">
+            {showCvNotice && (ko ? "CV는 현재 준비 중입니다." : "My CV will be available soon.")}
+          </p>
+        </div>
       </div>
       {item && (
         <figure aria-label={ko ? "대표 프로젝트" : "Project highlights"}>

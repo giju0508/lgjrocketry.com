@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { FiRotateCcw } from "react-icons/fi";
+import { FiBox, FiRotateCcw } from "react-icons/fi";
 import { useKorean } from "../../lib/locale";
+import { getImageSources } from "../../lib/imageSources";
 import "./ProjectModel.css";
 
-function ModelView({ model, alt, instructions }) {
+function ModelView({ model, alt, instructions, onDemand }) {
   const ko = useKorean();
   const orbit = model.orbit ?? "25deg 68deg 95%";
   const viewer = useRef(null);
-  const [status, setStatus] = useState("loading");
+  const attempt = useRef(0);
+  const [status, setStatus] = useState(onDemand ? "idle" : "loading");
+  const poster = model.poster && getImageSources(model.poster, 1024);
+  const mounted = status === "loading" || status === "ready";
 
   useEffect(() => {
+    if (!mounted) return;
     const element = viewer.current;
     let active = true;
     const loaded = () => setStatus("ready");
@@ -19,24 +24,30 @@ function ModelView({ model, alt, instructions }) {
     const start = async () => {
       try {
         await import("@google/model-viewer");
-        if (active) element.src = model.src;
+        // model-viewer caches failed loads by URL as well as successful ones.
+        if (active) element.src = attempt.current ? `${model.src}?retry=${attempt.current}` : model.src;
       } catch {
         if (active) failed();
       }
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
+    let observer;
+    if (onDemand || !window.IntersectionObserver) {
       start();
-    }, { rootMargin: "300px" });
-    observer.observe(element);
+    } else {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        start();
+      }, { rootMargin: "300px" });
+      observer.observe(element);
+    }
     return () => {
       active = false;
-      observer.disconnect();
+      observer?.disconnect();
       element.removeEventListener("load", loaded);
       element.removeEventListener("error", failed);
     };
-  }, [model.src]);
+  }, [model.src, mounted, onDemand]);
 
   const reset = () => {
     viewer.current.cameraOrbit = orbit;
@@ -44,13 +55,16 @@ function ModelView({ model, alt, instructions }) {
     viewer.current.jumpCameraToGoal();
   };
   const resetLabel = ko ? "시점 초기화" : "Reset view";
+  const openLabel = status === "failed"
+    ? (ko ? "다시 시도" : "Retry")
+    : (ko ? "3D 보기" : "View in 3D");
   const statusText = status === "loading"
     ? (ko ? "3D 모델을 불러오는 중…" : "Loading 3D model…")
     : (ko ? "3D 모델을 불러올 수 없습니다." : "3D model unavailable.");
   return (
     <figure>
       <div className="model-stage">
-        <model-viewer
+        {mounted && <model-viewer
           ref={viewer}
           alt={alt}
           camera-controls=""
@@ -60,14 +74,26 @@ function ModelView({ model, alt, instructions }) {
           interaction-prompt="none"
           touch-action="pan-y"
           shadow-intensity="0.6"
-        />
-        {status !== "ready" && (model.poster
-          ? <img loading="lazy" src={model.poster} alt={alt} />
-          : <span className="model-status" role="status">{statusText}</span>)}
+        />}
+        {status !== "ready" && poster && (
+          <img loading="lazy" decoding="async" src={poster.src} srcSet={poster.srcSet}
+            sizes={onDemand ? "(max-width: 700px) 90vw, 44vw" : "90vw"} alt={alt} />
+        )}
+        {!mounted && (
+          <button type="button" className="model-open" aria-label={`${alt} · ${openLabel}`}
+            onClick={() => {
+              if (status === "failed") attempt.current++;
+              setStatus("loading");
+            }}>
+            <span><FiBox aria-hidden="true" /> {openLabel}</span>
+          </button>
+        )}
       </div>
       <figcaption className="model-tools">
         {model.name && <strong>{model.name}</strong>}
-        {instructions && <span role="status">{status === "ready" ? instructions : statusText}</span>}
+        <span role="status">
+          {status === "ready" ? instructions : status !== "idle" && statusText}
+        </span>
         {status === "ready" && (
           <button type="button" aria-label={model.name ? `${model.name} · ${resetLabel}` : resetLabel} onClick={reset}>
             <FiRotateCcw aria-hidden="true" /> {resetLabel}
@@ -93,6 +119,7 @@ export default function ProjectModel({ models, heading, title }) {
           <ModelView
             key={model.src}
             model={model}
+            onDemand={multiple}
             alt={`${title} · ${model.name ?? heading}`}
             instructions={multiple ? null : instructions}
           />
