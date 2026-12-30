@@ -19,8 +19,20 @@ function projectRedirects(server) {
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Include route styles before the pre-rendered page becomes visible.
-  build: { cssCodeSplit: false },
+  build: {
+    // Include route styles before the pre-rendered page becomes visible.
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        // Keep the renderer and core separate, both behind the viewer's dynamic import.
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (id.endsWith('/three/build/three.core.js')) return 'three-core'
+          if (id.endsWith('/three/build/three.module.js')) return 'three-webgl'
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

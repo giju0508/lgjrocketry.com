@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "optimize:images": "node scripts/optimize-images.mjs",
-    "predev": "npm run optimize:images",
+    "optimize:models": "node scripts/optimize-models.mjs",
+    "predev": "npm run optimize:images && npm run optimize:models",
     "dev": "vite",
-    "prebuild": "npm run optimize:images",
+    "prebuild": "npm run optimize:images && npm run optimize:models",
     "build": "vite build && vite build --ssr src/prerender.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -28,6 +29,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
@@ -35,6 +38,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "meshoptimizer": "1.3.0",
     "sharp": "^0.35.4",
     "vite": "^7.2.4"
   }

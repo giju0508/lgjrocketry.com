@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { FiBox, FiRotateCcw } from "react-icons/fi";
+import modelManifest from "../../content/modelManifest.json";
+import { resolveAssetPath } from "../../lib/assets";
 import { useKorean } from "../../lib/locale";
 import { getImageSources } from "../../lib/imageSources";
 import "./ProjectModel.css";
 
-function ModelView({ model, alt, instructions, onDemand }) {
+function ModelView({ model, alt, instructions, posterSizes }) {
   const ko = useKorean();
   const orbit = model.orbit ?? "25deg 68deg 95%";
   const viewer = useRef(null);
   const attempt = useRef(0);
-  const [status, setStatus] = useState(onDemand ? "idle" : "loading");
+  const [status, setStatus] = useState("idle");
   const poster = model.poster && getImageSources(model.poster, 1024);
   const mounted = status === "loading" || status === "ready";
 
@@ -23,31 +25,26 @@ function ModelView({ model, alt, instructions, onDemand }) {
     element.addEventListener("error", failed);
     const start = async () => {
       try {
-        await import("@google/model-viewer");
-        // model-viewer caches failed loads by URL as well as successful ones.
-        if (active) element.src = attempt.current ? `${model.src}?retry=${attempt.current}` : model.src;
+        const { ModelViewerElement } = await import("@google/model-viewer");
+        if (!active) return;
+        const compressed = typeof WebAssembly !== "undefined" && modelManifest.models[model.src];
+        // model-viewer caches failures by URL. Refresh both requests on explicit retry.
+        const retry = attempt.current ? `?retry=${attempt.current}` : "";
+        if (compressed) {
+          ModelViewerElement.meshoptDecoderLocation = resolveAssetPath(modelManifest.decoder) + retry;
+        }
+        element.src = resolveAssetPath(compressed || model.src) + retry;
       } catch {
         if (active) failed();
       }
     };
-    let observer;
-    if (onDemand || !window.IntersectionObserver) {
-      start();
-    } else {
-      observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        start();
-      }, { rootMargin: "300px" });
-      observer.observe(element);
-    }
+    start();
     return () => {
       active = false;
-      observer?.disconnect();
       element.removeEventListener("load", loaded);
       element.removeEventListener("error", failed);
     };
-  }, [model.src, mounted, onDemand]);
+  }, [model.src, mounted]);
 
   const reset = () => {
     viewer.current.cameraOrbit = orbit;
@@ -77,7 +74,7 @@ function ModelView({ model, alt, instructions, onDemand }) {
         />}
         {status !== "ready" && poster && (
           <img loading="lazy" decoding="async" src={poster.src} srcSet={poster.srcSet}
-            sizes={onDemand ? "(max-width: 700px) 90vw, 44vw" : "90vw"} alt={alt} />
+            sizes={posterSizes} alt={alt} />
         )}
         {!mounted && (
           <button type="button" className="model-open" aria-label={`${alt} · ${openLabel}`}
@@ -119,7 +116,7 @@ export default function ProjectModel({ models, heading, title }) {
           <ModelView
             key={model.src}
             model={model}
-            onDemand={multiple}
+            posterSizes={multiple ? "(max-width: 700px) 90vw, 44vw" : "90vw"}
             alt={`${title} · ${model.name ?? heading}`}
             instructions={multiple ? null : instructions}
           />
