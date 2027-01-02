@@ -1,3 +1,5 @@
+import ajr3kGallery from "./ajr-3k-gallery.json";
+
 const flight = {
   team: "아주로(AJOURO)",
   stage: "비행 검증 완료",
@@ -86,6 +88,19 @@ const descriptions = {
       "저는 추진 모듈 개발과 동체 및 구조 설계 자문을 맡았고, 프로젝트 방향 설정에도 참여했습니다.",
     ].join("\n\n"),
   },
+  ajr3k: {
+    team: "아주로(AJOURO)",
+    summary: "아주로가 Race 2 Space Korea에 참가하기 위해 개발 중인 3 kN급 LOX/IPA 재생냉각 액체로켓 엔진입니다. 해면에서 10초간 3 kN 이상의 추력을 유지하는 것이 목표입니다.",
+    stage: "예비설계 (PDR v0.91)",
+    role: "프로젝트 총괄 및 연소기 설계",
+    description: [
+      "AJR-3K는 아주로가 Race 2 Space Korea에 참가하기 위해 개발 중인 압송식 액체로켓 엔진입니다. 저는 프로젝트를 총괄하며 연소기 설계를 맡고 있습니다. 목표는 해면에서 10초간 3.00 kN 이상의 추력을 유지하는 것입니다.",
+      "추진제는 액체산소(LOX)와 이소프로필알코올(IPA)입니다. 연료인 IPA 전량이 노즐 출구 쪽에서 인젝터까지 45개 채널을 따라 흐르며 노즐과 연소실을 냉각합니다. R07B에서는 인젝터 플랜지 부근의 냉각채널을 연소실 내벽 쪽으로 옮겼습니다.",
+      "연소실 압력 20.00 bar(a)에서 Rocket Propulsion Analysis(RPA)로 예측한 추력은 3.098 kN입니다. 아직 연소시험 전이며, 10초 동안 벽온도와 응력이 허용 범위에 드는지, 접합부의 밀봉이 유지되는지 검증해야 합니다.",
+    ].join("\n\n"),
+    captions: ajr3kGallery.captionsKo,
+    imageAlts: ajr3kGallery.altKo,
+  },
 };
 
 const terms = new Map(Object.entries({
@@ -136,6 +151,19 @@ const terms = new Map(Object.entries({
   "One-piece, billet-machined": "빌릿 일체 가공",
   "Ground test": "지상시험",
   "Unlike-doublet impinging injector": "이종 충돌형 인젝터",
+  "Pressure-fed engine": "압송식 엔진",
+  "Sea-level thrust target": "목표 해면 추력",
+  "Rated burn time": "정격 연소 시간",
+  "LOX mass flow": "LOX 질량유량",
+  "IPA mass flow": "IPA 질량유량",
+  "LOX injector inlet pressure": "LOX 인젝터 입구 압력",
+  "IPA injector inlet pressure": "IPA 인젝터 입구 압력",
+  "Regenerative (IPA)": "IPA 재생냉각",
+  "Cooling channels": "냉각채널 수",
+  "20 unlike doublets": "이종 충돌형 20쌍",
+  Igniter: "점화기",
+  "Chamber fabrication": "연소기 본체 제작 방식",
+  "LPBF (planned)": "LPBF (예정)",
   Polycarbonate: "폴리카보네이트",
 }));
 
@@ -208,7 +236,6 @@ export function localizeProject(project) {
   const photoCount = project.images.length - plots.length;
   return {
     ...project,
-    ...descriptions[project.id],
     specs: translateRows(project.specs),
     plots,
     captions: [
@@ -217,5 +244,6 @@ export function localizeProject(project) {
     ],
     videos: project.videos.map((video) => ({ ...video, title: translateMedia(video.title) })),
     links,
+    ...descriptions[project.id],
   };
 }

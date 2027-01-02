@@ -17,7 +17,7 @@ import "./ProjectGallery.css";
 const lightButtonClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 text-xl text-gray-800 hover:border-orange-500";
 
-const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
+const ProjectGallery = ({ title, images, captions = [], imageAlts = [], plots = [] }) => {
   const ko = useKorean();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -70,9 +70,9 @@ const ProjectGallery = ({ title, images, captions = [], plots = [] }) => {
   const customCaption = captions[currentIndex]?.trim();
   const figureNumber = `${ko ? "그림" : "Fig"} ${currentIndex + 1}`;
   const figureCaption = customCaption ? `${figureNumber}. ${customCaption}` : figureNumber;
-  const imageAlt = customCaption
+  const imageAlt = imageAlts[currentIndex] || (customCaption
     ? `${title}: ${customCaption}`
-    : `${title} ${ko ? "이미지" : "image"} ${currentIndex + 1}`;
+    : `${title} ${ko ? "이미지" : "image"} ${currentIndex + 1}`);
   const zoomLabel = isZoomed ? (ko ? "원래 크기로" : "Reset zoom") : (ko ? "확대" : "Zoom in");
   const originalLabel = ko ? "원본 열기" : "Open original";
   const zoomedDescription = ko

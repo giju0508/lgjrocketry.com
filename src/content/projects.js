@@ -1,4 +1,5 @@
 import { normalizeAssetPath } from "../lib/assets";
+import ajr3kGallery from "./ajr-3k-gallery.json";
 
 export const ajr1AwardUrl =
   "https://www.ajou.ac.kr/kr/ajou/studentNews.do?mode=view&articleNo=341386&title=%EC%86%8C%ED%95%99%ED%9A%8C+%EC%95%84%EC%A3%BC%EB%A1%9C%2C+%E2%80%98%EC%A0%9C22%ED%9A%8C+%EC%A0%84%EA%B5%AD%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C%E2%80%99+%EC%88%98%EC%83%81";
@@ -39,6 +40,7 @@ const buildProject = ({
   plots = [],
   images = [],
   captions = [],
+  imageAlts = [],
   descriptionLines,
   links = [],
 }) => ({
@@ -63,6 +65,7 @@ const buildProject = ({
   cardImage,
   plots,
   images: [...images, ...plots.map((plot) => plot.src)].map((path) => normalizeAssetPath(path)),
+  imageAlts,
   captions: plots.length
     ? [
         ...images.map((_, i) => captions[i] || ""),
@@ -559,6 +562,53 @@ export const projects = [
         url: "https://www.instagram.com/p/DbxRfbVj_hL/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
       },
     ],
+  }),
+  buildProject({
+    id: "ajr3k",
+    slug: "ajr-3k",
+    title: "AJR-3K",
+    subtitle: "3 kN Regeneratively Cooled LOX/IPA Engine",
+    group: "liquid",
+    team: "AJOURO",
+    year: "2026–2027",
+    stage: "Preliminary design (PDR v0.91)",
+    role: "Project manager and combustor designer",
+    summary: "AJOURO is developing AJR-3K for Race 2 Space Korea. The pressure-fed LOX/IPA engine is designed to sustain at least 3 kN of thrust at sea level for 10 seconds.",
+    descriptionLines: [
+      "AJR-3K is AJOURO’s pressure-fed liquid rocket engine for Race 2 Space Korea. I lead the project and design the combustor. We aim to sustain at least 3.00 kN of thrust at sea level for 10 seconds.",
+      "",
+      "The engine uses liquid oxygen (LOX) and isopropyl alcohol (IPA). All the IPA flows through 45 channels from the nozzle end to the injector, cooling the nozzle and chamber along the way. In R07B, we moved the channels closer to the inner wall near the injector flange.",
+      "",
+      "At a chamber pressure of 20.00 bar(a), Rocket Propulsion Analysis (RPA) predicts 3.098 kN of thrust. The engine has yet to undergo hot-fire testing. We still need to verify wall temperatures, stresses and sealing over the full 10-second burn.",
+    ],
+    specs: {
+      Type: "Pressure-fed engine",
+      Propellants: "LOX/IPA",
+      "Sea-level thrust target": "≥ 3.00 kN",
+      "Rated burn time": "10 s",
+      "Chamber pressure": "20.00 bar(a)",
+      "O/F ratio": "1.50",
+      "LOX mass flow": "0.8036 kg/s",
+      "IPA mass flow": "0.5357 kg/s",
+      "LOX injector inlet pressure": "22.34 bar(g)",
+      "IPA injector inlet pressure": "23.00 bar(g)",
+      "Cooling method": "Regenerative (IPA)",
+      "Cooling channels": "45",
+      Injector: "20 unlike doublets",
+      Igniter: "AEL ASI",
+      Material: "IN718",
+      "Chamber fabrication": "LPBF (planned)",
+    },
+    images: ajr3kGallery.images,
+    captions: ajr3kGallery.captions,
+    imageAlts: ajr3kGallery.alt,
+    models: [{
+      name: "R07B",
+      src: "/models/ajr-3k/ajr-3k-r07b.glb",
+      poster: ajr3kGallery.images[0],
+      target: "0.057m -0.044m 0m",
+      orbit: "27deg 75deg 87%",
+    }],
   }),
 ];
 

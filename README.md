@@ -16,7 +16,7 @@ After replacing or adding images while the dev server is running, run `npm run o
 
 Every model displays a poster until the visitor selects “View in 3D”. Keep the original GLB and a poster path in the project's `models` list. The viewer, Three.js core and WebGL renderer load together on demand.
 
-`npm run dev` and `npm run build` run `npm run optimize:models` automatically. It compresses the three large GLBs listed in `scripts/optimize-models.mjs` with Meshopt, preserving the source files and existing vertex precision. The generated GLBs, local decoder and `src/content/modelManifest.json` are ignored by Git. Rerun the command after replacing an original during development. Compare transfer sizes after HTTP compression before adding a smaller model to the list.
+`npm run dev` and `npm run build` run `npm run optimize:models` automatically. It compresses the large GLBs listed in `scripts/optimize-models.mjs` with Meshopt, preserving the source files and existing vertex precision. The generated GLBs, local decoder and `src/content/modelManifest.json` are ignored by Git. Rerun the command after replacing an original during development. Compare transfer sizes after HTTP compression before adding a smaller model to the list.
 
 ## Vite template notes
 

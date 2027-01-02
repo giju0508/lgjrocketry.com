@@ -66,6 +66,7 @@ function ModelView({ model, alt, instructions, posterSizes }) {
           alt={alt}
           camera-controls=""
           disable-pan=""
+          camera-target={model.target}
           camera-orbit={orbit}
           max-camera-orbit={model.orbit ? "auto auto 135%" : undefined}
           interaction-prompt="none"

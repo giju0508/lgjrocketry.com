@@ -243,6 +243,7 @@ export default function ProjectDetail() {
             key={id}
             images={project.images}
             captions={project.captions}
+            imageAlts={project.imageAlts}
             plots={project.plots}
             title={project.title}
           />

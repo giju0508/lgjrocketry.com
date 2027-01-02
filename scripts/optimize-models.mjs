@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(root, "public");
 // Only these models showed large transfer savings after HTTP compression.
 const sources = [
+  "/models/ajr-3k/ajr-3k-r07b.glb",
   "/models/alpm/alpm-v2-mounted.glb",
   "/models/vulcan-200/vulcan-200-bombe-rig.glb",
   "/models/vulcan-200/vulcan-200-combustor-rig.glb",

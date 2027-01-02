@@ -1,0 +1,62 @@
+{
+  "images": [
+    "/images/ajr-3k/ajr-3k-main.png",
+    "/images/ajr-3k/ajr-3k-gallery-01.png",
+    "/images/ajr-3k/ajr-3k-gallery-02.png",
+    "/images/ajr-3k/ajr-3k-gallery-03.png",
+    "/images/ajr-3k/ajr-3k-gallery-04.png",
+    "/images/ajr-3k/ajr-3k-gallery-05.png",
+    "/images/ajr-3k/ajr-3k-gallery-06.png",
+    "/images/ajr-3k/ajr-3k-gallery-07.png",
+    "/images/ajr-3k/ajr-3k-gallery-08.png",
+    "/images/ajr-3k/ajr-3k-gallery-09.png"
+  ],
+  "captions": [
+    "Engine assembly",
+    "Feed-side view",
+    "Exploded view",
+    "Two sides of the faceplate",
+    "Instrumentation detail",
+    "Longitudinal cutaway",
+    "Chamber and coolant jacket",
+    "Cooling passages",
+    "Helical section",
+    "Barrel and throat sections"
+  ],
+  "captionsKo": [
+    "AJR-3K 전체 조립체",
+    "공급부 쪽에서 본 조립체",
+    "주요 부품 분해도",
+    "분사판 앞면과 뒷면",
+    "인젝터 계측부 확대",
+    "연소실에서 노즐까지",
+    "연소실 내벽과 냉각채널",
+    "45개 냉각채널",
+    "노즐 목의 나선 구간",
+    "원통부와 노즐 목 비교"
+  ],
+  "alt": [
+    "Nozzle-side view of the R07B assembly with its igniter, blue pressure transducers and orange thermocouple ends.",
+    "The two instrument ports and fittings flank the igniter on the supply cover.",
+    "Igniter, supply cover, injector faceplate and chamber body in assembly order. Seals and fasteners are omitted.",
+    "The faceplate from the chamber side on the left and the gallery side on the right.",
+    "Close view of the instrument fittings in green, pressure transducers in blue and thermocouple ends in orange.",
+    "Axial cutaway through the injector, chamber and nozzle. Igniter and sensor envelopes are omitted.",
+    "A sector of the coolant passages overlaid on a cutaway to show how they follow the chamber contour.",
+    "The 45 coolant passages and aft manifold shown by isolating their wetted surfaces from the chamber model.",
+    "Close-up of the passages winding around the throat. The near and far sides overlap in this projection.",
+    "The barrel on the left and throat on the right, shown at different scales for clarity."
+  ],
+  "altKo": [
+    "계측기와 점화기를 포함한 R07B를 노즐 쪽에서 바라본 모습. 파란색은 압력 센서, 주황색은 열전대 끝부분이다.",
+    "점화기를 중심으로 공급 덮개에 연결된 두 계측 포트와 피팅을 볼 수 있다.",
+    "왼쪽부터 점화기, 공급 덮개, 분사판, 연소기 본체 순이다. 씰과 체결구 등은 생략했다.",
+    "왼쪽은 연소실을 향하는 분사면, 오른쪽은 추진제 공급실이 있는 덮개 쪽 면이다.",
+    "공급 덮개의 두 계측부를 확대한 모습. 녹색은 연결부, 파란색은 압력 센서, 주황색은 열전대 끝부분이다.",
+    "연소기와 분사판을 축 방향으로 절단해 내부 윤곽과 매니폴드를 드러냈다. 점화기와 센서 외형은 생략했다.",
+    "절단한 연소실 위에 일부 냉각채널의 접액면을 겹쳐 유로가 내벽을 따라가는 모습을 보여준다.",
+    "본체의 금속 부분을 숨기고 IPA가 닿는 45개 냉각채널과 후방 매니폴드의 표면을 분리했다.",
+    "노즐 목을 감싸는 나선 구간을 확대했다. 앞뒤 유로가 시선 방향으로 겹쳐 보인다.",
+    "왼쪽은 원통부, 오른쪽은 노즐 목의 횡단면이다. 채널이 잘 보이도록 서로 다른 배율로 나타냈다."
+  ]
+}
